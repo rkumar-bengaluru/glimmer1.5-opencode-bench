@@ -44,6 +44,24 @@ fail. *Agent time* is the agent's working time, not the container setup or the t
 **What this is and isn't.** One trial per task on one random draw: what Glimmer did on these 10 tasks, not a
 benchmark score. Draw your own tasks with a different seed and see (below).
 
+## See every step in Harbor's viewer
+
+Every trial's full record is committed, so you can browse this run step by step without an API key or running
+anything. You need Harbor installed (`uv tool install harbor==0.28.0`); then, from the repo folder:
+
+```bash
+harbor view runs/2026-12-21-seed-20261221      # then open http://127.0.0.1:8080
+```
+
+- **Jobs:** `glimmer` is the main run, `glimmer-r2` the `caffe-cifar-10` rerun, each with its score, time and cost.
+- **A trial** (click a task): the reward and any error, a token and timing breakdown, and its tabs.
+- **Trajectory tab:** every step the agent took, in order: the model's reasoning, the command it ran, the command's
+  output, and each step's tokens and cost. This is where you see *how* Glimmer solved `fix-ocaml-gc`, or why its
+  `regex-chess` answer missed.
+- **Verifier tab:** the task's tests and which ones passed.
+
+The viewer works the same on your own runs: `harbor view runs/<your-run>`.
+
 ## Try it yourself
 
 No GPU needed: a few cents a task. Everything here is small and readable: one run script, one opencode config,
@@ -76,7 +94,7 @@ mkdir -p runs/seed-42
 python3 scripts/pick.py 42 > runs/seed-42/tasks.txt           # 10 random tasks, reproducible from the seed
 ./run.sh runs/seed-42 --from runs/seed-42/tasks.txt           # run them
 python3 scripts/report.py runs/seed-42                        # the results as a Markdown table
-harbor view runs/seed-42                                      # every step the agent took, in your browser
+harbor view runs/seed-42                                      # every step, in your browser (see above)
 python3 scripts/scrub.py runs/seed-42                         # remove your key before you commit a run
 ```
 

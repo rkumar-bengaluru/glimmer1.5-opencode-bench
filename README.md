@@ -1,19 +1,63 @@
 # Muse Glimmer 1.5 + opencode on Terminal-Bench 2.0
 
-Run Meta's open model **Muse Glimmer 1.5** as a coding agent in **opencode**, on real **Terminal-Bench 2.0** tasks,
-through **OpenRouter**, and read what it did step by step. No GPU needed: a few cents a task.
+Meta's open model **Muse Glimmer 1.5**, run as a coding agent in **opencode**, on 10 random **Terminal-Bench 2.0**
+tasks through **OpenRouter**.
 
-Everything here is small and readable: one run script, one opencode config, three helper scripts. Use it to try
-Glimmer on your own task selection, or as a starting point for testing another model with opencode.
+## Result: 8 of 10 passed, 3 of the 4 hard tasks, for $0.74
 
-## What you need
+Latest run, [`2026-12-21-seed-20261221`](runs/2026-12-21-seed-20261221/Result.md): 10 of the 89 tasks drawn at
+random with seed 20261221 (1 easy, 5 medium, 4 hard), one trial each, each task's own time limit.
+
+| Task | Difficulty | Result | Tests | Agent time | Tool calls | Output tokens | Cost | Note |
+|---|---|---|---|---|---|---|---|---|
+| `caffe-cifar-10` | medium | ❌ fail | 1/6 | 20m 00s | 33 | 3,094 | $0.037 | AgentTimeoutError, rerun (glimmer-r2) |
+| `chess-best-move` | medium | ✅ pass | 1/1 | 0m 49s | 11 | 1,238 | $0.020 |  |
+| `circuit-fibsqrt` | hard | ✅ pass | 3/3 | 2m 45s | 13 | 2,918 | $0.035 |  |
+| `crack-7z-hash` | medium | ✅ pass | 2/2 | 6m 18s | 12 | 1,231 | $0.013 |  |
+| `fix-git` | easy | ✅ pass | 2/2 | 0m 16s | 7 | 1,093 | $0.008 |  |
+| `fix-ocaml-gc` | hard | ✅ pass | 1/1 | 27m 44s | 83 | 10,117 | $0.164 |  |
+| `path-tracing` | hard | ✅ pass | 5/5 | 4m 06s | 48 | 9,256 | $0.205 |  |
+| `regex-chess` | hard | ❌ fail | 1/4 | 5m 52s | 53 | 13,268 | $0.118 |  |
+| `vulnerable-secret` | medium | ✅ pass | 3/3 | 0m 24s | 9 | 1,244 | $0.014 |  |
+| `winning-avg-corewars` | medium | ✅ pass | 3/3 | 1m 57s | 30 | 4,209 | $0.051 |  |
+
+**Passed 8/10.** Agent time 70.2 min, 299 tool calls. Cost $0.68, every trial included.
+Tokens: 47,668 output; input 6,997,961, of which 6,109,952 read from cache.
+
+Earlier trial, not counted: `caffe-cifar-10` in job `glimmer`: fail, 1/6 tests, $0.011, NonZeroAgentExitCodeError, infra.
+
+- **`regex-chess` (hard), a real miss.** Glimmer wrote a 19,136-rule regex move generator, checked it against the
+  task's example game and on random positions, and reported it done. The hidden tests play three other games; it
+  failed all three.
+- **`caffe-cifar-10` (medium), out of time.** The first trial stopped when the connection to OpenRouter dropped, so
+  it was run once more. The rerun built Caffe and downloaded CIFAR-10, then hit the task's 20-minute limit while
+  preparing the training data, on the single CPU the task allows. The rerun is the one counted.
+- **`fix-ocaml-gc` (hard)** took the longest: 83 tool calls over 28 minutes to find and fix a bug in OCaml's
+  garbage collector.
+- **Cost:** OpenRouter billed $0.74 for the whole run, the rerun included; the table's $0.68 is Harbor's estimate
+  from token counts. Most input is read from cache, which OpenRouter prices far below fresh input.
+
+**How to read the table.** *Tests* is the task's own checks passed out of how many it has; each task has its own
+number (`chess-best-move` has 1, `caffe-cifar-10` has 6). A task passes only when every check passes, so 1/4 is a
+fail. *Agent time* is the agent's working time, not the container setup or the tests.
+
+**What this is and isn't.** One trial per task on one random draw: what Glimmer did on these 10 tasks, not a
+benchmark score. Draw your own tasks with a different seed and see (below).
+
+## Try it yourself
+
+No GPU needed: a few cents a task. Everything here is small and readable: one run script, one opencode config,
+three helper scripts. Use it to try Glimmer on your own task selection, or as a starting point for testing another
+model with opencode.
+
+### What you need
 
 - Docker (Docker Desktop on a Mac works; each task runs in its own container)
 - Harbor 0.28.0, the harness Terminal-Bench runs on: `uv tool install harbor==0.28.0`
 - Python 3.11 or later, and bash
 - An [OpenRouter](https://openrouter.ai) API key with a few dollars of credit
 
-## Setup (once)
+### Setup (once)
 
 ```bash
 cp .env.example .env              # then put your key in .env: OPENROUTER_KEY=sk-or-...
@@ -24,7 +68,7 @@ setup/build-opencode.sh           # opencode 2.4.5 for the task containers, buil
 Why the build step: Harbor's opencode installer stops at the 1.x line, and installing opencode inside every task
 costs about 3.5 minutes. The build makes opencode 2.4.5 once, and `run.sh` mounts it read-only into each task.
 
-## Run
+### Run
 
 ```bash
 ./run.sh runs/try fix-git                                     # one task
@@ -36,7 +80,7 @@ harbor view runs/seed-42                                      # every step the a
 python3 scripts/scrub.py runs/seed-42                         # remove your key before you commit a run
 ```
 
-## The settings
+### The settings
 
 `config/opencode-glimmer.json` holds every model setting opencode sends:
 
@@ -54,17 +98,14 @@ tokens against 1,000 to 1,500, so OpenRouter passes the setting through.
 Each task keeps Terminal-Bench's own time limit; nothing is raised. Pinned versions are in `versions.env`, and
 `run.sh` copies that file into every run.
 
-## Results
+## All runs
 
 Each run folder in `runs/` holds the tasks drawn, Harbor's full record of every trial (the agent's log and
-trajectory, the tests' output) and a `Result.md`.
+trajectory, the tests' output) and its `Result.md`.
 
 | Run | Tasks | Passed | Cost |
 |---|---|---|---|
 | [`2026-12-21-seed-20261221`](runs/2026-12-21-seed-20261221/Result.md) | 10 drawn at random, seed 20261221: 1 easy, 5 medium, 4 hard | **8/10** (3 of 4 hard) | $0.74 |
-
-One trial per task: a single draw of 10 tasks is a small sample, so read it as what Glimmer did on these tasks, not
-as a benchmark score.
 
 ## Files
 

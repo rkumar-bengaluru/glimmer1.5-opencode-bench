@@ -1,0 +1,5 @@
+Cloning into '/app/caffe'...
+warning: Could not find remote branch 1.0.0 to clone.
+fatal: Remote branch 1.0.0 not found in upstream origin
+ls: cannot access '/app/caffe': No such file or directory
+cat: /app/caffe/CMakeLists.txt: No such file or directory

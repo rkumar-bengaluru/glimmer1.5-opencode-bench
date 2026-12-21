@@ -1,0 +1,79 @@
+-rwxr-xr-x 1 root root  96K Oct 31  2025 john/run/7z2john.pl
+-rwxr-xr-x 1 root root  22M Oct 31  2025 john/run/john
+-rw-r--r-- 1 root root  33K Oct 31  2025 john/run/john.bash_completion
+-rw-r--r-- 1 root root 125K Oct 31  2025 john/run/john.conf
+-rw-r--r-- 1 root root 8.8K Oct 31  2025 john/run/john.zsh_completion
+ 37 7a bc af 27 1c 00 04 0d 2b 28 98 95 00 00 00
+ 00 00 00 00 22 00 00 00 00 00 00 00 eb 89 0c 95
+ 70 3e 06 dc 09 b6 c7 14 74 9d 8e fc 9f a5 54 34
+ 00 00 81 33 07 ae 0f ce f2 b2 0c 07 b0 c3 da f7
+ 5f 45 8a 98 48 4a f8 91 90 05 19 8c af c1 16 ee
+ 74 5b ea 5e d5 03 a8 2b b1 6f 74 82 06 26 d3 82
+ f9 b1 1d 54 07 47 28 d8 ec 9b cf b0 00 69 8c 26
+ e7 5b 1e 10 d7 25 8f 5f bf 0a 92 fb 1d 93 38 ec
+ dc 44 9e 7b 9b f6 20 d5 4e 59 88 91 17 9c 32 25
+ 77 ad d1 88 24 48 a4 0a fe de 7e 84 78 b2 32 3f
+"L-:
+-rwxr-xr-x 1 root root    11545 Oct 31  2025 john/run/1password2john.py
+-rw-r--r-- 1 root root    99202 Oct 31  2025 john/run/fuzz.dic
+-rw-r--r-- 1 root root 15327454 Oct 31  2025 john/run/password.lst
+#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+use Compress::Raw::Lzma qw (LZMA_STREAM_END LZMA_DICT_SIZE_MIN);
+use File::Basename;
+
+# author:
+# philsmd
+# magnum (added proper handling of BCJ et. al. and adapt to JtR use)
+
+# version:
+# 1.9
+
+# date released:
+# April 2015
+
+# date last updated:
+# July 13 2022
+
+# dependencies:
+# Compress::Raw::Lzma
+# File::Basename
+
+# supported file types:
+# - is able to identify and parse .7z files
+# - is able to identify and parse splitted .7z files (.7z.001, .7z.002, ...)
+# - is able to identify and parse regular (non-packed) .sfx files
+
+# install dependencies like this:
+#    sudo cpan Compress::Raw::Lzma
+# or sudo apt-get install libcompress-raw-lzma-perl
+# or sudo perl -MCPAN -e 'install Compress::Raw::Lzma'
+
+
+#
+# Explanation of the "hash" format:
+#
+
+# the fields of this format are separate by the dollar ("$") sign:
+# ("xyz" means that the string xyz is used literally, brackets indicate variables)
+#
+# "$"
+# "7z"
+# "$"
+# [data type indicator]           # see "Explanation of the data type indicator" below
+# "$"
+# [cost factor]                   # means: 2 ^ [cost factor] iterations
+# "$"
+# [length of salt]
+# "$"
+# [salt]
+# "$"
+# [length of iv]                  # the initialization vector length
+# "$"
+# [iv]                            # the initialization vector itself
+# "$"
+# [CRC32]                         # the actual "hash"
+# "$"

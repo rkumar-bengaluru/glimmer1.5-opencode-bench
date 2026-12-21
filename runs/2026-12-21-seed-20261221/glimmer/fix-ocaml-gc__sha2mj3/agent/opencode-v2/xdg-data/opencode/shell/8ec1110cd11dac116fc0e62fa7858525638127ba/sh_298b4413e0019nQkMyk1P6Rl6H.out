@@ -1,0 +1,13 @@
+546:    header_t* last_free_block = NULL;
+614:        if( last_free_block ) {
+615:          CAMLassert(POOL_BLOCK_FREE_HP(last_free_block));
+618:          if( last_free_block + (1 + Wosize_hp(last_free_block)) * wh == p ) {
+620:            *last_free_block = POOL_FREE_HEADER(Wosize_hp(last_free_block)
+625:            last_free_block[1] = (value)p;
+627:            last_free_block = p;
+634:          last_free_block = p;
+650:      last_free_block[1] = 0;
+Files /tmp/oct31.c and /app/ocaml/runtime/shared_heap.c differ
+  1682 /tmp/oct31.c
+  1683 /app/ocaml/runtime/shared_heap.c
+  3365 total

@@ -1,0 +1,713 @@
+  1721 /tmp/up.c
+  1683 runtime/shared_heap.c
+  3404 total
+--- /tmp/up.c	2026-12-21 13:04:03.374215000 +0000
++++ runtime/shared_heap.c	2025-10-28 22:07:07.000000000 +0000
+@@ -18,6 +18,7 @@
+ #include <stdbool.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <assert.h>
+ #include "caml/addrmap.h"
+ #include "caml/custom.h"
+ #include "caml/runtime_events.h"
+@@ -38,6 +39,8 @@
+ 
+ CAMLexport atomic_uintnat caml_compactions_count;
+ 
++typedef unsigned int sizeclass;
++
+ /* Initial MARKED, UNMARKED, and GARBAGE values; any permutation would work */
+ struct global_heap_state caml_global_heap_state = {
+   0 << HEADER_COLOR_SHIFT,
+@@ -52,10 +55,16 @@
+   sizeclass sz;
+ } pool;
+ static_assert(sizeof(pool) == Bsize_wsize(POOL_HEADER_WSIZE), "");
+-#define POOL_SLAB_WOFFSET(sz) (POOL_HEADER_WSIZE + padding_sizeclass[sz])
++#define POOL_SLAB_WOFFSET(sz) (POOL_HEADER_WSIZE + wastage_sizeclass[sz])
+ #define POOL_FIRST_BLOCK(p, sz) ((header_t*)(p) + POOL_SLAB_WOFFSET(sz))
+ #define POOL_END(p) ((header_t*)(p) + POOL_WSIZE)
+ 
++
++#define POOL_BLOCK_FREE_HD(hd) \
++  (Tag_hd(hd) == No_scan_tag && (Color_hd(hd) == NOT_MARKABLE))
++#define POOL_BLOCK_FREE_HP(p) (POOL_BLOCK_FREE_HD(Hd_hp(p)))
++#define POOL_FREE_HEADER(wosize) Make_header(wosize, No_scan_tag, NOT_MARKABLE)
++
+ typedef struct large_alloc {
+   caml_domain_state* owner;
+   struct large_alloc* next;
+@@ -83,7 +92,6 @@
+ 
+ /* readable and writable only by the current thread */
+ struct caml_heap_state {
+-  struct shared_heap_fast_data_s free;
+   pool* avail_pools[NUM_SIZECLASSES];
+   pool* full_pools[NUM_SIZECLASSES];
+   pool* unswept_avail_pools[NUM_SIZECLASSES];
+@@ -99,6 +107,11 @@
+   struct heap_stats stats;
+ };
+ 
++struct compact_pool_stat {
++  int free_blocks;
++  int live_blocks;
++};
++
+ /* You need to hold the [pool_freelist] lock to call these functions. */
+ static void orphan_heap_stats_with_lock(struct caml_heap_state *);
+ static void adopt_pool_stats_with_lock(struct caml_heap_state *,
+@@ -106,32 +119,14 @@
+ static void adopt_all_pool_stats_with_lock(struct caml_heap_state *adopter);
+ 
+ 
+-shared_heap_fast_data_p caml_shared_fast_data(struct caml_heap_state *heap)
+-{
+-  return &heap->free;
+-}
+-
+-void caml_shared_add_pool_stats(struct caml_heap_state *heap,
+-                                uintnat pool_live_blocks,
+-                                uintnat pool_live_words,
+-                                uintnat pool_frag_words)
+-{
+-  struct heap_stats* s = &heap->stats;
+-  s->pool_live_blocks += pool_live_blocks;
+-  s->pool_live_words += pool_live_words;
+-  s->pool_frag_words += pool_frag_words;
+-}
+-
+-
+ struct caml_heap_state* caml_init_shared_heap (void) {
+   struct caml_heap_state* heap;
+ 
+   heap = caml_stat_alloc_noexc(sizeof(struct caml_heap_state));
+   if(heap != NULL) {
+-    for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++    for (int i = 0; i<NUM_SIZECLASSES; i++) {
+       heap->avail_pools[i] = heap->full_pools[i] =
+         heap->unswept_avail_pools[i] = heap->unswept_full_pools[i] = 0;
+-      heap->free.lists[i] = 0;
+     }
+     heap->next_to_sweep = 0;
+     heap->swept_large = NULL;
+@@ -161,11 +156,11 @@
+   int released = 0, released_large = 0;
+ 
+   caml_plat_lock_blocking(&pool_freelist.lock);
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     released +=
+       move_all_pools(&heap->avail_pools[i],
+                      &pool_freelist.global_avail_pools[i], NULL);
+-    heap->free.lists[i] = NULL;
++
+     released +=
+       move_all_pools(&heap->full_pools[i],
+                      &pool_freelist.global_full_pools[i], NULL);
+@@ -191,7 +186,7 @@
+ void caml_adopt_all_orphan_heaps(struct caml_heap_state* local) {
+   int received_p = 0, received_l = 0;
+   caml_plat_lock_blocking(&pool_freelist.lock);
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     received_p += move_all_pools(
+         (pool**)&pool_freelist.global_avail_pools[i],
+         (_Atomic(pool*)*)&local->unswept_avail_pools[i],
+@@ -220,7 +215,7 @@
+ }
+ 
+ void caml_assert_shared_heap_is_empty(struct caml_heap_state* heap) {
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     CAMLassert(!heap->avail_pools[i]);
+     CAMLassert(!heap->full_pools[i]);
+     CAMLassert(!heap->unswept_avail_pools[i]);
+@@ -271,7 +266,7 @@
+   pool->owner = NULL;
+   CAMLassert(pool->sz == sz);
+   local->stats.pool_words -= POOL_WSIZE;
+-  local->stats.pool_frag_words -= POOL_HEADER_WSIZE + padding_sizeclass[sz];
++  local->stats.pool_frag_words -= POOL_HEADER_WSIZE + wastage_sizeclass[sz];
+   caml_plat_lock_blocking(&pool_freelist.lock);
+   pool->next = pool_freelist.free;
+   pool_freelist.free = pool;
+@@ -285,7 +280,7 @@
+ {
+     CAMLassert(pool->sz == sz);
+     local->stats.pool_words -= POOL_WSIZE;
+-    local->stats.pool_frag_words -= POOL_HEADER_WSIZE + padding_sizeclass[sz];
++    local->stats.pool_frag_words -= POOL_HEADER_WSIZE + wastage_sizeclass[sz];
+     caml_mem_unmap(pool, Bsize_wsize(POOL_WSIZE));
+ }
+ 
+@@ -293,7 +288,7 @@
+ {
+   header_t* p = POOL_FIRST_BLOCK(a, sz);
+   header_t* end = POOL_END(a);
+-  mlsize_t wh = whsize_sizeclass[sz];
++  mlsize_t wh = wsize_sizeclass[sz];
+   s->pool_frag_words += POOL_SLAB_WOFFSET(sz);
+ 
+   while (p + wh <= end) {
+@@ -319,7 +314,7 @@
+ {
+   header_t* p = POOL_FIRST_BLOCK(r, sz);
+   header_t* end = POOL_END(r);
+-  uintnat pool_blocks = (end - p) / whsize_sizeclass[sz];
++  uintnat pool_blocks = (end - p) / wsize_sizeclass[sz];
+ 
+   r->next = 0;
+   r->owner = owner;
+@@ -342,8 +337,7 @@
+                          pool**,
+                          sizeclass sz,
+                          int release_to_global_pool);
+-static void pool_finalise(struct caml_heap_state* local, pool**,
+-                          sizeclass sz);
++static void pool_finalise(struct caml_heap_state* local, pool**, sizeclass sz);
+ 
+ /* Adopt pool from the pool_freelist avail and full pools
+    to satisfy an allocation */
+@@ -367,7 +361,6 @@
+       r->next = 0;
+       r->owner = local->owner;
+       local->avail_pools[sz] = r;
+-      local->free.lists[sz] = &r->next_obj;
+       adopt_pool_stats_with_lock(local, r, sz);
+ 
+       #ifdef DEBUG
+@@ -403,7 +396,7 @@
+   caml_plat_unlock(&pool_freelist.lock);
+ 
+   if( !r && adopted_pool ) {
+-    Caml_state->sweep_work_done_between_slices +=
++    Caml_state->major_work_done_between_slices +=
+       pool_sweep(local, &local->full_pools[sz], sz, 0);
+     r = local->avail_pools[sz];
+   }
+@@ -422,7 +415,7 @@
+ 
+   /* Otherwise, try to sweep until we find one */
+   while (!local->avail_pools[sz] && local->unswept_avail_pools[sz]) {
+-    Caml_state->sweep_work_done_between_slices +=
++    Caml_state->major_work_done_between_slices +=
+       pool_sweep(local, &local->unswept_avail_pools[sz], sz, 0);
+   }
+ 
+@@ -440,47 +433,15 @@
+   local->stats.pool_words += POOL_WSIZE;
+   if (local->stats.pool_words > local->stats.pool_max_words)
+     local->stats.pool_max_words = local->stats.pool_words;
+-  local->stats.pool_frag_words += POOL_HEADER_WSIZE + padding_sizeclass[sz];
++  local->stats.pool_frag_words += POOL_HEADER_WSIZE + wastage_sizeclass[sz];
+ 
+   /* Having allocated a new pool, set it up for size sz */
+   local->avail_pools[sz] = r;
+   pool_initialize(r, sz, local->owner);
+-  local->free.lists[sz] = &r->next_obj;
+ 
+   return r;
+ }
+ 
+-/* Move one pool from the avail list to the full list, because it is full */
+-
+-static void avail_pool_full(struct caml_heap_state* local,
+-                            sizeclass sz)
+-{
+-  pool *p = local->avail_pools[sz];
+-  CAMLassert(p);
+-  CAMLassert(p->next_obj == NULL);
+-
+-  local->avail_pools[sz] = p->next;
+-  if (p->next) {
+-    caml_prefetchw(p->next->next_obj);
+-    local->free.lists[sz] = &p->next->next_obj;
+-  } else {
+-    local->free.lists[sz] = NULL;
+-  }
+-  p->next = local->full_pools[sz];
+-  local->full_pools[sz] = p;
+-}
+-
+-/* Respond to a free list becoming empty. */
+-
+-void caml_shared_fast_data_refill(struct caml_heap_state *local,
+-                                  sizeclass sz)
+-{
+-  /* All we have to do is move the avail pool for the sizeclass to the
+-   * full list, get a fresh avail pool if there is one, and reset the
+-   * free list pointer, all of which is done by avail_pool_full */
+-  avail_pool_full(local, sz);
+-}
+-
+ static void* pool_allocate(struct caml_heap_state* local, sizeclass sz) {
+   value* p;
+   value* next;
+@@ -496,7 +457,7 @@
+ 
+   /* in this case there are more free blocks immediately after */
+   if( Wosize_hp(p) > 0 ) {
+-    next = (value*)(p + whsize_sizeclass[sz]);
++    next = (value*)(p + wsize_sizeclass[sz]);
+     /* we update the pool header of the next block */
+     *next = POOL_FREE_HEADER(Wosize_hp(p) - 1);
+     /* also copy the next_obj pointer from p */
+@@ -508,7 +469,9 @@
+ 
+   r->next_obj = next;
+   if (!next) {
+-    avail_pool_full(local, sz);
++    local->avail_pools[sz] = r->next;
++    r->next = local->full_pools[sz];
++    local->full_pools[sz] = r;
+   }
+ 
+   CAMLassert(
+@@ -538,6 +501,7 @@
+ {
+   mlsize_t whsize = Whsize_wosize(wosize);
+   value* p;
++  uintnat colour;
+ 
+   CAMLassert (wosize > 0);
+   CAMLassert (tag != Infix_tag);
+@@ -545,21 +509,21 @@
+   CAML_EV_ALLOC(wosize);
+ 
+   if (whsize <= SIZECLASS_MAX) {
+-    sizeclass sz = sizeclass_whsize[whsize];
+-    CAMLassert(whsize_sizeclass[sz] >= whsize);
++    struct heap_stats* s;
++    sizeclass sz = sizeclass_wsize[whsize];
++    CAMLassert(wsize_sizeclass[sz] >= whsize);
+     p = pool_allocate(local, sz);
+     if (!p) return 0;
+-    struct heap_stats* s = &local->stats;
++    s = &local->stats;
+     s->pool_live_blocks++;
+     s->pool_live_words += whsize;
+-    s->pool_frag_words += wfrag_whsize[whsize];
++    s->pool_frag_words += wsize_sizeclass[sz] - whsize;
+   } else {
+     p = large_allocate(local, Bsize_wsize(whsize));
+     if (!p) return 0;
+   }
+-  Hd_hp (p) = Make_header_with_reserved(wosize, tag,
+-                                        caml_allocation_status(),
+-                                        reserved);
++  colour = caml_global_heap_state.MARKED;
++  Hd_hp (p) = Make_header_with_reserved(wosize, tag, colour, reserved);
+   /* Annotating a release barrier on `p` because TSan does not see the
+    * happens-before relationship established by address dependencies
+    * between the initializing writes here and the read in major_gc.c
+@@ -578,22 +542,16 @@
+ /* Sweeping of the major heap shared pools */
+ static intnat pool_sweep(struct caml_heap_state* local, pool** plist,
+                          sizeclass sz, int release_to_global_pool) {
+-  uintnat work = 0;
++  intnat work;
+   pool* a = *plist;
+   if (!a) return 0;
+   *plist = a->next;
+ 
+   {
+     header_t* p = POOL_FIRST_BLOCK(a, sz);
+-    header_t* last_free_block = NULL; /* head of last free run */
+-    header_t* last_free_end = NULL; /* just past the last free run */
+-    uintnat last_free_count = 0; /* blocks in last free run */
+-    /* Per-pool stats accumulators, flushed once after the loop. */
+-    uintnat freed_blocks = 0;
+-    uintnat freed_words = 0;
++    header_t* last_free_block = NULL;
+     const header_t* end = POOL_END(a);
+-    const mlsize_t wh = whsize_sizeclass[sz];
+-    const status garbage = caml_global_heap_state.GARBAGE;
++    const mlsize_t wh = wsize_sizeclass[sz];
+     int all_used = 1;
+     struct heap_stats* s = &local->stats;
+ 
+@@ -601,10 +559,15 @@
+ 
+     a->next_obj = 0;
+ 
+-    while (p + wh <= end) {
++    /* note that the below will have to be changed for the new GC pacing
++      logic */
++    work = end - p;
++    do {
+       header_t hd = (header_t)atomic_load_relaxed((atomic_uintnat*)p);
+ 
+-      caml_prefetchr((char*)p + caml_plat_pagesize);
++      if( (char*)p + caml_plat_pagesize < (char*)end ) {
++        caml_prefetch((char*)p + caml_plat_pagesize);
++      }
+ 
+       /* The pools mark a block as being free by setting the tag to No_scan_tag
+         and the color to NOT_MARKABLE. The wosize is used to indicate the
+@@ -614,7 +577,7 @@
+ 
+       /* Check if the current block is garbage, if it is turn it into a free
+       block */
+-      if (Has_status_hd(hd, garbage)) {
++      if (Has_status_hd(hd, caml_global_heap_state.GARBAGE)) {
+         CAMLassert(Whsize_hd(hd) <= wh);
+         if (Tag_hd (hd) == Custom_tag) {
+           void (*final_fun)(value) = Custom_ops_val(Val_hp(p))->finalize;
+@@ -634,8 +597,11 @@
+ #endif
+ 
+         all_used = 0;
+-        freed_blocks++;
+-        freed_words += Whsize_hd(hd);
++        /* update stats */
++        s->pool_live_blocks--;
++        s->pool_live_words -= Whsize_hd(hd);
++        local->owner->swept_words += Whsize_hd(hd);
++        s->pool_frag_words -= (wh - Whsize_hd(hd));
+ 
+         /* reload hd */
+         hd = POOL_FREE_HEADER(0);
+@@ -646,8 +612,6 @@
+       encountered or if we cannot then update the pointer in the last free block
+       to point to this one */
+       if (POOL_BLOCK_FREE_HD(hd)) {
+-        header_t* next_p = p + (Wosize_hd(hd) + 1) * wh;
+-
+         /* if any block is free then this is no longer a full pool */
+         all_used = 0;
+ 
+@@ -656,17 +620,17 @@
+         if( last_free_block ) {
+           CAMLassert(POOL_BLOCK_FREE_HP(last_free_block));
+ 
+-          /* merge if the last free run ends exactly here */
+-          if( last_free_end == p ) {
+-            last_free_count += Wosize_hd(hd) + 1;
+-            *last_free_block = POOL_FREE_HEADER(last_free_count);
++          /* check if we can merge with the last free block */
++          if( last_free_block + (1 + Wosize_hp(last_free_block)) * wh == p ) {
++            /* if we can then update the wosize of the last free block */
++            *last_free_block = POOL_FREE_HEADER(Wosize_hp(last_free_block)
++                                                  + Wosize_hd(hd) + 1);
+           } else {
+             /* in this case there's a non-free block between us so update
+                 the next pointer */
+             last_free_block[1] = (value)p;
+ 
+             last_free_block = p;
+-            last_free_count = Wosize_hd(hd);
+           }
+         } else {
+           /* if we're the first free block then set the next_obj pointer for
+@@ -674,29 +638,19 @@
+           a->next_obj = (value*)p;
+ 
+           last_free_block = p;
+-          last_free_count = Wosize_hd(hd);
+         }
+ 
+-        /* skip over the whole free run */
+-        last_free_end = next_p;
+-        p = next_p;
++        /* add the free blocks following this block, skipping over them */
++        p += wh * Wosize_hd(hd);
+       } else {
+         /* there's still a live block, the pool can't be released to the global
+             freelist */
+         release_to_global_pool = 0;
+-        work += wh;
+-        p += wh;
+       }
+-    }
++      p += Whsize_hd(hd);
++    } while (p + wh <= end);
+     CAMLassert(p == end);
+ 
+-    if (freed_blocks != 0) {
+-      s->pool_live_blocks -= freed_blocks;
+-      s->pool_live_words -= freed_words;
+-      s->pool_frag_words -= freed_blocks * wh - freed_words;
+-      local->owner->swept_words += freed_words;
+-    }
+-
+     if( !all_used ) {
+       /* the last free block should have 0 as its next pointer */
+       last_free_block[1] = 0;
+@@ -715,16 +669,12 @@
+       pool** list = all_used ? &local->full_pools[sz] : &local->avail_pools[sz];
+       a->next = *list;
+       *list = a;
+-      if (!all_used) local->free.lists[sz] = &a->next_obj;
+     }
+   }
+ 
+-  /* Return the amount of GC budget consumed in units of words */
+   return work;
+ }
+ 
+-/* Sweep one large block. Returns the block's size. */
+-
+ static intnat large_alloc_sweep(struct caml_heap_state* local) {
+   value* p;
+   header_t hd;
+@@ -781,14 +731,20 @@
+   /* Sweep local pools */
+   while (work > 0 && local->next_to_sweep < NUM_SIZECLASSES) {
+     sizeclass sz = local->next_to_sweep;
+-    work -= pool_sweep(local, &local->unswept_avail_pools[sz], sz, 1);
++    intnat full_sweep_work = 0;
++    intnat avail_sweep_work =
++      pool_sweep(local, &local->unswept_avail_pools[sz], sz, 1);
++    work -= avail_sweep_work;
+ 
+     if (work > 0) {
+-      work -= pool_sweep(local, &local->unswept_full_pools[sz], sz, 1);
++      full_sweep_work = pool_sweep(local,
++                                   &local->unswept_full_pools[sz],
++                                   sz, 1);
++
++      work -= full_sweep_work;
+     }
+ 
+-    if (local->unswept_avail_pools[sz] == NULL &&
+-        local->unswept_full_pools[sz] == NULL) {
++    if(full_sweep_work+avail_sweep_work == 0) {
+       local->next_to_sweep++;
+     }
+   }
+@@ -815,7 +771,7 @@
+ 
+     header_t* p = POOL_FIRST_BLOCK(a, sz);
+     header_t* end = POOL_END(a);
+-    mlsize_t wh = whsize_sizeclass[sz];
++    mlsize_t wh = wsize_sizeclass[sz];
+ 
+     while (p + wh <= end) {
+       header_t hd = (header_t)atomic_load_relaxed((atomic_uintnat*)p);
+@@ -867,6 +823,20 @@
+   return local->stats.pool_live_blocks + local->stats.large_blocks;
+ }
+ 
++void caml_redarken_pool(struct pool* r, scanning_action f, void* fdata) {
++  mlsize_t wh = wsize_sizeclass[r->sz];
++  header_t* p = POOL_FIRST_BLOCK(r, r->sz);
++  header_t* end = POOL_END(r);
++
++  while (p + wh <= end) {
++    header_t hd = p[0];
++    if (Has_status_hd(hd, caml_global_heap_state.MARKED)) {
++      f(fdata, Val_hp(p), 0);
++    }
++    p += wh;
++  }
++}
++
+ 
+ /* Heap and freelist stats */
+ 
+@@ -914,7 +884,7 @@
+ 
+ 
+ /* Atoms */
+-CAMLalign(sizeof(value)) static const header_t atoms[256] = {
++static const header_t atoms[256] = {
+ #define A(i) Make_header(0, i, NOT_MARKABLE)
+ A(0),A(1),A(2),A(3),A(4),A(5),A(6),A(7),A(8),A(9),A(10),
+ A(11),A(12),A(13),A(14),A(15),A(16),A(17),A(18),A(19),A(20),
+@@ -1022,7 +992,7 @@
+     struct stack_info* stk = Ptr_val(Field(v, 0));
+     if (stk != NULL)
+       caml_scan_stack(verify_push, verify_scanning_flags, st, stk, 0);
+-  } else if (Scannable_val(v)) {
++  } else if (Tag_val(v) < No_scan_tag) {
+     int i = 0;
+     if (Tag_val(v) == Closure_tag) {
+       i = Start_env_closinfo(Closinfo_val(v));
+@@ -1048,11 +1018,6 @@
+ 
+ /* Compaction starts here. See [caml_compact_heap] for entry. */
+ 
+-struct compact_pool_stat {
+-  size_t free_blocks;
+-  size_t live_blocks;
+-};
+-
+ /* Given a single value `v`, found at `p`, check if it points to an
+    evacuated block, and if so update it using the forwarding pointer
+    created by the compactor. */
+@@ -1065,7 +1030,7 @@
+ 
+     tag_t tag = Tag_val(v);
+ 
+-    size_t infix_offset = 0;
++    int infix_offset = 0;
+     if (tag == Infix_tag) {
+       infix_offset = Infix_offset_val(v);
+       /* v currently points to an Infix_tag inside of a Closure_tag.
+@@ -1131,7 +1096,7 @@
+       offset = Start_env_closinfo(Closinfo_val(Val_hp(p)));
+     }
+ 
+-    if (Scannable_tag(tag)) {
++    if (tag < No_scan_tag) {
+       mlsize_t wosz = Wosize_hd(hd);
+       for (mlsize_t i = offset; i < wosz; i++) {
+         compact_update_value_at(&Field(Val_hp(p), i));
+@@ -1147,7 +1112,7 @@
+   while (cur_pool) {
+     header_t* p = POOL_FIRST_BLOCK(cur_pool, cur_pool->sz);
+     header_t* end = POOL_END(cur_pool);
+-    mlsize_t wh = whsize_sizeclass[cur_pool->sz];
++    mlsize_t wh = wsize_sizeclass[cur_pool->sz];
+ 
+     while (p + wh <= end) {
+       if (!POOL_BLOCK_FREE_HP(p)) {
+@@ -1178,7 +1143,7 @@
+     mlsize_t wosize = Wosize_val(ephe);
+     compact_update_value_at(&Field(ephe, CAML_EPHE_DATA_OFFSET));
+ 
+-    for (mlsize_t i = CAML_EPHE_FIRST_KEY ; i < wosize ; i++) {
++    for (int i = CAML_EPHE_FIRST_KEY ; i < wosize ; i++) {
+       compact_update_value_at(&Field(ephe, i));
+     }
+ 
+@@ -1233,7 +1198,7 @@
+ 
+   #ifdef DEBUG
+   /* Check preconditions for the heap: */
+-  for (sizeclass sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
++  for (int sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
+     /* No sweeping has happened yet */
+     CAMLassert(heap->avail_pools[sz_class] == NULL);
+     CAMLassert(heap->full_pools[sz_class] == NULL);
+@@ -1257,7 +1222,7 @@
+   /* All evacuated pools (of every size class) */
+   pool *evacuated_pools = NULL;
+ 
+-  for (sizeclass sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
++  for (int sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
+     /* We only care about moving things in pools that aren't full (we cannot
+     evacuate to or from a full pool) */
+     pool* cur_pool = heap->unswept_avail_pools[sz_class];
+@@ -1268,7 +1233,7 @@
+     }
+ 
+     /* count the number of pools */
+-    size_t num_pools = 0;
++    int num_pools = 0;
+ 
+     while (cur_pool) {
+       num_pools++;
+@@ -1300,15 +1265,15 @@
+        exact amount of space needed or even sweep all pools in this counting
+        pass.
+     */
+-    size_t k = 0;
+-    size_t total_live_blocks = 0;
++    int k = 0;
++    int total_live_blocks = 0;
+ #ifdef DEBUG
+-    size_t total_free_blocks = 0;
++    int total_free_blocks = 0;
+ #endif
+     while (cur_pool) {
+       header_t* p = POOL_FIRST_BLOCK(cur_pool, sz_class);
+       header_t* end = POOL_END(cur_pool);
+-      mlsize_t wh = whsize_sizeclass[sz_class];
++      mlsize_t wh = wsize_sizeclass[sz_class];
+ 
+       pool_stats[k].free_blocks = 0;
+       pool_stats[k].live_blocks = 0;
+@@ -1344,9 +1309,7 @@
+ 
+     if (!total_live_blocks) {
+       /* No live (i.e unmarked) blocks in partially filled pools, nothing to do
+-         for this size class. Free allocated resources and move to the next
+-         size class.*/
+-      caml_stat_free(pool_stats);
++         for this size class */
+       continue;
+     }
+ 
+@@ -1354,9 +1317,9 @@
+        want to walk through the pools and check whether we have enough free
+        blocks in the pools behind us to accommodate all the remaining live
+        blocks. */
+-    size_t free_blocks = 0;
+-    size_t j = 0;
+-    size_t remaining_live_blocks = total_live_blocks;
++    int free_blocks = 0;
++    int j = 0;
++    int remaining_live_blocks = total_live_blocks;
+ 
+     cur_pool = heap->unswept_avail_pools[sz_class];
+     /* [last_pool_p] will be a pointer to the next field of the last
+@@ -1390,7 +1353,7 @@
+     while (cur_pool) {
+       header_t* p = POOL_FIRST_BLOCK(cur_pool, sz_class);
+       header_t* end = POOL_END(cur_pool);
+-      mlsize_t wh = whsize_sizeclass[sz_class];
++      mlsize_t wh = wsize_sizeclass[sz_class];
+ 
+       while (p + wh <= end) {
+         header_t hd = (header_t)atomic_load_relaxed((atomic_uintnat*)p);
+@@ -1461,7 +1424,7 @@
+                blocks. Note: this pool can't be allocated in to again and so
+                we overwrite the header and first fields too. */
+             #ifdef DEBUG
+-            for (mlsize_t w = 0 ; w < wh ; w++) {
++            for (int w = 0 ; w < wh ; w++) {
+               Field(p, w) = Debug_free_major;
+             }
+             #endif
+@@ -1508,7 +1471,7 @@
+   }
+ 
+   /* Shared heap pools. */
+-  for (sizeclass sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
++  for (int sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
+     compact_update_pools(heap->unswept_avail_pools[sz_class]);
+     compact_update_pools(heap->unswept_full_pools[sz_class]);
+   }
+@@ -1601,7 +1564,7 @@
+   {
+     header_t* p = POOL_FIRST_BLOCK(a, sz);
+     header_t* end = POOL_END(a);
+-    mlsize_t wh = whsize_sizeclass[sz];
++    mlsize_t wh = wsize_sizeclass[sz];
+     s->overhead += POOL_SLAB_WOFFSET(sz);
+ 
+     while (p + wh <= end) {
+@@ -1633,7 +1596,7 @@
+ 
+ static void verify_large(large_alloc* a, struct mem_stats* s) {
+   for (; a; a = a->next) {
+-    header_t hd = Hd_hp((char*)a + LARGE_ALLOC_HEADER_SZ);
++    header_t hd = *(header_t*)((char*)a + LARGE_ALLOC_HEADER_SZ);
+     CAMLassert (!Has_status_hd(hd, caml_global_heap_state.GARBAGE));
+     s->allocated += Wsize_bsize(LARGE_ALLOC_HEADER_SZ) + Whsize_hd(hd);
+     s->overhead += Wsize_bsize(LARGE_ALLOC_HEADER_SZ);
+@@ -1646,7 +1609,7 @@
+ 
+   /* sweeping should be done by this point */
+   CAMLassert(local->next_to_sweep == NUM_SIZECLASSES);
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     CAMLassert(local->unswept_avail_pools[i] == NULL);
+     CAMLassert(local->unswept_full_pools[i] == NULL);
+     for (pool *p = local->avail_pools[i]; p; p = p->next)
+@@ -1690,11 +1653,10 @@
+ 
+ void caml_cycle_heap(struct caml_heap_state* local) {
+   caml_gc_log("Cycling heap [%02d]", local->owner->id);
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     CAMLassert(local->unswept_avail_pools[i] == NULL);
+     local->unswept_avail_pools[i] = local->avail_pools[i];
+     local->avail_pools[i] = NULL;
+-    local->free.lists[i] = NULL;
+     CAMLassert(local->unswept_full_pools[i] == NULL);
+     local->unswept_full_pools[i] = local->full_pools[i];
+     local->full_pools[i] = NULL;

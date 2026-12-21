@@ -1,0 +1,46 @@
+    19fa:	66 0f ef c0          	pxor   xmm0,xmm0
+    1a12:	f3 0f 10 0d 46 17 00 	movss  xmm1,DWORD PTR [rip+0x1746]        # 3160 <_IO_stdin_used+0x160>
+    1a1d:	f3 0f 10 05 4b 17 00 	movss  xmm0,DWORD PTR [rip+0x174b]        # 3170 <_IO_stdin_used+0x170>
+    1a25:	0f 2f c1             	comiss xmm0,xmm1
+    1a5c:	f3 0f 5c c1          	subss  xmm0,xmm1
+    1a65:	f3 0f 5e c1          	divss  xmm0,xmm1
+    1a6e:	f3 0f 10 05 da 16 00 	movss  xmm0,DWORD PTR [rip+0x16da]        # 3150 <_IO_stdin_used+0x150>
+    1a76:	0f 2f 45 dc          	comiss xmm0,DWORD PTR [rbp-0x24]
+    1ade:	e8 60 fb ff ff       	call   1643 <ray_at>
+    1af8:	66 0f ef d2          	pxor   xmm2,xmm2
+    1afc:	f3 0f 10 0d 70 16 00 	movss  xmm1,DWORD PTR [rip+0x1670]        # 3174 <_IO_stdin_used+0x174>
+    1b0e:	e8 76 f7 ff ff       	call   1289 <vector_create>
+    1b6c:	f3 0f 10 05 00 16 00 	movss  xmm0,DWORD PTR [rip+0x1600]        # 3174 <_IO_stdin_used+0x174>
+    1b74:	f3 0f 58 c8          	addss  xmm1,xmm0
+    1b78:	f3 0f 10 05 f8 15 00 	movss  xmm0,DWORD PTR [rip+0x15f8]        # 3178 <_IO_stdin_used+0x178>
+    1b80:	f3 0f 59 c1          	mulss  xmm0,xmm1
+    1b89:	f3 0f 10 15 e3 15 00 	movss  xmm2,DWORD PTR [rip+0x15e3]        # 3174 <_IO_stdin_used+0x174>
+    1b91:	f3 0f 10 0d db 15 00 	movss  xmm1,DWORD PTR [rip+0x15db]        # 3174 <_IO_stdin_used+0x174>
+    1ba3:	e8 e1 f6 ff ff       	call   1289 <vector_create>
+    1bb9:	f3 0f 10 15 b3 15 00 	movss  xmm2,DWORD PTR [rip+0x15b3]        # 3174 <_IO_stdin_used+0x174>
+    1bc1:	f3 0f 10 0d b3 15 00 	movss  xmm1,DWORD PTR [rip+0x15b3]        # 317c <_IO_stdin_used+0x17c>
+    1bd3:	e8 b1 f6 ff ff       	call   1289 <vector_create>
+    1bff:	e8 ff f7 ff ff       	call   1403 <vector_multiply>
+    1c15:	f3 0f 10 05 57 15 00 	movss  xmm0,DWORD PTR [rip+0x1557]        # 3174 <_IO_stdin_used+0x174>
+    1c1d:	f3 0f 5c 45 b4       	subss  xmm0,DWORD PTR [rbp-0x4c]
+    1c33:	e8 cb f7 ff ff       	call   1403 <vector_multiply>
+    1c64:	e8 76 f6 ff ff       	call   12df <vector_add>
+    1cfe:	e8 bb f8 ff ff       	call   15be <ray_create>
+    1d3a:	e8 85 f9 ff ff       	call   16c4 <sphere_intersect>
+    1d55:	e8 c6 f3 ff ff       	call   1120 <__stack_chk_fail@plt>
+SKY
+    1b6c:	f3 0f 10 05 00 16 00 	movss  xmm0,DWORD PTR [rip+0x1600]        # 3174 <_IO_stdin_used+0x174>
+    1b74:	f3 0f 58 c8          	addss  xmm1,xmm0
+    1b78:	f3 0f 10 05 f8 15 00 	movss  xmm0,DWORD PTR [rip+0x15f8]        # 3178 <_IO_stdin_used+0x178>
+    1b80:	f3 0f 59 c1          	mulss  xmm0,xmm1
+    1b89:	f3 0f 10 15 e3 15 00 	movss  xmm2,DWORD PTR [rip+0x15e3]        # 3174 <_IO_stdin_used+0x174>
+    1b91:	f3 0f 10 0d db 15 00 	movss  xmm1,DWORD PTR [rip+0x15db]        # 3174 <_IO_stdin_used+0x174>
+    1ba3:	e8 e1 f6 ff ff       	call   1289 <vector_create>
+    1bb9:	f3 0f 10 15 b3 15 00 	movss  xmm2,DWORD PTR [rip+0x15b3]        # 3174 <_IO_stdin_used+0x174>
+    1bc1:	f3 0f 10 0d b3 15 00 	movss  xmm1,DWORD PTR [rip+0x15b3]        # 317c <_IO_stdin_used+0x17c>
+    1bd3:	e8 b1 f6 ff ff       	call   1289 <vector_create>
+    1bff:	e8 ff f7 ff ff       	call   1403 <vector_multiply>
+    1c15:	f3 0f 10 05 57 15 00 	movss  xmm0,DWORD PTR [rip+0x1557]        # 3174 <_IO_stdin_used+0x174>
+    1c1d:	f3 0f 5c 45 b4       	subss  xmm0,DWORD PTR [rbp-0x4c]
+    1c33:	e8 cb f7 ff ff       	call   1403 <vector_multiply>
+    1c64:	e8 76 f6 ff ff       	call   12df <vector_add>

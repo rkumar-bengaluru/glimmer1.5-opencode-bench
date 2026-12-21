@@ -1,0 +1,200 @@
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::Next() [with Dtype = float]':
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::LoadHDF5FileData(const char*) [with Dtype = float]':
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::LayerSetUp(const std::vector<caffe::Blob<Dtype>*>&, const std::vector<caffe::Blob<Dtype>*>&) [with Dtype = double]':
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::Next() [with Dtype = double]':
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::LoadHDF5FileData(const char*) [with Dtype = double]':
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+/app/caffe/src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+[ 32%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/im2col_layer.cpp.o
+[ 32%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/image_data_layer.cpp.o
+[ 33%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/infogain_loss_layer.cpp.o
+[ 33%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/inner_product_layer.cpp.o
+[ 35%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/input_layer.cpp.o
+[ 35%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/log_layer.cpp.o
+[ 36%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/loss_layer.cpp.o
+[ 36%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/lrn_layer.cpp.o
+[ 38%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/lstm_layer.cpp.o
+[ 38%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/lstm_unit_layer.cpp.o
+[ 40%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/memory_data_layer.cpp.o
+[ 40%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/multinomial_logistic_loss_layer.cpp.o
+[ 40%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/mvn_layer.cpp.o
+[ 41%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/neuron_layer.cpp.o
+[ 41%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/parameter_layer.cpp.o
+[ 43%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/pooling_layer.cpp.o
+[ 43%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/power_layer.cpp.o
+[ 44%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/prelu_layer.cpp.o
+[ 44%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/recurrent_layer.cpp.o
+[ 46%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/reduction_layer.cpp.o
+[ 46%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/relu_layer.cpp.o
+[ 47%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/reshape_layer.cpp.o
+[ 47%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/rnn_layer.cpp.o
+[ 49%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/scale_layer.cpp.o
+[ 49%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/sigmoid_cross_entropy_loss_layer.cpp.o
+[ 50%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/sigmoid_layer.cpp.o
+[ 50%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/silence_layer.cpp.o
+[ 52%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/slice_layer.cpp.o
+[ 52%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/softmax_layer.cpp.o
+[ 53%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/softmax_loss_layer.cpp.o
+[ 53%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/split_layer.cpp.o
+[ 55%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/spp_layer.cpp.o
+[ 55%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/tanh_layer.cpp.o
+[ 56%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/threshold_layer.cpp.o
+[ 56%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/tile_layer.cpp.o
+[ 58%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/window_data_layer.cpp.o
+[ 58%] Building CXX object src/caffe/CMakeFiles/caffe.dir/net.cpp.o
+[ 58%] Building CXX object src/caffe/CMakeFiles/caffe.dir/parallel.cpp.o
+[ 60%] Building CXX object src/caffe/CMakeFiles/caffe.dir/solver.cpp.o
+[ 60%] Building CXX object src/caffe/CMakeFiles/caffe.dir/solvers/adadelta_solver.cpp.o
+/app/caffe/src/caffe/layers/window_data_layer.cpp: In member function 'virtual void caffe::WindowDataLayer<Dtype>::load_batch(caffe::Batch<Dtype>*)':
+/app/caffe/src/caffe/layers/window_data_layer.cpp:293:42: error: 'CV_LOAD_IMAGE_COLOR' was not declared in this scope
+  293 |         cv_img = cv::imread(image.first, CV_LOAD_IMAGE_COLOR);
+      |                                          ^~~~~~~~~~~~~~~~~~~
+make[2]: *** [src/caffe/CMakeFiles/caffe.dir/build.make:1140: src/caffe/CMakeFiles/caffe.dir/layers/window_data_layer.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:387: src/caffe/CMakeFiles/caffe.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2

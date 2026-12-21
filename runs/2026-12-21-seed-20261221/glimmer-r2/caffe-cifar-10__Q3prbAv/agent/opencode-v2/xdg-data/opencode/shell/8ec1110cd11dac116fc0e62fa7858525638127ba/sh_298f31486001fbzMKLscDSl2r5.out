@@ -1,0 +1,41 @@
+[  1%] Built target proto
+[  3%] Building CXX object src/caffe/CMakeFiles/caffe.dir/layers/window_data_layer.cpp.o
+[  4%] Building CXX object src/caffe/CMakeFiles/caffe.dir/solvers/adagrad_solver.cpp.o
+[  4%] Building CXX object src/caffe/CMakeFiles/caffe.dir/solvers/adam_solver.cpp.o
+[  6%] Building CXX object src/caffe/CMakeFiles/caffe.dir/solvers/nesterov_solver.cpp.o
+[  6%] Building CXX object src/caffe/CMakeFiles/caffe.dir/solvers/rmsprop_solver.cpp.o
+[  7%] Building CXX object src/caffe/CMakeFiles/caffe.dir/solvers/sgd_solver.cpp.o
+[  7%] Building CXX object src/caffe/CMakeFiles/caffe.dir/syncedmem.cpp.o
+[  9%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/benchmark.cpp.o
+[  9%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/blocking_queue.cpp.o
+[ 10%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/cudnn.cpp.o
+[ 10%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/db.cpp.o
+[ 12%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/db_leveldb.cpp.o
+[ 12%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/db_lmdb.cpp.o
+[ 13%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/hdf5.cpp.o
+[ 13%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/im2col.cpp.o
+[ 15%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/insert_splits.cpp.o
+[ 15%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/io.cpp.o
+[ 16%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/math_functions.cpp.o
+[ 16%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/signal_handler.cpp.o
+/app/caffe/src/caffe/util/io.cpp: In function 'bool caffe::ReadProtoFromBinaryFile(const char*, google::protobuf::Message*)':
+/app/caffe/src/caffe/util/io.cpp:57:34: error: no matching function for call to 'google::protobuf::io::CodedInputStream::SetTotalBytesLimit(const int&, int)'
+   57 |   coded_input->SetTotalBytesLimit(kProtoReadBytesLimit, 536870912);
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /app/caffe/src/caffe/util/io.cpp:2:
+/usr/include/google/protobuf/io/coded_stream.h:384:8: note: candidate: 'void google::protobuf::io::CodedInputStream::SetTotalBytesLimit(int)'
+  384 |   void SetTotalBytesLimit(int total_bytes_limit);
+      |        ^~~~~~~~~~~~~~~~~~
+/usr/include/google/protobuf/io/coded_stream.h:384:8: note:   candidate expects 1 argument, 2 provided
+[ 18%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/upgrade_proto.cpp.o
+make[2]: *** [src/caffe/CMakeFiles/caffe.dir/build.make:1420: src/caffe/CMakeFiles/caffe.dir/util/io.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+In file included from /usr/include/boost/bind/detail/requires_cxx11.hpp:9,
+                 from /usr/include/boost/bind/bind.hpp:24,
+                 from /usr/include/boost/bind.hpp:29,
+                 from /app/caffe/src/caffe/util/signal_handler.cpp:1:
+/usr/include/boost/bind.hpp:36:1: note: '#pragma message: The practice of declaring the Bind placeholders (_1, _2, ...) in the global namespace is deprecated. Please use <boost/bind/bind.hpp> + using namespace boost::placeholders, or define BOOST_BIND_GLOBAL_PLACEHOLDERS to retain the current behavior.'
+   36 | BOOST_PRAGMA_MESSAGE(
+      | ^~~~~~~~~~~~~~~~~~~~
+make[1]: *** [CMakeFiles/Makefile2:387: src/caffe/CMakeFiles/caffe.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2

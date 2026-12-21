@@ -1,0 +1,50 @@
+34:m4_define([OCAML__VERSION_MAJOR], [5])
+35:m4_define([OCAML__VERSION_MINOR], [5])
+36:m4_define([OCAML__VERSION_PATCHLEVEL], [0])
+37:# Note that the OCAML__VERSION_EXTRA string defined below is always empty
+39:m4_define([OCAML__VERSION_EXTRA], [dev0-2025-04-28])
+41:# The OCAML__VERSION_EXTRA_PREFIX macro defined below should be a
+44:# OCAML__VERSION_MAJOR.OCAML__VERSION_MINOR.OCAML__VERSION_PATCHLEVEL
+45:# and with an empty OCAML__VERSION_EXTRA string;
+48:m4_define([OCAML__VERSION_EXTRA_PREFIX], [+])
+49:m4_define([OCAML__VERSION_SHORT], [OCAML__VERSION_MAJOR.OCAML__VERSION_MINOR])
+50:# The OCAML__VERSION below must be in the format specified in stdlib/sys.mli
+51:m4_define([OCAML__VERSION],
+53:    OCAML__VERSION_SHORT.OCAML__VERSION_PATCHLEVEL,
+54:    m4_if(OCAML__VERSION_EXTRA,[],[],
+55:      OCAML__VERSION_EXTRA_PREFIX[]OCAML__VERSION_EXTRA))])
+63:]OCAML__VERSION[
+68:# file (See the OCAML__VERSION* macros there.)
+80:m4_define([OCAML__VERSION_NUMBER],
+83:    OCAML__VERSION_MAJOR,
+84:    OCAML__VERSION_MINOR,
+-rw-r--r-- 1 root root  4067 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/addrmap.c
+-rw-r--r-- 1 root root  5660 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/afl.c
+-rw-r--r-- 1 root root  9560 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/alloc.c
+-rw-r--r-- 1 root root 25784 2025-10-28 22:07:07.000000000 +0000 /app/ocaml/runtime/array.c
+-rw-r--r-- 1 root root 11368 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/backtrace.c
+-rw-r--r-- 1 root root 17837 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/backtrace_byt.c
+-rw-r--r-- 1 root root 14719 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/backtrace_nat.c
+-rw-r--r-- 1 root root 42736 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/bigarray.c
+-rw-r--r-- 1 root root  9483 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/blake2.c
+-rw-r--r-- 1 root root 13807 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/callback.c
+-rw-r--r-- 1 root root  2955 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/clambda_checks.c
+-rw-r--r-- 1 root root  6411 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/codefrag.c
+-rw-r--r-- 1 root root 12648 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/compare.c
+-rw-r--r-- 1 root root  7406 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/custom.c
+-rw-r--r-- 1 root root 20757 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/debugger.c
+-rw-r--r-- 1 root root 81558 2025-10-28 22:07:07.000000000 +0000 /app/ocaml/runtime/domain.c
+-rw-r--r-- 1 root root 11609 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/dynlink.c
+-rw-r--r-- 1 root root  6376 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/dynlink_nat.c
+-rw-r--r-- 1 root root 41102 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/extern.c
+-rw-r--r-- 1 root root  4292 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/fail.c
+-rw-r--r-- 1 root root  5863 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/fail_byt.c
+-rw-r--r-- 1 root root  5388 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/fail_nat.c
+-rw-r--r-- 1 root root 21039 2025-10-28 22:07:07.000000000 +0000 /app/ocaml/runtime/fiber.c
+-rw-r--r-- 1 root root 13679 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/finalise.c
+-rw-r--r-- 1 root root  5707 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/fix_code.c
+-rw-r--r-- 1 root root 30353 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/floats.c
+-rw-r--r-- 1 root root 12258 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/frame_descriptors.c
+-rw-r--r-- 1 root root 17168 2025-10-28 22:07:07.000000000 +0000 /app/ocaml/runtime/gc_ctrl.c
+-rw-r--r-- 1 root root  7520 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/gc_stats.c
+-rw-r--r-- 1 root root  9079 2025-10-28 22:07:06.000000000 +0000 /app/ocaml/runtime/globroots.c

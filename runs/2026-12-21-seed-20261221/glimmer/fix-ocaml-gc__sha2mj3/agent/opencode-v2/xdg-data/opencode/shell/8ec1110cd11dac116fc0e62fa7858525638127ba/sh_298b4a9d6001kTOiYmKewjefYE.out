@@ -1,0 +1,80 @@
+/tmp/parent.c:525:                                        caml_allocation_status(),
+44:/* Initial MARKED, UNMARKED, and GARBAGE values; any permutation would work */
+343:   to satisfy an allocation */
+525:  colour = caml_global_heap_state.MARKED;
+687:     marking. This is fine because marking can only make UNMARKED objects
+688:     MARKED or NOT_MARKABLE, all of which are treated identically here. */
+833:    if (Has_status_hd(hd, caml_global_heap_state.MARKED)) {
+989:  CAMLassert(Has_status_val(v, caml_global_heap_state.UNMARKED));
+1048:      /* MARKED header status means the location `p` points to a block that
+1051:      if (Has_status_val(v, caml_global_heap_state.MARKED)) {
+1083:    large allocations. We could find it in roots but those use
+1119:        if (Has_status_val(Val_hp(p), caml_global_heap_state.UNMARKED)) {
+1185:    allocations) to rewrite pointers, as well as two passes through the
+1259:       block here currently has the header status UNMARKED (because it was
+1260:       MARKED in the previous cycle). After compaction the shared pools will
+1261:       contain UNMARKED and GARBAGE from the "to" pools and UNMARKED from the
+1294:        } else if (Has_status_hd(h, caml_global_heap_state.UNMARKED)) {
+1362:          CAMLassert (!Has_status_hd(hd, caml_global_heap_state.MARKED));
+1365:          /* Reminder: since colours have rotated, UNMARKED indicates a MARKED
+1367:          if (Has_status_hd(hd, caml_global_heap_state.UNMARKED)) {
+1406:            /* Since there can be no blocks with the MARKED status, we use this
+1409:            *p = With_status_hd(hd, caml_global_heap_state.MARKED);
+1456:    field points to has the header status MARKED - if it does then the block
+1479:  /* Large allocations */
+1482:    if (Has_status_val(Val_hp(p), caml_global_heap_state.UNMARKED)) {
+1572:         this is fine: marking can only turn UNMARKED objects into MARKED or
+1647:  newg.UNMARKED     = oldg.MARKED;
+1648:  newg.GARBAGE      = oldg.UNMARKED;
+1649:  newg.MARKED       = oldg.GARBAGE; /* should be empty because
+  local->swept_large = a;
+  return (char*)a + LARGE_ALLOC_HEADER_SZ;
+}
+
+value* caml_shared_try_alloc(struct caml_heap_state* local, mlsize_t wosize,
+                             tag_t tag, reserved_t reserved)
+{
+  mlsize_t whsize = Whsize_wosize(wosize);
+  value* p;
+  uintnat colour;
+
+  CAMLassert (wosize > 0);
+  CAMLassert (tag != Infix_tag);
+
+  CAML_EV_ALLOC(wosize);
+
+  if (whsize <= SIZECLASS_MAX) {
+    struct heap_stats* s;
+    sizeclass sz = sizeclass_wsize[whsize];
+    CAMLassert(wsize_sizeclass[sz] >= whsize);
+    p = pool_allocate(local, sz);
+    if (!p) return 0;
+    s = &local->stats;
+    s->pool_live_blocks++;
+    s->pool_live_words += whsize;
+    s->pool_frag_words += wsize_sizeclass[sz] - whsize;
+  } else {
+    p = large_allocate(local, Bsize_wsize(whsize));
+    if (!p) return 0;
+  }
+  colour = caml_global_heap_state.MARKED;
+  Hd_hp (p) = Make_header_with_reserved(wosize, tag, colour, reserved);
+  /* Annotating a release barrier on `p` because TSan does not see the
+   * happens-before relationship established by address dependencies
+   * between the initializing writes here and the read in major_gc.c
+   * marking (#12894) */
+  CAML_TSAN_ANNOTATE_HAPPENS_BEFORE(p);
+#ifdef DEBUG
+  {
+    for (int i = 0; i < wosize; i++) {
+      Field(Val_hp(p), i) = Debug_free_major;
+    }
+  }
+#endif
+  return p;
+}
+
+/* Sweeping of the major heap shared pools */
+static intnat pool_sweep(struct caml_heap_state* local, pool** plist,
+                         sizeclass sz, int release_to_global_pool) {
+  intnat work;

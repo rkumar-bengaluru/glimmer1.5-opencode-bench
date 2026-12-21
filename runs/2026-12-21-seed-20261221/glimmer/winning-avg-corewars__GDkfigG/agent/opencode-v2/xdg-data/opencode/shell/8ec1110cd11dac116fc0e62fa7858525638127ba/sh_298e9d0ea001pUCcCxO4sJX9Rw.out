@@ -1,0 +1,29 @@
+/usr/local/bin/pmars
+pMARS v0.9.4, 04/07/22, corewar simulator with ICWS'94 extensions
+Copyright (C) 1993-95 Albert Ma, Na'ndor Sieben, Stefan Strack and Mintardjo Wangsaw
+Usage:
+   pmars [options] file1 [files ..]
+   The special file - stands for standard input
+
+Options:
+  -r # Rounds to play [1]              -e   Enter debugger                
+  -s # Size of core [8000]             -b   Brief mode (no source listings)
+  -c # Cycles until tie [80000]        -V   Verbose assembly              
+  -p # Max. processes [8000]           -k   Output in KotH format         
+  -l # Max. warrior length [100]       -8   Enforce ICWS'88 rules         
+  -d # Min. warriors distance          -f   Fixed position series         
+  -F $ Fixed position of warrior #2    -o   Sort result output by score   
+  -S # Size of P-space [1/16th core]   -P   Permutate starting positions  
+  -R # Read limit size                 -W # Read limit size               
+  -A   Assemble warriors only          -= $ Score formula $ [(W*W-1)/S]   
+total 64
+-rw-r--r-- 1 root root   763 Jul  8  2022 AUTHORS
+-rw-r--r-- 1 root root  1919 Aug 18  2000 CONTRIB
+-rw-r--r-- 1 root root 17997 Aug 19  2000 COPYING
+-rw-r--r-- 1 root root  1245 Jul  8  2022 ChangeLog
+-rw-r--r-- 1 root root  8290 Aug 31  2000 README
+drwxr-xr-x 2 root root  4096 Jul 17  2022 config
+drwxr-xr-x 4 root root  4096 Mar 21  2024 debian
+drwxr-xr-x 2 root root  4096 Sep  7  2025 doc
+drwxr-xr-x 2 root root  4096 Sep  7  2025 src
+drwxr-xr-x 2 root root  4096 Jul  7  2022 warriors

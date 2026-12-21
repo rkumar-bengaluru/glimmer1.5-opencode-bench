@@ -1,0 +1,17 @@
+Using default input encoding: UTF-8
+Loaded 1 password hash (7z, 7-Zip archive encryption [SHA256 256/256 AVX2 8x AES])
+Cost 1 (iteration count) is 524288 for all loaded hashes
+Cost 2 (padding size) is 3 for all loaded hashes
+Cost 3 (compression type) is 2 for all loaded hashes
+Cost 4 (data length) is 13 for all loaded hashes
+Will run 10 OpenMP threads
+Note: Passwords longer than 28 rejected
+Press Ctrl-C to abort, or send SIGUSR1 to john process for status
+1998             (secrets.7z)     
+1g 0:00:05:35 DONE (2026-12-21 13:00) 0.002982g/s 10.02p/s 10.02c/s 10.02C/s meow..Geronimo
+Use the "--show" option to display all of the cracked passwords reliably
+Session completed. 
+exit:0
+secrets.7z:1998
+
+1 password hash cracked, 0 left

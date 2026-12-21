@@ -1,0 +1,108 @@
+total 1664
+drwxr-xr-x 3 root root  4096 Oct 28  2025 .
+drwxr-xr-x 1 root root  4096 Oct 28  2025 ..
+-rw-r--r-- 1 root root  6127 Oct 28  2025 HACKING.adoc
+-rw-r--r-- 1 root root  4067 Oct 28  2025 addrmap.c
+-rw-r--r-- 1 root root  5660 Oct 28  2025 afl.c
+-rw-r--r-- 1 root root  9560 Oct 28  2025 alloc.c
+-rw-r--r-- 1 root root 54463 Oct 28  2025 amd64.S
+-rw-r--r-- 1 root root 24841 Oct 28  2025 amd64nt.asm
+-rw-r--r-- 1 root root 44652 Oct 28  2025 arm64.S
+-rw-r--r-- 1 root root 25784 Oct 28  2025 array.c
+-rw-r--r-- 1 root root 11368 Oct 28  2025 backtrace.c
+-rw-r--r-- 1 root root 17837 Oct 28  2025 backtrace_byt.c
+-rw-r--r-- 1 root root 14719 Oct 28  2025 backtrace_nat.c
+-rw-r--r-- 1 root root 42736 Oct 28  2025 bigarray.c
+-rw-r--r-- 1 root root  9483 Oct 28  2025 blake2.c
+-rw-r--r-- 1 root root 13807 Oct 28  2025 callback.c
+drwxr-xr-x 2 root root  4096 Oct 28  2025 caml
+-rw-r--r-- 1 root root  2955 Oct 28  2025 clambda_checks.c
+-rw-r--r-- 1 root root  6411 Oct 28  2025 codefrag.c
+-rw-r--r-- 1 root root 12648 Oct 28  2025 compare.c
+-rw-r--r-- 1 root root  7406 Oct 28  2025 custom.c
+-rw-r--r-- 1 root root 20757 Oct 28  2025 debugger.c
+-rw-r--r-- 1 root root 81558 Oct 28  2025 domain.c
+-rw-r--r-- 1 root root  2899 Oct 28  2025 dune
+-rw-r--r-- 1 root root 11609 Oct 28  2025 dynlink.c
+-rw-r--r-- 1 root root  6376 Oct 28  2025 dynlink_nat.c
+-rw-r--r-- 1 root root 41102 Oct 28  2025 extern.c
+-rw-r--r-- 1 root root  4292 Oct 28  2025 fail.c
+-rw-r--r-- 1 root root  5863 Oct 28  2025 fail_byt.c
+-rw-r--r-- 1 root root  5388 Oct 28  2025 fail_nat.c
+-rw-r--r-- 1 root root 21039 Oct 28  2025 fiber.c
+-rw-r--r-- 1 root root 13679 Oct 28  2025 finalise.c
+-rw-r--r-- 1 root root  5707 Oct 28  2025 fix_code.c
+-rw-r--r-- 1 root root 30353 Oct 28  2025 floats.c
+-rw-r--r-- 1 root root 12258 Oct 28  2025 frame_descriptors.c
+-rw-r--r-- 1 root root 17168 Oct 28  2025 gc_ctrl.c
+-rw-r--r-- 1 root root  7520 Oct 28  2025 gc_stats.c
+-rwxr-xr-x 1 root root  2705 Oct 28  2025 gen_primitives.sh
+-rwxr-xr-x 1 root root  2297 Oct 28  2025 gen_primsc.sh
+-rw-r--r-- 1 root root  9079 Oct 28  2025 globroots.c
+-rw-r--r-- 1 root root  9667 Oct 28  2025 hash.c
+-rw-r--r-- 1 root root  7172 Oct 28  2025 instrtrace.c
+-rw-r--r-- 1 root root 37347 Oct 28  2025 intern.c
+-rw-r--r-- 1 root root 40951 Oct 28  2025 interp.c
+-rw-r--r-- 1 root root 24114 Oct 28  2025 ints.c
+-rw-r--r-- 1 root root 33179 Oct 28  2025 io.c
+-rw-r--r-- 1 root root  7986 Oct 28  2025 lexing.c
+-rw-r--r-- 1 root root 20457 Oct 28  2025 lf_skiplist.c
+-rw-r--r-- 1 root root  1612 Oct 28  2025 main.c
+-rw-r--r-- 1 root root 78117 Oct 28  2025 major_gc.c
+-rw-r--r-- 1 root root 11133 Oct 28  2025 md5.c
+-rw-r--r-- 1 root root 26172 Oct 28  2025 memory.c
+-rw-r--r-- 1 root root 81969 Oct 28  2025 memprof.c
+-rw-r--r-- 1 root root  7224 Oct 28  2025 meta.c
+-rw-r--r-- 1 root root 37463 Oct 28  2025 minor_gc.c
+-rw-r--r-- 1 root root  8811 Oct 28  2025 misc.c
+-rw-r--r-- 1 root root 11592 Oct 28  2025 obj.c
+-rw-r--r-- 1 root root  9529 Oct 28  2025 parsing.c
+-rw-r--r-- 1 root root 15388 Oct 28  2025 platform.c
+-rw-r--r-- 1 root root 43023 Oct 28  2025 power.S
+-rw-r--r-- 1 root root  5293 Oct 28  2025 printexc.c
+-rw-r--r-- 1 root root  2538 Oct 28  2025 prng.c
+-rw-r--r-- 1 root root 42569 Oct 28  2025 riscv.S
+-rw-r--r-- 1 root root  2512 Oct 28  2025 roots.c
+-rw-r--r-- 1 root root 29875 Oct 28  2025 runtime_events.c
+-rw-r--r-- 1 root root 47691 Oct 28  2025 s390x.S
+-rw-r--r-- 1 root root  6658 Oct 28  2025 sak.c
+-rw-r--r-- 1 root root 54981 Oct 28  2025 shared_heap.c
+-rw-r--r-- 1 root root 22168 Oct 28  2025 signals.c
+-rw-r--r-- 1 root root  3397 Oct 28  2025 signals_nat.c
+-rw-r--r-- 1 root root  6012 Oct 28  2025 skiplist.c
+-rw-r--r-- 1 root root  7265 Oct 28  2025 startup_aux.c
+-rw-r--r-- 1 root root 20704 Oct 28  2025 startup_byt.c
+-rw-r--r-- 1 root root  5053 Oct 28  2025 startup_nat.c
+-rw-r--r-- 1 root root 13792 Oct 28  2025 str.c
+-rw-r--r-- 1 root root  6034 Oct 28  2025 sync.c
+-rw-r--r-- 1 root root  3186 Oct 28  2025 sync_posix.h
+-rw-r--r-- 1 root root 20622 Oct 28  2025 sys.c
+-rw-r--r-- 1 root root 20562 Oct 28  2025 tsan.c
+-rw-r--r-- 1 root root 13154 Oct 28  2025 unix.c
+-rw-r--r-- 1 root root 15482 Oct 28  2025 weak.c
+-rw-r--r-- 1 root root 39093 Oct 28  2025 win32.c
+-rw-r--r-- 1 root root  4066 Oct 28  2025 zstd.c
+total 2336
+drwxr-xr-x 1 root root   4096 Oct 28  2025 .
+drwxr-xr-x 1 root root   4096 Oct 28  2025 ..
+-rw-r--r-- 1 root root 319736 Oct 28  2025 .depend
+-rw-r--r-- 1 root root    980 Oct 28  2025 .depend.menhir
+-rw-r--r-- 1 root root    185 Oct 28  2025 .editorconfig
+-rw-r--r-- 1 root root  10409 Oct 28  2025 .gitattributes
+drwxr-xr-x 4 root root   4096 Oct 28  2025 .github
+-rw-r--r-- 1 root root   7750 Oct 28  2025 .gitignore
+-rw-r--r-- 1 root root    208 Oct 28  2025 .gitmodules
+5.5.0+dev0-2025-04-28
+
+# Starting with OCaml 4.14, although the version string that appears above is
+# still correct and this file can thus still be used to figure it out,
+# the version itself is actually defined in the build-aux/ocaml_version.m4
+# file (See the OCAML__VERSION* macros there.)
+# To update the present VERSION file:
+# 1. Update build-aux/ocaml_version.m4
+# 2. Run tools/autogen.
+# 3. If you are in a context where version control matters,
+# commit the changes to both build-aux/ocaml_version.m4 and VERSION.
+# The version string must be in the format described in stdlib/sys.mli
+/usr/bin/bash: line 1: ocaml: command not found
+ls: cannot access '/usr/bin/*ocaml*': No such file or directory

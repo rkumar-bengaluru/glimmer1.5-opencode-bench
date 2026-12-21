@@ -1,0 +1,4 @@
+  File "/tmp/opencode/gen.py", line 113
+    build_move(sp, new_ep='-', ep_re=f'({"chr(97+nf)}6)')
+                                         ^
+SyntaxError: unterminated string literal (detected at line 113)

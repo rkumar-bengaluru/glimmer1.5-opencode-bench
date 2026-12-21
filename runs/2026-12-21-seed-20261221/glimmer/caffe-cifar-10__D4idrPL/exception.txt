@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "~/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/single_step.py", line 77, in _run_agent
+    await self._run_agent_phase(
+    ...<5 lines>...
+    )
+  File "~/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/trial.py", line 800, in _run_agent_phase
+    await wait_for_real_time(
+    ...<6 lines>...
+    )
+  File "~/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/deadline.py", line 56, in wait_for_real_time
+    result = await aw
+             ^^^^^^^^
+  File "~/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 202, in wrapper
+    return await fn(self, instruction, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/opencode_v2.py", line 420, in run
+    await self.exec_as_agent(
+    ...<8 lines>...
+    )
+  File "~/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1126, in exec_as_agent
+    return await self._exec(
+           ^^^^^^^^^^^^^^^^^
+        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "~/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/agents/installed/base.py", line 1093, in _exec
+    raise self._classify_exec_error(command, result)
+harbor.agents.installed.base.NonZeroAgentExitCodeError: Command failed (exit 1): set -o pipefail; /root/.harbor/agents/opencode-v2/node_modules/.bin/opencode run --standalone --model=openrouter/meta/muse-glimmer-1.5 --format=json --thinking --auto 2>&1 </tmp/opencode-v2-instruction-6f05e719593a4491811595a41c2f2582.txt | stdbuf -oL tee /logs/agent/opencode-v2.txt
+stdout: {"type":"step_start","timestamp":1797856925243,"sessionID":"ses_d6760745cffelOPJ2gB74zkxau","part":{"id":"prt_2989f963b001bXbIoVy41HlLfl","sessionID":"ses_d6760745cffelOPJ2gB74zkxau","messageID":"msg_2989f93530015o6rLkbt5L7zq2","type":"step-start"}}
+ ... [92829 chars truncated] ... e":"reasoning","timestamp":1797857086970,"sessionID":"ses_d6760745cffelOPJ2gB74zkxau","part":{"id":"prt_298a20d68001YdEEyOeDbc989G","sessionID":"ses_d6760745cffelOPJ2gB74zkxau","messageID":"msg_298a20b01001E6Ul5MpTfwYqlD","type":"reasoning","text":"Good configure. Build.","metadata":{"reasoningField":"reasoning","reasoningDetails":[{"type":"reasoning.text","text":"Good configure. Build.","format":"unknown","index":0}]},"time":{"start":1797857086825,"end":1797857086970}}}
+{"type":"error","timestamp":1797857268314,"sessionID":"ses_d6760745cffelOPJ2gB74zkxau","error":{"type":"unknown","message":"Transport: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"}}
+
+stderr: None

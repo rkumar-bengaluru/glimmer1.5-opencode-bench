@@ -1,0 +1,16 @@
+       ORG          0
+       SPL.B  $     5, $     0     
+       ADD.AB #     4, $     2     
+       MOV.I  $     1, @     1     
+       JMP.B  $    -2, $     0     
+       DAT.F  #     0, #     0     
+       ADD.AB #    -4, $     2     
+       MOV.I  $     1, @     1     
+       JMP.B  $    -2, $     0     
+       DAT.F  #     0, #     0     
+       END
+stone : Results: 0 74 26
+paper : Results: 0 0 100
+vampire : Results: 80 20 0
+snake : Results: 0 100 0
+g2-clear : Results: 0 100 0

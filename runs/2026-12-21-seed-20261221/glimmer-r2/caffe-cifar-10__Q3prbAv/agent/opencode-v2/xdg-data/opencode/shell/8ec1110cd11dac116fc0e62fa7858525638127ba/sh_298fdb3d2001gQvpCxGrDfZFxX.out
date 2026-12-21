@@ -1,0 +1,37 @@
+Creating lmdb...
+I20261221 14:24:53.758685  8983 db_lmdb.cpp:35] Opened lmdb examples/cifar10/cifar10_train_lmdb
+I20261221 14:24:53.763535  8983 convert_cifar_data.cpp:52] Writing Training data
+I20261221 14:24:53.763553  8983 convert_cifar_data.cpp:55] Training Batch 1
+I20261221 14:24:53.810500  8983 convert_cifar_data.cpp:55] Training Batch 2
+I20261221 14:24:53.859306  8983 convert_cifar_data.cpp:55] Training Batch 3
+I20261221 14:24:53.889693  8983 convert_cifar_data.cpp:55] Training Batch 4
+I20261221 14:24:54.061919  8983 convert_cifar_data.cpp:55] Training Batch 5
+I20261221 14:24:56.181910  8983 convert_cifar_data.cpp:73] Writing Testing data
+I20261221 14:24:56.183219  8983 db_lmdb.cpp:35] Opened lmdb examples/cifar10/cifar10_test_lmdb
+Computing image mean...
+I20261221 14:24:56.410091  8984 db_lmdb.cpp:35] Opened lmdb examples/cifar10/cifar10_train_lmdb
+I20261221 14:24:56.414377  8984 compute_image_mean.cpp:70] Starting iteration
+I20261221 14:24:56.425820  8984 compute_image_mean.cpp:95] Processed 10000 files.
+I20261221 14:24:56.436635  8984 compute_image_mean.cpp:95] Processed 20000 files.
+I20261221 14:24:56.445103  8984 compute_image_mean.cpp:95] Processed 30000 files.
+I20261221 14:24:56.449900  8984 compute_image_mean.cpp:95] Processed 40000 files.
+I20261221 14:24:56.454818  8984 compute_image_mean.cpp:95] Processed 50000 files.
+I20261221 14:24:56.454901  8984 compute_image_mean.cpp:108] Write to examples/cifar10/mean.binaryproto
+I20261221 14:24:56.455830  8984 compute_image_mean.cpp:114] Number of channels: 3
+I20261221 14:24:56.455839  8984 compute_image_mean.cpp:119] mean_value channel [0]: 125.307
+I20261221 14:24:56.457820  8984 compute_image_mean.cpp:119] mean_value channel [1]: 122.95
+I20261221 14:24:56.457836  8984 compute_image_mean.cpp:119] mean_value channel [2]: 113.865
+Done.
+-rw-r--r-- 1 root root  13K Dec 21 14:24 examples/cifar10/mean.binaryproto
+
+examples/cifar10/cifar10_test_lmdb:
+total 40M
+-rw-r--r-- 1 root root  40M Dec 21 14:24 data.mdb
+-rw-r--r-- 1 root root 8.0K Dec 21 14:24 lock.mdb
+
+examples/cifar10/cifar10_train_lmdb:
+total 197M
+-rw-r--r-- 1 root root 197M Dec 21 14:24 data.mdb
+-rw-r--r-- 1 root root 8.0K Dec 21 14:24 lock.mdb
+197M	examples/cifar10/cifar10_train_lmdb
+40M	examples/cifar10/cifar10_test_lmdb

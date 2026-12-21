@@ -1,0 +1,145 @@
+commit 650dba427e0a9dcd118f41a4c5e35c8017550a5a
+Author: Test User <test@example.com>
+Date:   Sat Sep 13 17:54:33 2025 +0000
+
+    Move to Stanford
+
+ _includes/about.md    |  4 ++--
+ _layouts/default.html | 32 +++++++++++++++++---------------
+ 2 files changed, 19 insertions(+), 17 deletions(-)
+===
+commit 650dba427e0a9dcd118f41a4c5e35c8017550a5a
+Author: Test User <test@example.com>
+Date:   Sat Sep 13 17:54:33 2025 +0000
+
+    Move to Stanford
+
+diff --git a/_includes/about.md b/_includes/about.md
+index 5322c14..7561d9e 100644
+--- a/_includes/about.md
++++ b/_includes/about.md
+@@ -1,3 +1,3 @@
+-I am a sixth year PhD student at the [Paul G. Allen School of Computer Science & Engineering](https://www.cs.washington.edu/) at The University of Washington, where I am advised by [Tim Althoff](http://www.timalthoff.com/). I am affiliated with [UW NLP](https://twitter.com/uwnlp).
++I am a Postdoctoral Researcher at Stanford CS.
+ 
+-**I am looking for a full time job!** If you think we would be a good match, please reach out. Previously, I was a Student Researcher at [Google Research](https://research.google/), an ML Research Intern at [Apple Health AI](https://machinelearning.apple.com/work-with-us) and a data scientist and the second full-time employee at [HealthRhythms](https://www.healthrhythms.com). 
+\ No newline at end of file
++Previously, I was a Student Researcher at [Google Research](https://research.google/), an ML Research Intern at [Apple Health AI](https://machinelearning.apple.com/work-with-us) and a data scientist and the second full-time employee at [HealthRhythms](https://www.healthrhythms.com). 
+\ No newline at end of file
+diff --git a/_layouts/default.html b/_layouts/default.html
+index 3fe07ee..cff5b5e 100644
+--- a/_layouts/default.html
++++ b/_layouts/default.html
+@@ -27,7 +27,9 @@
+     <link href="css/bootstrap.min.css" rel="stylesheet">
+     <link href="css/style.css" rel="stylesheet">
+ 
+-    <link href="https://fonts.googleapis.com/css?family=Noto+Sans+HK:100,300|Barlow+Condensed|PT+Mono|PT+Serif&display=swap" rel="stylesheet">
++    <link
++        href="https://fonts.googleapis.com/css?family=Noto+Sans+HK:100,300|Barlow+Condensed|PT+Mono|PT+Serif&display=swap"
++        rel="stylesheet">
+ 
+ </head>
+ 
+@@ -38,7 +40,7 @@
+             <div class="jumbotron">
+                 <div class="row">
+                     <h3>
+-                        PhD Student @ UW CSE
++                        Postdoc @ Stanford
+                     </h3>
+                 </div>
+                 <div class="row">
+@@ -88,7 +90,7 @@
+         <div class="row">
+             <div class="col-md-12">
+                 <h2>Publications</h2>
+-                {% assign sorted_pubs = site.publications | sort: 'year' | reverse %} 
++                {% assign sorted_pubs = site.publications | sort: 'year' | reverse %}
+                 {% for pub in sorted_pubs %}
+                 <div class="row">
+                     <div class="col-md-3 hide-on-small">
+@@ -99,22 +101,22 @@
+                     <div class="col-md-9">
+                         <p><b>{{pub.title}}</b></p>
+                         <p>
+-                            {% if pub.author contains "Michael Merrill" %} 
+-                                {% assign a = pub.author | split: 'Michael Merrill' %} 
+-                                {{a[0]}}<span class="author">Michael Merrill</span>{{a[1]}} 
+-                            {% elsif pub.author contains "Mike A. Merrill*" %} 
+-                                {% assign a = pub.author | split: 'Mike A. Merrill' %} 
+-                                {{a[0]}}<span class="author">Mike A. Merrill*</span>{{a[1]}} 
+-                            {% elsif pub.author contains "Mike A. Merrill" %} 
+-                                {% assign a = pub.author | split: 'Mike A. Merrill' %} 
+-                                {{a[0]}}<span class="author">Mike A. Merrill</span>{{a[1]}} 
++                            {% if pub.author contains "Michael Merrill" %}
++                            {% assign a = pub.author | split: 'Michael Merrill' %}
++                            {{a[0]}}<span class="author">Michael Merrill</span>{{a[1]}}
++                            {% elsif pub.author contains "Mike A. Merrill*" %}
++                            {% assign a = pub.author | split: 'Mike A. Merrill' %}
++                            {{a[0]}}<span class="author">Mike A. Merrill*</span>{{a[1]}}
++                            {% elsif pub.author contains "Mike A. Merrill" %}
++                            {% assign a = pub.author | split: 'Mike A. Merrill' %}
++                            {{a[0]}}<span class="author">Mike A. Merrill</span>{{a[1]}}
+ 
+                             {% endif %}
+                         </p>
+-                        <p><span class = "venue">{{pub.venue}}</span>, {{pub.year}} {% if pub.pdf_path %}
++                        <p><span class="venue">{{pub.venue}}</span>, {{pub.year}} {% if pub.pdf_path %}
+                             <a href="{{pub.pdf_path}}">[PDF]</a> {% endif %}
+                             {% for link in pub.other_links %}
+-                            <a href="{{link.url}}">[{{link.name}}]</a> 
++                            <a href="{{link.url}}">[{{link.name}}]</a>
+                             {% endfor %}
+                             {{pub.notes}}
+                         </p>
+@@ -123,7 +125,7 @@
+                 </div>
+                 {% endfor %}
+             </div>
+-            
++
+         </div>
+ 
+     </div>
+===FSCK===
+unreachable tree 1498e4311d7a856fad7a330f1b679008fe588713
+unreachable tree 5928be8a201023ce6b15b730779b8f5ab6e6dd3b
+unreachable commit abf822f38414c1d50c7981d4e54e82120a82033e
+unreachable tree b630b6654bfddf29733e092a25ff1f44747ff7eb
+unreachable tree d158a09ea45f8d50b58826609e1594f44f835676
+unreachable tree 54d9db37029485aed2292826903cfae6059f3bc6
+unreachable blob 7561d9eea0b5acae867453d9581ae0b28eca99a7
+unreachable tree bcb9163e5eaf384f01aa1bdeea364f7aefbb7e82
+unreachable blob c34932644cbc1dbc70259e82a41ab842a4281fee
+unreachable tree d77119fe108c01adebf3a1813ac3105f7f245fb4
+unreachable tree 03da0cd52b808195c775febc9497a470f2fc6067
+unreachable tree 4baa486255e0aecb82cdfda0cfce0c181071a5ca
+unreachable tree 759a800805ecd014431a5ed856f01cd0df17365a
+unreachable tree c88241c5333b5abf67f51dd565b02086ac7a6a64
+unreachable blob fd828609a8cd9bd140ecb692386b96cc6c23e1f1
+unreachable tree 2e5b2b36d42c9b6f5cec52a53a329a92252ef674
+unreachable tree 74b33dbbdfa43612f77c20c2325c93aa5f53b848
+unreachable commit a5d320eb3c55cef1cfee62246e9a971d76e567b6
+unreachable blob b95bb6c2252655c1175126f002b166d62bfbe7a8
+unreachable blob 098ca944979e9701bc44c1f7a29cbc5017cae011
+unreachable commit 476ce7dbb0fcfad2dda62c99828a36a6ef7555cb
+unreachable tree b0ac2ae4c54d7e4639647f0091f6f074728eec35
+unreachable tree e51c0a57a5527a4cccb57e944c9d22ba3da3f810
+unreachable blob 57bd42b07152257f0c4256c9d423a21a257ffc2d
+unreachable commit 650dba427e0a9dcd118f41a4c5e35c8017550a5a
+unreachable commit 96eda6816f3b737e57f16dc257eec9cc1cb1a143
+unreachable commit b0d59cded7105fea91a4ea0008098295d8895786
+unreachable tree badda775823dd538616a8b603cbad2b76531b1c0
+unreachable blob c47d068395783817d7547c8ea27d561d7634eb88
+unreachable blob cff5b5e3eb1946c84586040dd9674a720873ed26
+unreachable tree 17be78667464cdac6ca71c2cdda4c7e6d7c1ff75
+unreachable blob 3a1eea5d08fee52baac9619f5fdea3e159f9d138
+unreachable commit b4a65945e0d5da0605760ebd76496edd5c9c39b5
+unreachable tree d146393d3e64efd69035c38f632c7e99529d1d21
+unreachable commit e0f652bb1b5e9a4471d9d9f45436bb12d40eabb1
+unreachable tree 6877b634e4aa51b1ef850af4f54696329eca14d7
+unreachable blob 8aef9b49e2b89b87fd62129a7d4ab39fa28d6a16
+unreachable blob b80717e195a395502559ecc9d3b010f177b571b4
+unreachable blob d9c7a0f400fdb528bc17e76f849af5fe436f21d6
+unreachable tree f0ff89fb9a60394e0116e23f4d8d1af97d2d4699

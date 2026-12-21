@@ -1,0 +1,30 @@
+3a70c96 Merge pull request #15283 from NickBarnes/sweep-opt
+daea7e3 Speed up pool_sweep: hoist loop invariants, batch stats, track run ends.
+11332a9 Merge pull request #15280 from NickBarnes/gcrate
+1f73966 Merge pull request #15285 from NickBarnes/gc-work-events
+47587ee Respond to review comments: add ephe mark/sweep counters, emit at slice end, only when non-zero.
+fe77a8a runtime: caml_redarken_pool is dead code, remove (#15284)
+c4476c4 Add runtime-events counters for per-slice sweep and mark work.
+cce5c6e Add a test measuring GC mark, sweep, promotion and compaction speeds.
+dcfadad Fix compact heap skipping pool stats free if no live blocks (#15127)
+289054a runtime/weak.c: avoid iterating over all keys in [blit]
+7c6c082 testsuite: add a test that fragments the sizeclass pools (#14818)
+c07a44f Fix termination of caml_shutdown() with ephemerons (#14906)
+aa616ba [minor] major_gc.c: redundant definition of [num_domains_to_ephe_sweep]
+2e3d683 major_gc.c: prepare for ephe sweeping synchronously during phase change
+ac291c2 major_gc.c: sweep ephemerons when orphaning
+acc0a07 [refactor] major_gc.c: caml_ephe_{marking,sweeping}_ongoing()
+9fd63a7 [refactor] major_gc.c: global_prepare_for_ephe_{marking,sweeping}
+dfbe585 [refactor] major_gc.c: introduce [prepare_for_ephe_sweeping]
+8ae70b9 typechecker: reduce memory use in counter-example search (#14727)
+ba714c5 feat: Domains inherit backtrace_enabled
+c89bff1 This is a rebase of the following patch by @stedolan:
+c6f5521 runtime: caml_finalise_heap should first adopt all orphan pools
+4cf2337 Make the runtime compile again with clang 18 in C23 mode
+f10a8bc Align statically allocated blocks on sizeof(value) (#15429)
+98eff34 Merge pull request #14571 from NickBarnes/faster-oldify-upstream
+daea7e3 Speed up pool_sweep: hoist loop invariants, batch stats, track run ends.
+1532ddc Rewrite oldify_one and oldify_mopup for speed.
+fe77a8a runtime: caml_redarken_pool is dead code, remove (#15284)
+dcfadad Fix compact heap skipping pool stats free if no live blocks (#15127)
+ad5719c Merge pull request #13533 from edwintorok/doc-random

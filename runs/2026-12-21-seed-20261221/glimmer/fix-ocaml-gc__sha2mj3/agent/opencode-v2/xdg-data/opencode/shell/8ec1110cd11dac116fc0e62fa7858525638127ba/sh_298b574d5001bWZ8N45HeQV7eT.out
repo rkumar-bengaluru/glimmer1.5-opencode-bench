@@ -1,0 +1,40 @@
+  OCAMLDOC build/libref/out_channel.odoc
+  OCAMLDOC build/libref/pair.odoc
+  OCAMLDOC build/libref/parsing.odoc
+  OCAMLDOC build/libref/pqueue.odoc
+  OCAMLDOC build/libref/printexc.odoc
+  OCAMLDOC build/libref/printf.odoc
+  OCAMLDOC build/libref/queue.odoc
+  OCAMLDOC build/libref/random.odoc
+  OCAMLDOC build/libref/repr.odoc
+  OCAMLDOC build/libref/result.odoc
+  OCAMLDOC build/libref/runtime_events.odoc
+  OCAMLDOC build/libref/scanf.odoc
+  OCAMLDOC build/libref/semaphore.odoc
+  OCAMLDOC build/libref/seq.odoc
+  OCAMLDOC build/libref/set.odoc
+  OCAMLDOC build/libref/stack.odoc
+  OCAMLDOC build/libref/stdLabels.odoc
+  OCAMLDOC build/libref/stdlib.odoc
+  OCAMLDOC build/libref/str.odoc
+  OCAMLDOC build/libref/string.odoc
+  OCAMLDOC build/libref/stringLabels.odoc
+  OCAMLDOC build/libref/sys.odoc
+  OCAMLDOC build/libref/thread.odoc
+  OCAMLDOC build/libref/type.odoc
+  OCAMLDOC build/libref/uchar.odoc
+  OCAMLDOC build/libref/unit.odoc
+  OCAMLDOC build/libref/unix.odoc
+  OCAMLDOC build/libref/unixLabels.odoc
+  OCAMLDOC build/libref/weak.odoc
+  OCAMLDOC build/libref/camlinternalFormat.odoc
+  OCAMLDOC build/libref/camlinternalFormatBasics.odoc
+  OCAMLDOC build/libref/camlinternalLazy.odoc
+  OCAMLDOC build/libref/camlinternalMod.odoc
+  OCAMLDOC build/libref/camlinternalOO.odoc
+  OCAMLDOC build/compilerlibref/Compiler_libs.odoc
+  OCAMLDOC build/man/Stdlib.3o
+make[4]: Leaving directory '/app/ocaml/api_docgen/ocamldoc'
+make[3]: Leaving directory '/app/ocaml/api_docgen'
+make[2]: Leaving directory '/app/ocaml'
+make[1]: Leaving directory '/app/ocaml'

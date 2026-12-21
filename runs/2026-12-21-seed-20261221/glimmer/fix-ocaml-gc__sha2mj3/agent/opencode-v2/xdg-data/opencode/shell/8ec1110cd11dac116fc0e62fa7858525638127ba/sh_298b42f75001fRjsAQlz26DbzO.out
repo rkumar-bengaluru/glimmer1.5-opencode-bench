@@ -1,0 +1,2 @@
+runtime/caml/mlvalues.h:210:#define Wosize_hp(hp) (Wosize_hd (Hd_hp (hp)))
+runtime/caml/mlvalues.h:222:#define Whsize_hp(hp) (Whsize_wosize (Wosize_hp (hp)))

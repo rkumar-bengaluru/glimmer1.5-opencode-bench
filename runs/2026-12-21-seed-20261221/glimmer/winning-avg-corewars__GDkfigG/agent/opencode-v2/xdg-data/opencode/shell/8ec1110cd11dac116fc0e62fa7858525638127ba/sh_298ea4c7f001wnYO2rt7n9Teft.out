@@ -1,0 +1,86 @@
+       ORG          0
+       ADD.AB #     4, $     3     
+       MOV.I  $     2, @     2     
+       JMP.B  $    -2, $     0     
+       DAT.F  #     0, #     0     
+       END
+After pass 0
+Instruction (physical line, instr):
+
+(    6) ;assert CORESIZE == 8000
+(    8) start   add #4, 3
+(    9)         mov 2, @2  
+(   10)         jmp -2
+(   11)         dat #0, #0
+(   13)         end start
+
+***END*OF*PASS***
+
+Parameter checking:
+Current parameter for ';assert': 8000 ==8000
+
+After pass 1
+Instruction (physical line, instr):
+
+(    8) ADD #4,3
+(    9) MOV 2,@2
+(   10) JMP -2
+(   11) DAT #0,#0
+(   13) END 0
+
+***END*OF*PASS***
+
+Label references:
+Group label(s):
+start 
+Reference:
+(LABEL):    0
+
+Group label(s):
+PSPACESIZE 
+Reference:
+(TEXT):
+500
+
+Group label(s):
+WRITELIMIT 
+Reference:
+(TEXT):
+8000
+
+Group label(s):
+READLIMIT 
+Reference:
+(TEXT):
+8000
+
+Group label(s):
+ROUNDS 
+Reference:
+(TEXT):
+1
+
+Group label(s):
+WARRIORS 
+Reference:
+(TEXT):
+1
+
+Group label(s):
+VERSION 
+Reference:
+(TEXT):
+94
+
+Group label(s):
+MINDISTANCE 
+Reference:
+(TEXT):
+100
+
+Group label(s):
+MAXLENGTH 
+Reference:
+(TEXT):
+100
+

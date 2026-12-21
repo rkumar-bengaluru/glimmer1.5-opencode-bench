@@ -1,0 +1,74 @@
+{
+  "model": "openrouter/meta/muse-glimmer-1.5",
+  "small_model": "openrouter/meta/muse-glimmer-1.5",
+  "agent": {
+    "title": {
+      "disable": true
+    },
+    "summary": {
+      "disable": true
+    }
+  },
+  "provider": {
+    "openrouter": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OpenRouter",
+      "options": {
+        "baseURL": "{env:OPENROUTER_BASE_URL}",
+        "apiKey": "{env:OPENROUTER_KEY}"
+      },
+      "models": {
+        "meta/muse-glimmer-1.5": {
+          "name": "Muse Glimmer 1.5",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          },
+          "options": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64,
+            "reasoningEffort": "high",
+            "provider": {
+              "only": [
+                "deepinfra"
+              ],
+              "allow_fallbacks": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "providers": {
+    "openrouter": {
+      "models": {
+        "meta/muse-glimmer-1.5": {
+          "name": "Muse Glimmer 1.5",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          },
+          "options": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 64,
+            "reasoningEffort": "high",
+            "provider": {
+              "only": [
+                "deepinfra"
+              ],
+              "allow_fallbacks": false
+            }
+          }
+        }
+      },
+      "name": "OpenRouter",
+      "settings": {
+        "baseURL": "https://openrouter.ai/api/v1",
+        "apiKey": "{env:OPENROUTER_KEY}"
+      },
+      "package": "@opencode/ai/providers/openai-compatible"
+    }
+  }
+}

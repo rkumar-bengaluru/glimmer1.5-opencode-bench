@@ -1,0 +1,52 @@
+Makefile
+Makefile.djg
+Makefile.wat
+alldisp.c
+asm.c
+asm.h
+asm.o
+cdb.c
+cdb.o
+clparse.c
+clparse.o
+config.h
+curdisp.c
+disasm.c
+disasm.o
+eval.c
+eval.o
+global.c
+global.h
+global.o
+grxdisp.c
+gtdisp.c
+lnxdisp.c
+lnxdisp.h
+pmars
+pmars.c
+pmars.o
+pmarsicn.h
+pos.c
+pos.o
+sim.c
+sim.h
+sim.o
+str_eng.c
+str_eng.o
+token.c
+token.o
+uidisp.c
+xgraphio.c
+xwindisp.c
+xwindisp.h
+grep: /app/pmars-0.9.4/src/pmars: binary file matches
+grep: /app/pmars-0.9.4/src/clparse.o: binary file matches
+grep: /app/pmars-0.9.4/src/str_eng.o: binary file matches
+/app/pmars-0.9.4/src/clparse.c:71:       *optKotH, *optLength, *opt88, *optDistance, *optFixedSeries, *optFixedPosition,
+/app/pmars-0.9.4/src/clparse.c:505:         0, optFixedSeries);
+/app/pmars-0.9.4/src/clparse.c:507:         0, optFixedPosition);
+/app/pmars-0.9.4/src/xwindisp.c:174:extern char *noFixedFont;
+/app/pmars-0.9.4/src/xwindisp.c:1588:      my_err(noFixedFont);
+/app/pmars-0.9.4/src/str_eng.c:222:char   *noFixedFont = "Can't even open font \"fixed\", giving up\n";
+/app/pmars-0.9.4/src/str_eng.c:403:char   *optFixedSeries = "Fixed position series";
+/app/pmars-0.9.4/src/str_eng.c:404:char   *optFixedPosition = "Fixed position of warrior #2";

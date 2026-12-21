@@ -1,0 +1,9 @@
+exit:2
+Can't locate Compress/Raw/Lzma.pm in @INC (you may need to install the Compress::Raw::Lzma module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.38.2 /usr/local/share/perl/5.38.2 /usr/lib/x86_64-linux-gnu/perl5/5.38 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.38 /usr/share/perl/5.38 /usr/local/lib/site_perl) at john/run/7z2john.pl line 6.
+BEGIN failed--compilation aborted at john/run/7z2john.pl line 6.
+0 hash.txt
+total 12
+-rw-r--r-- 1 root root  474 Dec 21 12:54 err.txt
+-rw-r--r-- 1 root root    0 Dec 21 12:54 hash.txt
+drwxr-xr-x 1 root root 4096 Oct 31  2025 john
+-rw-r--r-- 1 root root  215 Oct 24  2025 secrets.7z

@@ -1,0 +1,62 @@
+Cloning into '/app/caffe'...
+Note: switching to 'eeebdab16155d34ff8f5f42137da7df4d1c7eab0'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+total 112K
+-rw-r--r--  1 root root 4.1K Dec 21 14:08 CMakeLists.txt
+-rw-r--r--  1 root root 1.9K Dec 21 14:08 CONTRIBUTING.md
+-rw-r--r--  1 root root  620 Dec 21 14:08 CONTRIBUTORS.md
+-rw-r--r--  1 root root  210 Dec 21 14:08 INSTALL.md
+-rw-r--r--  1 root root 2.1K Dec 21 14:08 LICENSE
+-rw-r--r--  1 root root  24K Dec 21 14:08 Makefile
+-rw-r--r--  1 root root 4.6K Dec 21 14:08 Makefile.config.example
+-rw-r--r--  1 root root 2.1K Dec 21 14:08 README.md
+-rw-r--r--  1 root root 1.2K Dec 21 14:08 caffe.cloc
+drwxr-xr-x  5 root root 4.0K Dec 21 14:08 cmake
+drwxr-xr-x  5 root root 4.0K Dec 21 14:08 data
+drwxr-xr-x  4 root root 4.0K Dec 21 14:08 docker
+drwxr-xr-x  6 root root 4.0K Dec 21 14:08 docs
+drwxr-xr-x 15 root root 4.0K Dec 21 14:08 examples
+drwxr-xr-x  3 root root 4.0K Dec 21 14:08 include
+drwxr-xr-x  5 root root 4.0K Dec 21 14:08 matlab
+drwxr-xr-x  7 root root 4.0K Dec 21 14:08 models
+drwxr-xr-x  3 root root 4.0K Dec 21 14:08 python
+drwxr-xr-x  3 root root 4.0K Dec 21 14:08 scripts
+drwxr-xr-x  4 root root 4.0K Dec 21 14:08 src
+drwxr-xr-x  3 root root 4.0K Dec 21 14:08 tools
+eeebdab Merge pull request #5530 from willyd/nccl-py3
+1.0
+cifar10_full.prototxt
+cifar10_full_sigmoid_solver.prototxt
+cifar10_full_sigmoid_solver_bn.prototxt
+cifar10_full_sigmoid_train_test.prototxt
+cifar10_full_sigmoid_train_test_bn.prototxt
+cifar10_full_solver.prototxt
+cifar10_full_solver_lr1.prototxt
+cifar10_full_solver_lr2.prototxt
+cifar10_full_train_test.prototxt
+cifar10_quick.prototxt
+cifar10_quick_solver.prototxt
+cifar10_quick_solver_lr1.prototxt
+cifar10_quick_train_test.prototxt
+convert_cifar_data.cpp
+create_cifar10.sh
+readme.md
+train_full.sh
+train_full_sigmoid.sh
+train_full_sigmoid_bn.sh
+train_quick.sh

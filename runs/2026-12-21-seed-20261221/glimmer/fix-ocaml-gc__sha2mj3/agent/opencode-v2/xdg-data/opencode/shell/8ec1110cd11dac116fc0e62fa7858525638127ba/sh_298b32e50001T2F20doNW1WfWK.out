@@ -1,0 +1,60 @@
+Makefile:1229:  shared_heap \
+Makefile:1246:runtime_BYTECODE_C_SOURCES = \
+Makefile:1259:runtime_NATIVE_C_SOURCES = \
+Makefile:1306:  $(runtime_BYTECODE_C_SOURCES:.c=.b.$(O)) $(winpthreads_OBJECTS)
+Makefile:1312:libcamlrund_OBJECTS = $(runtime_BYTECODE_C_SOURCES:.c=.bd.$(O)) \
+Makefile:1316:  $(runtime_BYTECODE_C_SOURCES:.c=.bi.$(O)) $(winpthreads_OBJECTS)
+Makefile:1319:  $(runtime_BYTECODE_C_SOURCES:.c=.bpic.$(O)) $(winpthreads_OBJECTS)
+Makefile:1322:  $(runtime_NATIVE_C_SOURCES:.c=.n.$(O)) $(runtime_ASM_OBJECTS) \
+Makefile:1326:  $(runtime_NATIVE_C_SOURCES:.c=.nd.$(O)) $(runtime_ASM_OBJECTS:.$(O)=.d.$(O)) \
+Makefile:1330:  $(runtime_NATIVE_C_SOURCES:.c=.ni.$(O)) $(runtime_ASM_OBJECTS:.$(O)=.i.$(O)) \
+Makefile:1333:libasmrunpic_OBJECTS = $(runtime_NATIVE_C_SOURCES:.c=.npic.$(O)) \
+Makefile:1367:runtime/primitives: runtime/gen_primitives.sh $(runtime_BYTECODE_C_SOURCES)
+Makefile:1368:	$(V_GEN)runtime/gen_primitives.sh $@ $(runtime_BYTECODE_C_SOURCES)
+Makefile:1372:                    runtime/primitives $(runtime_BYTECODE_C_SOURCES) \
+Makefile:1591:  $(basename $(runtime_BYTECODE_C_SOURCES) runtime/instrtrace))
+Makefile:1593:runtime_DEP_FILES += $(addsuffix .n, $(basename $(runtime_NATIVE_C_SOURCES)))
+total 20
+drwxr-xr-x 1 root root 4096 Oct 28  2025 .
+drwxr-xr-x 1 root root 4096 Dec 21 13:02 ..
+drwxr-xr-x 1 root root 4096 Dec 21 13:03 ocaml
+/app/ocaml/appveyor.yml
+/app/ocaml/.depend.menhir
+/app/ocaml/.depend
+/app/ocaml/VERSION
+/app/ocaml/LICENSE
+/app/ocaml/CODE_OF_CONDUCT.md
+/app/ocaml/Makefile.common
+/app/ocaml/.ocp-indent
+/app/ocaml/aclocal.m4
+/app/ocaml/.mailmap
+/app/ocaml/README.adoc
+/app/ocaml/Makefile.config.in
+/app/ocaml/BOOTSTRAP.adoc
+/app/ocaml/HACKING.adoc
+/app/ocaml/.gitattributes
+/app/ocaml/README.win32.adoc
+/app/ocaml/configure.ac
+/app/ocaml/configure
+/app/ocaml/.gitignore
+/app/ocaml/Makefile.build_config.in
+/app/ocaml/.gitmodules
+/app/ocaml/Makefile.config_if_required
+/app/ocaml/CONTRIBUTING.md
+/app/ocaml/Makefile.cross
+/app/ocaml/.editorconfig
+/app/ocaml/dune
+/app/ocaml/Makefile
+/app/ocaml/Makefile.best_binaries
+/app/ocaml/Makefile.dev
+/app/ocaml/ocaml-variants.opam
+/app/ocaml/Makefile.menhir
+/app/ocaml/INSTALL.adoc
+/app/ocaml/Changes
+/app/ocaml/ocaml-variants.install
+/app/ocaml/dune-project
+/app/ocaml/config.status
+/app/ocaml/Makefile.build_config
+/app/ocaml/libtool
+/app/ocaml/config.log
+/app/ocaml/Makefile.config

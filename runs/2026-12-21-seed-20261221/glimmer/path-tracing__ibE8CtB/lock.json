@@ -1,0 +1,105 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "path-tracing",
+        "type": "local",
+        "digest": "sha256:dfff1e9272b44ff8918e0b28414b126c21a6703cf76a6fb88122c44bff41f943",
+        "source": "terminal-bench",
+        "path": "~/.harbor-data/terminal-bench/path-tracing"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent": {
+        "name": "opencode-v2",
+        "model_name": "openrouter/meta/muse-glimmer-1.5",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {
+            "version": "2.4.5",
+            "opencode_config": {
+                "model": "openrouter/meta/muse-glimmer-1.5",
+                "small_model": "openrouter/meta/muse-glimmer-1.5",
+                "agent": {
+                    "title": {
+                        "disable": true
+                    },
+                    "summary": {
+                        "disable": true
+                    }
+                },
+                "provider": {
+                    "openrouter": {
+                        "npm": "@ai-sdk/openai-compatible",
+                        "name": "OpenRouter",
+                        "options": {
+                            "baseURL": "{env:OPENROUTER_BASE_URL}",
+                            "apiKey": "{env:OPENROUTER_KEY}"
+                        },
+                        "models": {
+                            "meta/muse-glimmer-1.5": {
+                                "name": "Muse Glimmer 1.5",
+                                "limit": {
+                                    "context": 65536,
+                                    "output": 8192
+                                },
+                                "options": {
+                                    "temperature": 1.0,
+                                    "top_p": 0.95,
+                                    "top_k": 64,
+                                    "reasoningEffort": "high",
+                                    "provider": {
+                                        "only": [
+                                            "deepinfra"
+                                        ],
+                                        "allow_fallbacks": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "env": {
+            "OPENROUTER_BASE_URL": "https://openrouter.ai/api/v1",
+            "OPENROUTER_KEY": "<redacted>"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "record": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "mounts": [
+            {
+                "type": "bind",
+                "source": "~/.cache/harbor-agents/opencode-2.4.5/nvm",
+                "target": "/root/.nvm",
+                "read_only": true
+            },
+            {
+                "type": "bind",
+                "source": "~/.cache/harbor-agents/opencode-2.4.5/opencode-v2",
+                "target": "/root/.harbor/agents/opencode-v2",
+                "read_only": true
+            }
+        ],
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "shared"
+    },
+    "artifacts": [],
+    "override_error_policy": {}
+}

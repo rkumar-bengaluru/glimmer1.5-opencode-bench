@@ -1,0 +1,9 @@
+daea7e37b92bb154509d0abb21a5b93062b2d399 2026-11-10 14:18:03 +0000 Speed up pool_sweep: hoist loop invariants, batch stats, track run ends.
+commit daea7e37b92bb154509d0abb21a5b93062b2d399
+Author: Nick Barnes <Nick.Barnes@pobox.com>
+Date:   Tue Nov 10 14:18:03 2026 +0000
+
+    Speed up pool_sweep: hoist loop invariants, batch stats, track run ends.
+
+ runtime/shared_heap.c | 48 ++++++++++++++++++++++++++++++------------------
+ 1 file changed, 30 insertions(+), 18 deletions(-)

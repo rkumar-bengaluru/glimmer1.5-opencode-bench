@@ -1,0 +1,13 @@
+/usr/bin/bash: line 1: file: command not found
+total 24
+drwxr-xr-x 1 root root  4096 Oct 31  2025 .
+drwxr-xr-x 1 root root  4096 Dec 21 14:01 ..
+-rwxr-xr-x 1 root root 14520 Oct 31  2025 vulnerable
+  File: /app/vulnerable
+  Size: 14520     	Blocks: 32         IO Block: 4096   regular file
+Device: 0,63	Inode: 130894      Links: 1
+Access: (0755/-rwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2025-10-31 02:51:22.000000000 +0000
+Modify: 2025-10-31 02:51:22.000000000 +0000
+Change: 2026-12-21 14:01:38.187736418 +0000
+ Birth: 2026-12-21 14:01:38.187648335 +0000

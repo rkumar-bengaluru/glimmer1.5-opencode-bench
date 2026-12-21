@@ -1,0 +1,134 @@
+runtime/caml/mlvalues.h:162:#define Wosize_hd(hd) ((mlsize_t) (((hd) & HEADER_WOSIZE_MASK) \
+runtime/caml/mlvalues.h:225:#define Whsize_hd(hd) (Whsize_wosize (Wosize_hd (hd)))
+runtime/caml/mlvalues.h:162:#define Wosize_hd(hd) ((mlsize_t) (((hd) & HEADER_WOSIZE_MASK) \
+runtime/caml/mlvalues.h:225:#define Whsize_hd(hd) (Whsize_wosize (Wosize_hd (hd)))
+336:static intnat pool_sweep(struct caml_heap_state* local,
+337-                         pool**,
+338-                         sizeclass sz,
+339-                         int release_to_global_pool);
+340-static void pool_finalise(struct caml_heap_state* local, pool**, sizeclass sz);
+341-
+342-/* Adopt pool from the pool_freelist avail and full pools
+343-   to satisfy an allocation */
+344-static pool* pool_global_adopt(struct caml_heap_state* local, sizeclass sz)
+345-{
+346-  pool* r = NULL;
+347-  int adopted_pool = 0;
+348-
+349-  /* probably no available pools out there to be had */
+350-  if( !atomic_load_relaxed(&pool_freelist.global_avail_pools[sz]) &&
+351-      !atomic_load_relaxed(&pool_freelist.global_full_pools[sz]) )
+352-    return NULL;
+353-
+354-  /* Haven't managed to find a pool locally, try the global ones */
+355-  caml_plat_lock_blocking(&pool_freelist.lock);
+356-  if( atomic_load_relaxed(&pool_freelist.global_avail_pools[sz]) ) {
+357-    r = atomic_load_relaxed(&pool_freelist.global_avail_pools[sz]);
+358-
+359-    if( r ) {
+360-      atomic_store_relaxed(&pool_freelist.global_avail_pools[sz], r->next);
+361-      r->next = 0;
+362-      r->owner = local->owner;
+363-      local->avail_pools[sz] = r;
+364-      adopt_pool_stats_with_lock(local, r, sz);
+365-
+366-      #ifdef DEBUG
+367-      {
+368-        value* next_obj = r->next_obj;
+369-        while( next_obj ) {
+370-          CAMLassert(POOL_BLOCK_FREE_HP(next_obj));
+371-          next_obj = (value*)next_obj[1];
+372-        }
+373-      }
+374-      #endif
+375-
+376-    }
+377-  }
+378-
+379-  /* There were no global avail pools, so let's adopt one of the full ones and
+380-     try our luck sweeping it later on */
+381-  if( !r ) {
+382-    r = atomic_load_relaxed(&pool_freelist.global_full_pools[sz]);
+383-
+384-    if( r ) {
+385-      atomic_store_relaxed(&pool_freelist.global_full_pools[sz], r->next);
+386-      r->next = local->full_pools[sz];
+387-      r->owner = local->owner;
+388-      local->full_pools[sz] = r;
+389-      adopt_pool_stats_with_lock(local, r, sz);
+390-
+391-      adopted_pool = 1;
+392-      r = 0; // this pool is full
+393-    }
+394-  }
+395-
+396-  caml_plat_unlock(&pool_freelist.lock);
+397-
+398-  if( !r && adopted_pool ) {
+399-    Caml_state->major_work_done_between_slices +=
+400:      pool_sweep(local, &local->full_pools[sz], sz, 0);
+401-    r = local->avail_pools[sz];
+402-  }
+403-
+404-  CAMLassert(r == NULL || r->owner == local->owner);
+405-  return r;
+406-}
+407-
+408-/* Allocating an object from a pool */
+409-static pool* pool_find(struct caml_heap_state* local, sizeclass sz) {
+410-  pool* r;
+411-
+412-  /* Hopefully we have a pool we can use directly */
+413-  r = local->avail_pools[sz];
+414-  if (r) return r;
+415-
+416-  /* Otherwise, try to sweep until we find one */
+417-  while (!local->avail_pools[sz] && local->unswept_avail_pools[sz]) {
+418-    Caml_state->major_work_done_between_slices +=
+419:      pool_sweep(local, &local->unswept_avail_pools[sz], sz, 0);
+420-  }
+421-
+422-  r = local->avail_pools[sz];
+423-  if (r) return r;
+424-
+425-  /* Haven't managed to find a pool locally, try the global ones */
+426-  r = pool_global_adopt(local, sz);
+427-  if (r) return r;
+428-
+429-  /* Failing that, we need to allocate a new pool */
+430-  r = pool_acquire(local);
+431-  if (!r) return 0; /* if we can't allocate, give up */
+432-
+433-  local->stats.pool_words += POOL_WSIZE;
+434-  if (local->stats.pool_words > local->stats.pool_max_words)
+435-    local->stats.pool_max_words = local->stats.pool_words;
+436-  local->stats.pool_frag_words += POOL_HEADER_WSIZE + wastage_sizeclass[sz];
+437-
+438-  /* Having allocated a new pool, set it up for size sz */
+439-  local->avail_pools[sz] = r;
+440-  pool_initialize(r, sz, local->owner);
+441-
+442-  return r;
+443-}
+444-
+445-static void* pool_allocate(struct caml_heap_state* local, sizeclass sz) {
+446-  value* p;
+447-  value* next;
+448-  pool* r = pool_find(local, sz);
+449-
+450-  if (!r) return 0;
+451-
+452-  p = r->next_obj;
+453-  /* assert that p is inside the pool */
+454-  CAMLassert(p >= (value*)POOL_FIRST_BLOCK(r, sz));
+455-  CAMLassert(p < (value*)r + POOL_WSIZE);
+456-  CAMLassert(POOL_BLOCK_FREE_HP(p));
+457-
+458-  /* in this case there are more free blocks immediately after */
+459-  if( Wosize_hp(p) > 0 ) {
+460-    next = (value*)(p + wsize_sizeclass[sz]);
+461-    /* we update the pool header of the next block */
+462-    *next = POOL_FREE_HEADER(Wosize_hp(p) - 1);
+463-    /* also copy the next_obj pointer from p */
+464-    CAMLassert(p[1] == 0 || POOL_BLOCK_FREE_HP(p[1]));
+465-    next[1] = p[1];

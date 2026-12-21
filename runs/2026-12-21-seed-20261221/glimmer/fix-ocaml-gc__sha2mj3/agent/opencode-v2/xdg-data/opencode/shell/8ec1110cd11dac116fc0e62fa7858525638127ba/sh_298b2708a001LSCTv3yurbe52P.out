@@ -1,0 +1,52 @@
+10
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+checking whether pthreads work with "-pthread" and "-lpthread"... yes
+checking for joinable pthread attribute... PTHREAD_CREATE_JOINABLE
+checking whether more special flags are required for pthreads... no
+checking for PTHREAD_PRIO_INHERIT... yes
+checking arguments for pthread_getaffinity_np... GNU
+checking for prctl... yes
+checking for pthread_setname_np... yes
+checking for pthread_set_name_np... no
+checking for SetThreadDescription... no
+configure: the threads library is supported
+checking whether the assembler supports --debug-prefix-map... yes
+checking whether the assembler supports CFI directives... yes
+configure: not using frame pointers
+checking whether mmap supports huge pages... yes
+checking for patdiff... no
+checking for diff... diff
+checking whether diff supports --color={auto,always,never}... yes
+checking whether diff supports --strip-trailing-cr... yes
+checking whether diff supports -u... yes
+checking whether mmap supports MAP_STACK... yes
+configure: creating ./config.status
+config.status: creating Makefile.build_config
+config.status: creating Makefile.config
+config.status: creating stdlib/sys.ml
+config.status: creating manual/src/version.tex
+config.status: creating manual/src/html_processing/src/common.ml
+config.status: creating otherlibs/dynlink/dynlink_config.ml
+config.status: creating utils/config.common.ml
+config.status: creating utils/config.generated.ml
+config.status: creating compilerlibs/META
+config.status: creating otherlibs/dynlink/META
+config.status: creating otherlibs/runtime_events/META
+config.status: creating stdlib/META
+config.status: creating ocamldoc/META
+config.status: creating otherlibs/unix/META
+config.status: creating otherlibs/str/META
+config.status: creating otherlibs/systhreads/META
+config.status: creating ocamltest/ocamltest_config.ml
+config.status: creating runtime/caml/exec.h
+config.status: creating runtime/caml/m.h
+config.status: creating runtime/caml/s.h
+config.status: creating runtime/caml/version.h
+config.status: linking file_formats/cmo_format.mli to otherlibs/dynlink/dynlink_cmo_format.mli
+config.status: linking file_formats/cmxs_format.mli to otherlibs/dynlink/dynlink_cmxs_format.mli
+config.status: linking otherlibs/dynlink/dynlink_platform_intf.ml to otherlibs/dynlink/dynlink_platform_intf.mli
+config.status: linking otherlibs/unix/unix_unix.ml to otherlibs/unix/unix.ml
+config.status: linking ocamltest/ocamltest_unix_real.ml to ocamltest/ocamltest_unix.ml
+config.status: executing libtool commands
+config.status: executing shebang commands
+config.status: executing links commands

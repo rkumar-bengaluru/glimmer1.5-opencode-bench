@@ -1,0 +1,4 @@
+0x3043 b'P3\n%d %d\n255\n\x00%d %d %d\n\x00Wrote im'
+0x3051 b'%d %d %d\n\x00Wrote image to %s\n\x00\x00\x00C'
+0x311b b'image.ppm\x00Done.\n\x00\x00\x00\x80@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+b'P3\n2400 1800\n255\n159 197 255\n1'

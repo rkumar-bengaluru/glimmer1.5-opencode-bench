@@ -1,0 +1,216 @@
+lrwxrwxrwx 1 root root 19 Jan 14  2023 /usr/bin/nm -> x86_64-linux-gnu-nm
+lrwxrwxrwx 1 root root 24 Jan 14  2023 /usr/bin/strings -> x86_64-linux-gnu-strings
+
+/usr/local/bin/python3
+/usr/bin/perl
+/usr/bin/od
+/usr/bin/strings
+/usr/bin/nm
+/usr/bin/objdump
+/usr/bin/readelf
+/usr/bin/gcc
+/usr/bin/cc
+
+Python 3.13.7
+
+total 71580
+drwxr-xr-x 1 root root       4096 Oct 31  2025 .
+drwxr-xr-x 1 root root       4096 Aug 11  2025 ..
+-rwxr-xr-x 1 root root      68496 Sep 20  2022 [
+-rwxr-xr-x 1 root root      31040 Nov 21  2024 addpart
+lrwxrwxrwx 1 root root         26 Jan 14  2023 addr2line -> x86_64-linux-gnu-addr2line
+-rwxr-xr-x 1 root root      18752 May 25  2023 apt
+-rwxr-xr-x 1 root root      88456 May 25  2023 apt-cache
+-rwxr-xr-x 1 root root      22920 May 25  2023 apt-cdrom
+-rwxr-xr-x 1 root root      26944 May 25  2023 apt-config
+-rwxr-xr-x 1 root root      51592 May 25  2023 apt-get
+-rwxr-xr-x 1 root root      27972 May 25  2023 apt-key
+-rwxr-xr-x 1 root root      59784 May 25  2023 apt-mark
+lrwxrwxrwx 1 root root         19 Jan 14  2023 ar -> x86_64-linux-gnu-ar
+-rwxr-xr-x 1 root root      43888 Sep 20  2022 arch
+lrwxrwxrwx 1 root root         19 Jan 14  2023 as -> x86_64-linux-gnu-as
+lrwxrwxrwx 1 root root         21 Jun 17  2022 awk -> /etc/alternatives/awk
+-rwxr-xr-x 1 root root      60400 Sep 20  2022 b2sum
+-rwxr-xr-x 1 root root      48016 Sep 20  2022 base32
+-rwxr-xr-x 1 root root      48016 Sep 20  2022 base64
+-rwxr-xr-x 1 root root      43856 Sep 20  2022 basename
+-rwxr-xr-x 1 root root      56208 Sep 20  2022 basenc
+-rwxr-xr-x 1 root root    1265648 Apr 18  2025 bash
+-rwxr-xr-x 1 root root       6865 Apr 18  2025 bashbug
+lrwxrwxrwx 1 root root         24 Jan 14  2023 c++filt -> x86_64-linux-gnu-c++filt
+lrwxrwxrwx 1 root root         21 Nov 17  2020 c89 -> /etc/alternatives/c89
+-rwxr-xr-x 1 root root        428 Nov 17  2020 c89-gcc
+lrwxrwxrwx 1 root root         21 Nov 17  2020 c99 -> /etc/alternatives/c99
+-rwxr-xr-x 1 root root        454 Nov 17  2020 c99-gcc
+-rwxr-xr-x 1 root root       6894 Aug  5  2025 c_rehash
+lrwxrwxrwx 1 root root          3 May  7  2023 captoinfo -> tic
+-rwxr-xr-x 1 root root      44016 Sep 20  2022 cat
+lrwxrwxrwx 1 root root         20 Jan  8  2023 cc -> /etc/alternatives/cc
+-rwxr-sr-x 1 root shadow    80376 Apr  7  2025 chage
+-rwxr-xr-x 1 root root      14584 Mar  5  2023 chattr
+-rwxr-xr-x 1 root root      68720 Sep 20  2022 chcon
+-rwsr-xr-x 1 root root      62672 Apr  7  2025 chfn
+-rwxr-xr-x 1 root root      68656 Sep 20  2022 chgrp
+-rwxr-xr-x 1 root root      64496 Sep 20  2022 chmod
+-rwxr-xr-x 1 root root      55616 Nov 21  2024 choom
+-rwxr-xr-x 1 root root      72752 Sep 20  2022 chown
+-rwxr-xr-x 1 root root      67904 Nov 21  2024 chrt
+-rwsr-xr-x 1 root root      52880 Apr  7  2025 chsh
+-rwxr-xr-x 1 root root     142384 Sep 20  2022 cksum
+-rwxr-xr-x 1 root root      14584 May  7  2023 clear
+-rwxr-xr-x 1 root root      14488 Apr 18  2025 clear_console
+-rwxr-xr-x 1 root root      52176 Feb  3  2023 cmp
+-rwxr-xr-x 1 root root      48048 Sep 20  2022 comm
+-rwxr-xr-x 1 root root     151152 Sep 20  2022 cp
+lrwxrwxrwx 1 root root          6 Jan  8  2023 cpp -> cpp-12
+lrwxrwxrwx 1 root root         23 Apr  7  2025 cpp-12 -> x86_64-linux-gnu-cpp-12
+-rwxr-xr-x 1 root root     122032 Sep 20  2022 csplit
+-rwxr-xr-x 1 root root      48112 Sep 20  2022 cut
+-rwxr-xr-x 1 root root     125640 Jan  5  2023 dash
+-rwxr-xr-x 1 root root     121904 Sep 20  2022 date
+-rwxr-xr-x 1 root root      89240 Sep 20  2022 dd
+-rwxr-xr-x 1 root root      24358 Jul  9  2022 deb-systemd-helper
+-rwxr-xr-x 1 root root       6241 Jul  2  2022 deb-systemd-invoke
+-rwxr-xr-x 1 root root       2859 Jan  8  2023 debconf
+-rwxr-xr-x 1 root root      11541 Jan  8  2023 debconf-apt-progress
+-rwxr-xr-x 1 root root        608 Jan  8  2023 debconf-communicate
+-rwxr-xr-x 1 root root       1719 Jan  8  2023 debconf-copydb
+-rwxr-xr-x 1 root root        647 Jan  8  2023 debconf-escape
+-rwxr-xr-x 1 root root       2995 Jan  8  2023 debconf-set-selections
+-rwxr-xr-x 1 root root       1827 Jan  8  2023 debconf-show
+-rwxr-xr-x 1 root root      31040 Nov 21  2024 delpart
+-rwxr-xr-x 1 root root     102200 Sep 20  2022 df
+-rwxr-xr-x 1 root root     155216 Feb  3  2023 diff
+-rwxr-xr-x 1 root root      68752 Feb  3  2023 diff3
+-rwxr-xr-x 1 root root     151344 Sep 20  2022 dir
+-rwxr-xr-x 1 root root      52144 Sep 20  2022 dircolors
+-rwxr-xr-x 1 root root      39760 Sep 20  2022 dirname
+-rwxr-xr-x 1 root root      88656 Nov 21  2024 dmesg
+lrwxrwxrwx 1 root root          8 Dec 19  2022 dnsdomainname -> hostname
+lrwxrwxrwx 1 root root          8 Dec 19  2022 domainname -> hostname
+-rwxr-xr-x 1 root root     318096 May 11  2023 dpkg
+-rwxr-xr-x 1 root root     170512 May 11  2023 dpkg-deb
+-rwxr-xr-x 1 root root     158264 May 11  2023 dpkg-divert
+-rwxr-xr-x 1 root root      21206 May 11  2023 dpkg-maintscript-helper
+-rwxr-xr-x 1 root root     162384 May 11  2023 dpkg-query
+-rwxr-xr-x 1 root root       4186 May 11  2023 dpkg-realpath
+-rwxr-xr-x 1 root root     129520 May 11  2023 dpkg-split
+-rwxr-xr-x 1 root root      63824 May 11  2023 dpkg-statoverride
+-rwxr-xr-x 1 root root      88560 May 11  2023 dpkg-trigger
+-rwxr-xr-x 1 root root     175440 Sep 20  2022 du
+lrwxrwxrwx 1 root root         20 Jan 14  2023 dwp -> x86_64-linux-gnu-dwp
+-rwxr-xr-x 1 root root      43856 Sep 20  2022 echo
+-rwxr-xr-x 1 root root         41 Jan 24  2023 egrep
+lrwxrwxrwx 1 root root         24 Jan 14  2023 elfedit -> x86_64-linux-gnu-elfedit
+-rwxr-xr-x 1 root root      48536 Sep 20  2022 env
+-rwxr-xr-x 1 root root      43952 Sep 20  2022 expand
+-rwxr-sr-x 1 root shadow    31184 Apr  7  2025 expiry
+-rwxr-xr-x 1 root root     117808 Sep 20  2022 expr
+-rwxr-xr-x 1 root root      85200 Sep 20  2022 factor
+-rwxr-xr-x 1 root root      23072 Apr  7  2025 faillog
+-rwxr-xr-x 1 root root      35136 Nov 21  2024 fallocate
+-rwxr-xr-x 1 root root      35664 Sep 20  2022 false
+-rwxr-xr-x 1 root root         41 Jan 24  2023 fgrep
+-rwxr-xr-x 1 root root      35184 Nov 21  2024 fincore
+-rwxr-xr-x 1 root root     224848 Jan  8  2023 find
+-rwxr-xr-x 1 root root      85600 Nov 21  2024 findmnt
+-rwxr-xr-x 1 root root      35216 Nov 21  2024 flock
+-rwxr-xr-x 1 root root      48016 Sep 20  2022 fmt
+-rwxr-xr-x 1 root root      43920 Sep 20  2022 fold
+lrwxrwxrwx 1 root root          6 Jan  8  2023 gcc -> gcc-12
+lrwxrwxrwx 1 root root         23 Apr  7  2025 gcc-12 -> x86_64-linux-gnu-gcc-12
+lrwxrwxrwx 1 root root          9 Jan  8  2023 gcc-ar -> gcc-ar-12
+lrwxrwxrwx 1 root root         26 Apr  7  2025 gcc-ar-12 -> x86_64-linux-gnu-gcc-ar-12
+lrwxrwxrwx 1 root root          9 Jan  8  2023 gcc-nm -> gcc-nm-12
+lrwxrwxrwx 1 root root         26 Apr  7  2025 gcc-nm-12 -> x86_64-linux-gnu-gcc-nm-12
+lrwxrwxrwx 1 root root         13 Jan  8  2023 gcc-ranlib -> gcc-ranlib-12
+lrwxrwxrwx 1 root root         30 Apr  7  2025 gcc-ranlib-12 -> x86_64-linux-gnu-gcc-ranlib-12
+lrwxrwxrwx 1 root root          7 Jan  8  2023 gcov -> gcov-12
+lrwxrwxrwx 1 root root         24 Apr  7  2025 gcov-12 -> x86_64-linux-gnu-gcov-12
+lrwxrwxrwx 1 root root         12 Jan  8  2023 gcov-dump -> gcov-dump-12
+lrwxrwxrwx 1 root root         29 Apr  7  2025 gcov-dump-12 -> x86_64-linux-gnu-gcov-dump-12
+lrwxrwxrwx 1 root root         12 Jan  8  2023 gcov-tool -> gcov-tool-12
+lrwxrwxrwx 1 root root         29 Apr  7  2025 gcov-tool-12 -> x86_64-linux-gnu-gcov-tool-12
+-rwxr-xr-x 1 root root      27392 Aug 25  2025 gencat
+-rwxr-xr-x 1 root root      27136 Aug 25  2025 getconf
+-rwxr-xr-x 1 root root      36320 Aug 25  2025 getent
+-rwxr-xr-x 1 root root      35136 Nov 21  2024 getopt
+lrwxrwxrwx 1 root root         21 Jan 14  2023 gold -> x86_64-linux-gnu-gold
+lrwxrwxrwx 1 root root         27 Jan 14  2023 gp-archive -> x86_64-linux-gnu-gp-archive
+lrwxrwxrwx 1 root root         31 Jan 14  2023 gp-collect-app -> x86_64-linux-gnu-gp-collect-app
+lrwxrwxrwx 1 root root         32 Jan 14  2023 gp-display-html -> x86_64-linux-gnu-gp-display-html
+lrwxrwxrwx 1 root root         31 Jan 14  2023 gp-display-src -> x86_64-linux-gnu-gp-display-src
+lrwxrwxrwx 1 root root         32 Jan 14  2023 gp-display-text -> x86_64-linux-gnu-gp-display-text
+-rwsr-xr-x 1 root root      88496 Apr  7  2025 gpasswd
+-rwxr-xr-x 1 root root     474112 Mar 26  2023 gpgv
+lrwxrwxrwx 1 root root         22 Jan 14  2023 gprof -> x86_64-linux-gnu-gprof
+lrwxrwxrwx 1 root root         24 Jan 14  2023 gprofng -> x86_64-linux-gnu-gprofng
+-rwxr-xr-x 1 root root     203152 Jan 24  2023 grep
+-rwxr-xr-x 1 root root      43920 Sep 20  2022 groups
+-rwxr-xr-x 2 root root       2346 Apr 10  2022 gunzip
+-rwxr-xr-x 1 root root       6447 Apr 10  2022 gzexe
+-rwxr-xr-x 1 root root      98136 Apr 10  2022 gzip
+-rwxr-xr-x 1 root root      51600 Nov 21  2024 hardlink
+-rwxr-xr-x 1 root root      48080 Sep 20  2022 head
+-rwxr-xr-x 1 root root      39760 Sep 20  2022 hostid
+-rwxr-xr-x 1 root root      22680 Dec 19  2022 hostname
+lrwxrwxrwx 1 root root          7 Nov 21  2024 i386 -> setarch
+-rwxr-xr-x 1 root root      64648 Aug 25  2025 iconv
+-rwxr-xr-x 1 root root      48144 Sep 20  2022 id
+-rwxr-xr-x 1 root root      63808 May  7  2023 infocmp
+lrwxrwxrwx 1 root root          3 May  7  2023 infotocap -> tic
+-rwxr-xr-x 1 root root     159544 Sep 20  2022 install
+-rwxr-xr-x 1 root root      35136 Nov 21  2024 ionice
+-rwxr-xr-x 1 root root      35200 Nov 21  2024 ipcmk
+-rwxr-xr-x 1 root root      35136 Nov 21  2024 ipcrm
+-rwxr-xr-x 1 root root      76096 Nov 21  2024 ipcs
+-rwxr-xr-x 1 root root      14664 Jul 28  2023 ischroot
+-rwxr-xr-x 1 root root      56304 Sep 20  2022 join
+-rwxr-xr-x 1 root root      51520 Nov 21  2024 last
+lrwxrwxrwx 1 root root          4 Nov 21  2024 lastb -> last
+-rwxr-xr-x 1 root root      32512 Apr  7  2025 lastlog
+lrwxrwxrwx 1 root root         19 Jan 14  2023 ld -> x86_64-linux-gnu-ld
+lrwxrwxrwx 1 root root         23 Jan 14  2023 ld.bfd -> x86_64-linux-gnu-ld.bfd
+lrwxrwxrwx 1 root root         24 Jan 14  2023 ld.gold -> x86_64-linux-gnu-ld.gold
+lrwxrwxrwx 1 root root         27 Aug 25  2025 ld.so -> /lib64/ld-linux-x86-64.so.2
+-rwxr-xr-x 1 root root       5407 Aug 25  2025 ldd
+-rwxr-xr-x 1 root root      39760 Sep 20  2022 link
+lrwxrwxrwx 1 root root          7 Nov 21  2024 linux32 -> setarch
+lrwxrwxrwx 1 root root          7 Nov 21  2024 linux64 -> setarch
+-rwxr-xr-x 1 root root      72824 Sep 20  2022 ln
+-rwxr-xr-x 1 root root      47272 Aug 25  2025 locale
+-rwxr-xr-x 1 root root     298912 Aug 25  2025 localedef
+-rwxr-xr-x 1 root root      56216 Nov 21  2024 logger
+-rwxr-xr-x 1 root root      53024 Apr  7  2025 login
+-rwxr-xr-x 1 root root      39760 Sep 20  2022 logname
+-rwxr-xr-x 1 root root     151344 Sep 20  2022 ls
+-rwxr-xr-x 1 root root      14584 Mar  5  2023 lsattr
+-rwxr-xr-x 1 root root     207168 Nov 21  2024 lsblk
+-rwxr-xr-x 1 root root     129344 Nov 21  2024 lscpu
+-rwxr-xr-x 1 root root     123192 Nov 21  2024 lsfd
+-rwxr-xr-x 1 root root     100672 Nov 21  2024 lsipc
+-rwxr-xr-x 1 root root      35312 Nov 21  2024 lsirq
+-rwxr-xr-x 1 root root      72400 Nov 21  2024 lslocks
+-rwxr-xr-x 1 root root      96576 Nov 21  2024 lslogins
+-rwxr-xr-x 1 root root      67904 Nov 21  2024 lsmem
+-rwxr-xr-x 1 root root      84288 Nov 21  2024 lsns
+lrwxrwxrwx 1 root root         11 Jan  8  2023 lto-dump -> lto-dump-12
+lrwxrwxrwx 1 root root         28 Apr  7  2025 lto-dump-12 -> x86_64-linux-gnu-lto-dump-12
+-rwxr-xr-x 1 root root     158376 Jun 17  2022 mawk
+-rwxr-xr-x 1 root root      35200 Nov 21  2024 mcookie
+-rwxr-xr-x 1 root root      52176 Sep 20  2022 md5sum
+lrwxrwxrwx 1 root root          6 Sep 20  2022 md5sum.textutils -> md5sum
+-rwxr-xr-x 1 root root       7469 Aug 25  2025 memusage
+-rwxr-xr-x 1 root root      23232 Aug 25  2025 memusagestat
+-rwxr-xr-x 1 root root      18744 Nov 21  2024 mesg
+-rwxr-xr-x 1 root root      97552 Sep 20  2022 mkdir
+-rwxr-xr-x 1 root root      68784 Sep 20  2022 mkfifo
+-rwxr-xr-x 1 root root      72912 Sep 20  2022 mknod
+-rwxr-xr-x 1 root root      43952 Sep 20  2022 mktemp
+-rwxr-xr-x 1 root root      59712 Nov 21  2024 more
+-rwsr-xr-x 1 root root      59704 Nov 21  2024 mount
+-rwxr-xr-x 1 root root      18744 Nov 21  2024 mountpoint
+-rwxr-xr-x 1 root root       6499 Aug 25  2025 mtrace
+-rwxr-xr-x 1 root root     142968 Sep 20  2022 mv
+-rwxr-xr-x 1 root root      35136 Nov 21  2024 namei
+/usr/bin/bash: line 8: hexdump: command not found

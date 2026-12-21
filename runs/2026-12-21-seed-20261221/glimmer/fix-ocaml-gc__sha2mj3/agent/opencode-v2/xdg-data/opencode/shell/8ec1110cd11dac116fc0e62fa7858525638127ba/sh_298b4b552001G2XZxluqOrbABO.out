@@ -1,0 +1,7 @@
+== runtime/caml/major_gc.h
+== runtime/caml/shared_heap.h
+105:Caml_inline status caml_allocation_status(void) {
+== runtime/caml/mlvalues.h
+== runtime/major_gc.c
+/app/ocaml/runtime/caml/shared_heap.h:69:  status MARKED, UNMARKED, GARBAGE;
+/app/ocaml/runtime/caml/shared_heap.h:93:  return Has_status_val(v, caml_global_heap_state.UNMARKED);

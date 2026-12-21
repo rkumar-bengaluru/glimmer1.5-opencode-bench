@@ -1,0 +1,120 @@
+    "sha": "4cf2337fd26e998a2116217a1e92ce75deec8ab0",
+        "date": "2026-12-09T13:59:46Z"
+        "date": "2026-12-09T13:59:46Z"
+      "message": "Make the runtime compile again with clang 18 in C23 mode\n\nBefore this commit, four statically allocated arrays of the runtime\n(in array.c, callback.c, shared_heap.c and weak.c) were declared as\n\"static CAMLalign(n) ...\". In C23, CAMLalign(n) expands to alignas(n),\nwhich clang 18 rejects after \"static\":\n  error: 'alignas' attribute cannot be applied to types\n\nAfter this commit, CAMLalign(n) comes first in these declarations, as\nin runtime/caml/domain_state.h.",
+        "sha": "d9106516016c560bfe04456316e473451ac3549a",
+        "sha": "08e4ab0debd14e1bf7ed3c7f2c53b45539f532d8",
+    "sha": "f10a8bc6379bd2062c5e9e243f46d6c400fb37bb",
+        "date": "2026-12-07T09:48:44Z"
+        "date": "2026-12-07T09:48:44Z"
+      "message": "Align statically allocated blocks on sizeof(value) (#15429)\n\nThis is no guaranteed on m68k, where 32-bit values are 16-bit aligned.\n\nAlso, document the alignment requirement in address_class.h.\n\nBug: https://github.com/ocaml/ocaml/issues/15428\n\nCo-authored-by: Stéphane Glondu <glondu@debian.org>",
+        "sha": "a6484ae90cee2f6ecd842c9fb929315452f5ebe3",
+        "sha": "36a2e86f512389e2be060fbc065a7e901297afd5",
+    "sha": "98eff3454ca13fdec56adebb7051468667dc36ae",
+        "date": "2026-11-23T10:35:17Z"
+        "date": "2026-11-23T10:35:17Z"
+      "message": "Merge pull request #14571 from NickBarnes/faster-oldify-upstream\n\nFaster minor GC",
+        "sha": "744ac568cf58a612d906e9d2545a12cd78e17740",
+        "sha": "3a70c96501451711cf25ad9bd6a41897fa551285",
+        "sha": "955a535f1ba16c398063d61482ba4723ffb9d8ce",
+    "sha": "daea7e37b92bb154509d0abb21a5b93062b2d399",
+        "date": "2026-11-10T14:18:03Z"
+        "date": "2026-11-23T10:25:48Z"
+      "message": "Speed up pool_sweep: hoist loop invariants, batch stats, track run ends.",
+        "sha": "d8994a973b387c7a2a6c20628fd44f42efb36983",
+        "sha": "11332a9019d6a7a8ff44367ea321db23708f9c1e",
+    "sha": "1532ddc694bb11ddea8da09e1620b4f7db5b3e0b",
+        "date": "2026-02-19T15:04:33Z"
+        "date": "2026-11-16T10:26:45Z"
+      "message": "Rewrite oldify_one and oldify_mopup for speed.",
+        "sha": "14ae8d95870ce2268c9b2586b8e662c5623e1c82",
+        "sha": "de78cd76ec50eed002e1ededc57e8ee97eae80c1",
+    "sha": "fe77a8a1b88852793608db31224b75cebbe5c59b",
+        "date": "2026-11-15T21:43:40Z"
+        "date": "2026-11-15T21:43:40Z"
+      "message": "runtime: caml_redarken_pool is dead code, remove (#15284)\n\nThis function became dead before the Multicore merge,\n  080bb24b3a4b22eea972ba333723a964323434c8\n\nReviewed-by: Florian Angeletti <florian.angeletti@inria.fr>",
+        "sha": "4fa419151395bbab1b885903bf1990aa8a6d6c9b",
+        "sha": "d956c5e18ddeda0db7e95a38a3ab16be5803020c",
+    "sha": "dcfadad08592c31d634fd2d98b24bc9f858b17a6",
+        "date": "2026-10-05T20:09:41Z"
+        "date": "2026-10-05T20:09:41Z"
+      "message": "Fix compact heap skipping pool stats free if no live blocks (#15127)\n\n* Fix compact heap skipping pool stats free if no live blocks",
+        "sha": "0def0c5b10fda5df4fc3d1348ea95ae0827ac774",
+        "sha": "2247294d06464df0273479f41b0418655918da27",
+    "sha": "10fa607217498262123fe827362025415f2b64ba",
+        "date": "2026-02-24T10:54:54Z"
+        "date": "2026-02-24T10:54:54Z"
+      "message": "Merge pull request #14570 from NickBarnes/prefetch-upstream\n\nRuntime prefetching: distinguish between read and write",
+        "sha": "5637fd0fc6d5e55de9e02e38ff360cc1295b2edc",
+        "sha": "500f572b3ec5a65cd2a7d544782df23e47e3051f",
+        "sha": "1ec92cae9d7a0d42aac23cb6ff51144f4bbfcc99",
+    "sha": "d8278659f3df8ae0fd2894497f6b5bd60838af48",
+        "date": "2026-02-19T14:59:07Z"
+        "date": "2026-02-23T11:34:29Z"
+      "message": "Tidy up sizeclasses.h.",
+        "sha": "46cf5af0d8c96f5ecc950c29c483ab0443aeef15",
+        "sha": "66ab77ad758091d128f23914f523c3b89952dadf",
+    "sha": "76751cb6262b3bf1ac6ae1b7cf34350350c56cfb",
+        "date": "2026-02-19T15:00:19Z"
+        "date": "2026-02-19T15:42:02Z"
+      "message": "Distinguish between prefetching for read and prefetching for write.",
+        "sha": "a438016141c0f2ff4d43514d7924eb2d4f97fd36",
+        "sha": "66ab77ad758091d128f23914f523c3b89952dadf",
+    "sha": "49e544e4aa7e15144c71282d14f85e4b11d7b043",
+        "date": "2025-08-13T14:34:33Z"
+        "date": "2026-02-16T17:50:06Z"
+      "message": "Improve runtime clarity with Scannable_* macros (From oxcaml/oxcaml#3722)\n\nReplace all comparisons against No_scan_tag with a macro, for legibility and correctness (fixes one bug, in weak.c).",
+        "sha": "47ec123f032096826f2a3c1327c61dd1ace0ad7a",
+        "sha": "23a12696a7fd8bdaf66d358133b7cc71a04b0ddc",
+    "sha": "1a7c3888a52f5283a7762db13281d8702490e7fd",
+        "date": "2025-11-03T15:54:28Z"
+        "date": "2025-11-03T15:54:28Z"
+      "message": "Merge pull request #14329 from damiendoligez/gc-pacing-ephe-accounting\n\nGC work accounting fixes (oxcaml#3618)",
+        "sha": "dcc600316c30eda76b989c4a4e6178ec3d5ab93f",
+        "sha": "130cc91e5ee9153043950a62e619b0f2306e6d8e",
+        "sha": "c89bff11ab944e868413f446e1444577e7f6cdbb",
+    "sha": "66ecd758c28761d4f97bda38b494a90e374abe5f",
+        "date": "2025-10-31T20:45:53Z"
+        "date": "2025-10-31T20:45:53Z"
+      "message": "[minor] fix a TSan report in shared_heap.c\n\nFixes #14334\n\nIn trunk `verify_heap` performs a `header_t*` dereference to compute\nthe header of large blocks, which can race against marking work done\nin another domain. This race is benign (given that the `verify_heap`\ncode only checks that the block is not GARBAGE, and marking preserves\nthis property), and the standard way to ignore it is to use `Hd_hp`\nwhich uses `volatile header_t *` dereference.",
+        "sha": "92a9ee629dca750692d4548d4bb87985fcd997f8",
+        "sha": "6d162f19e4cde1376e523732374c0dd94d105c83",
+    "sha": "c89bff11ab944e868413f446e1444577e7f6cdbb",
+        "date": "2025-02-26T12:19:34Z"
+        "date": "2025-10-30T13:29:48Z"
+      "message": "This is a rebase of the following patch by @stedolan:\n\n------\n\nMajor GC work accounting fixes (oxcaml#3618)\n\nThe goal is to make the amount of \"work\" done by the major GC in a cycle match\nwhat the pacing logic expects:\n\n  - Marking: work is the size of the reachable data\n  - Sweeping: work is the size of the allocated data (reachable or not)\n\nThere are two fixes in this patch to make this closer to true:\n\n  - Extra marking work done by caml_darken should count towards the total\n  - Free blocks should not count for sweeping work\n\nThe former makes a noticeable difference on some weird programs, and a new test\n(darkening_work.ml) is added to demonstrate this. (It fails on all prior\nversions of OCaml, as far as I've tested). The latter doesn't really make much\ndifference in practice, as the amount of free blocks in in-use pools tends to\nbe low, but it makes the code closer to the theory.",
+        "sha": "9ab5eab9f2bd93be97294b7fd7a4c62b1fc8cac5",
+        "sha": "85cd5fd3dc0c1763926378a571ef215ce9512908",
+    "sha": "c75d26f9bafbc32fa72a9a0f11df76ecd9b74611",
+        "date": "2025-07-01T19:50:12Z"
+        "date": "2025-09-08T10:30:40Z"
+      "message": "Integral type hygiene in compaction (and shared_heap.c generally).",
+        "sha": "8c59218ee41375cecd54616af0c20bfb987031fe",
+        "sha": "53bb5a854ee6548033b290a463c3ff3684a5ab36",
+    "sha": "186ee81484f3c59090ab8bfc6f37ebc5025b4594",
+        "date": "2025-07-29T09:44:47Z"
+        "date": "2025-07-29T09:44:47Z"
+      "message": "Merge pull request #13580 from NickBarnes/nick-markdelay\n\n\"Mark-delay\" performance improvement to major GC",
+        "sha": "7cf8d046f8937c43d37591dcb874d50e557620d8",
+        "sha": "9d44d724ad63ea76e22f5ac4740d7d0a66ec92bd",
+        "sha": "2bcb009302cf5c1003e22f1c9ef5c12bc2f63971",
+    "sha": "29be98829b078a50103cfb30ce1b71830bc7cb92",
+        "date": "2025-07-23T11:47:29Z"
+        "date": "2025-07-23T11:47:29Z"
+      "message": "use POOL_FIRST_BLOCK",
+        "sha": "723cd61b9bcbda70a591646463169c0abfadc523",
+        "sha": "9ee312af447a65295414381edc08c6c4dba56815",
+    "sha": "fc83a8b6149bcd8a12eb0accc52ae0b386951029",
+        "date": "2024-10-29T16:26:47Z"
+        "date": "2025-07-17T14:16:40Z"
+      "message": "Upstream \"mark-delay\" change from flambda-backend.\n\nCo-authored-by: Stephen Dolan <sdolan@janestreet.com>",
+        "sha": "7a754aae25aa288d6af5f06244b754306237878c",
+        "sha": "53699e27d39f2ef678eceadb25021193da988569",
+    "sha": "9ee312af447a65295414381edc08c6c4dba56815",
+        "date": "2025-06-26T20:24:16Z"
+        "date": "2025-06-26T20:24:16Z"
+      "message": "revert all_used annotation",
+        "sha": "9ebe279473cefcc8d59e896f889bec54422ebca0",
+        "sha": "8954ebc5bc8931dc7d571eefbbb2c4990a15d2f6",
+    "sha": "8954ebc5bc8931dc7d571eefbbb2c4990a15d2f6",
+        "date": "2025-06-26T19:56:59Z"

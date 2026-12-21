@@ -1,0 +1,6 @@
+/app/ocaml/runtime/caml/lf_skiplist.h:89:#define LF_SK_IS_MARKED(p) ((p)&1)
+/app/ocaml/runtime/caml/lf_skiplist.h:90:#define LF_SK_MARKED(p) ((struct lf_skipcell *)(((uintptr_t)(p)) | 1))
+/app/ocaml/runtime/caml/shared_heap.h:71:extern struct global_heap_state caml_global_heap_state;
+/app/ocaml/runtime/caml/shared_heap.h:89:  return Has_status_val(v, caml_global_heap_state.GARBAGE);
+/app/ocaml/runtime/caml/shared_heap.h:93:  return Has_status_val(v, caml_global_heap_state.UNMARKED);
+/app/ocaml/runtime/caml/shared_heap.h:97:  return Has_status_val(v, caml_global_heap_state.MARKED);

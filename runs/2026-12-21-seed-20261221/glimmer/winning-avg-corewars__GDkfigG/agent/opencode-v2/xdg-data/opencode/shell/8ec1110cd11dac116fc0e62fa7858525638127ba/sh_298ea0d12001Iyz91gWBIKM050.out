@@ -1,0 +1,30 @@
+===== /tmp/cw/stone1.red =====
+stone : Results: 24 61 15
+paper : Results: 57 0 43
+vampire : Results: 81 19 0
+snake : Results: 6 92 2
+g2-clear : Results: 35 65 0
+===== /tmp/cw/stone2.red =====
+stone : Results: 37 58 5
+paper : Results: 65 0 35
+vampire : Results: 66 34 0
+snake : Results: 0 100 0
+g2-clear : Results: 19 81 0
+===== /tmp/cw/ssplit4.red =====
+stone : Results: 29 47 24
+paper : Results: 52 0 48
+vampire : Results: 67 28 5
+snake : Results: 0 82 18
+g2-clear : Results: 1 81 18
+===== /tmp/cw/ssplit1.red =====
+stone : Results: 40 60 0
+paper : Results: 56 0 44
+vampire : Results: 73 27 0
+snake : Results: 0 98 2
+g2-clear : Results: 16 84 0
+===== /tmp/cw/ssplit4x2.red =====
+stone : Results: 13 72 15
+paper : Results: 25 0 75
+vampire : Results: 58 42 0
+snake : Results: 0 97 3
+g2-clear : Results: 0 95 5

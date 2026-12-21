@@ -1,0 +1,114 @@
+-rwxr-xr-x 1 root root 21152 Oct 28  2025 orig
+0000000 177   E   L   F 002 001 001  \0  \0  \0  \0  \0  \0  \0  \0  \0
+0000020 003  \0   >  \0 001  \0  \0  \0 240 021  \0  \0  \0  \0  \0  \0
+0000040   @  \0  \0  \0  \0  \0  \0  \0 340   J  \0  \0  \0  \0  \0  \0
+0000060  \0  \0  \0  \0   @  \0   8  \0  \r  \0   @  \0 037  \0 036  \0
+0000100 006  \0  \0  \0 004  \0  \0  \0   @  \0  \0  \0  \0  \0  \0  \0
+0000120   @  \0  \0  \0  \0  \0  \0  \0   @  \0  \0  \0  \0  \0  \0  \0
+0000140 330 002  \0  \0  \0  \0  \0  \0 330 002  \0  \0  \0  \0  \0  \0
+0000160  \b  \0  \0  \0  \0  \0  \0  \0 003  \0  \0  \0 004  \0  \0  \0
+0000200 030 003  \0  \0  \0  \0  \0  \0 030 003  \0  \0  \0  \0  \0  \0
+0000220 030 003  \0  \0  \0  \0  \0  \0 034  \0  \0  \0  \0  \0  \0  \0
+3.12.3 (main, Aug 14 2025, 17:47:21) [GCC 13.3.0]
+/usr/bin/python3
+/usr/bin/gcc
+lrwxrwxrwx 1 root root          1 Apr  8  2024 /usr/bin/X11 -> .
+-rwxr-xr-x 1 root root      55744 Jun 22  2025 /usr/bin/[
+-rwxr-xr-x 1 root root      14720 Jun  5  2025 /usr/bin/addpart
+lrwxrwxrwx 1 root root         26 Mar 10  2025 /usr/bin/addr2line -> x86_64-linux-gnu-addr2line
+-rwxr-xr-x 1 root root      18824 Oct 22  2024 /usr/bin/apt
+-rwxr-xr-x 1 root root      88544 Oct 22  2024 /usr/bin/apt-cache
+-rwxr-xr-x 1 root root      27104 Oct 22  2024 /usr/bin/apt-cdrom
+-rwxr-xr-x 1 root root      31120 Oct 22  2024 /usr/bin/apt-config
+-rwxr-xr-x 1 root root      51680 Oct 22  2024 /usr/bin/apt-get
+-rwxr-xr-x 1 root root      28664 Oct 22  2024 /usr/bin/apt-key
+-rwxr-xr-x 1 root root      55776 Oct 22  2024 /usr/bin/apt-mark
+lrwxrwxrwx 1 root root         19 Mar 10  2025 /usr/bin/ar -> x86_64-linux-gnu-ar
+-rwxr-xr-x 1 root root      35336 Jun 22  2025 /usr/bin/arch
+lrwxrwxrwx 1 root root         19 Mar 10  2025 /usr/bin/as -> x86_64-linux-gnu-as
+lrwxrwxrwx 1 root root         21 Apr  8  2024 /usr/bin/awk -> /etc/alternatives/awk
+-rwxr-xr-x 1 root root      55816 Jun 22  2025 /usr/bin/b2sum
+-rwxr-xr-x 1 root root      39432 Jun 22  2025 /usr/bin/base32
+-rwxr-xr-x 1 root root      39432 Jun 22  2025 /usr/bin/base64
+-rwxr-xr-x 1 root root      35336 Jun 22  2025 /usr/bin/basename
+-rwxr-xr-x 1 root root      47624 Jun 22  2025 /usr/bin/basenc
+-rwxr-xr-x 1 root root    1446024 Mar 31  2024 /usr/bin/bash
+-rwxr-xr-x 1 root root       6988 Mar 31  2024 /usr/bin/bashbug
+-rwxr-xr-x 1 root root     125240 Jan 27  2025 /usr/bin/broadwayd
+-rwxr-xr-x 1 root root      96864 Jul 11  2025 /usr/bin/busctl
+lrwxrwxrwx 1 root root         24 Mar 10  2025 /usr/bin/c++filt -> x86_64-linux-gnu-c++filt
+lrwxrwxrwx 1 root root         21 Nov 17  2020 /usr/bin/c89 -> /etc/alternatives/c89
+-rwxr-xr-x 1 root root        428 Nov 17  2020 /usr/bin/c89-gcc
+lrwxrwxrwx 1 root root         21 Nov 17  2020 /usr/bin/c99 -> /etc/alternatives/c99
+-rwxr-xr-x 1 root root        454 Nov 17  2020 /usr/bin/c99-gcc
+-rwxr-xr-x 1 root root       6841 Sep 18  2025 /usr/bin/c_rehash
+lrwxrwxrwx 1 root root          3 Apr  8  2024 /usr/bin/captoinfo -> tic
+-rwxr-xr-x 1 root root      39384 Jun 22  2025 /usr/bin/cat
+lrwxrwxrwx 1 root root         20 Jan 31  2024 /usr/bin/cc -> /etc/alternatives/cc
+-rwxr-sr-x 1 root shadow    72184 May 30  2024 /usr/bin/chage
+-rwxr-xr-x 1 root root      14656 Apr 28  2024 /usr/bin/chattr
+-rwxr-xr-x 1 root root      59912 Jun 22  2025 /usr/bin/chcon
+-rwsr-xr-x 1 root root      72792 May 30  2024 /usr/bin/chfn
+-rwxr-xr-x 1 root root      59912 Jun 22  2025 /usr/bin/chgrp
+-rwxr-xr-x 1 root root      55816 Jun 22  2025 /usr/bin/chmod
+-rwxr-xr-x 1 root root      22912 Jun  5  2025 /usr/bin/choom
+-rwxr-xr-x 1 root root      59912 Jun 22  2025 /usr/bin/chown
+-rwxr-xr-x 1 root root      31104 Jun  5  2025 /usr/bin/chrt
+-rwsr-xr-x 1 root root      44760 May 30  2024 /usr/bin/chsh
+-rwxr-xr-x 1 root root     104984 Jun 22  2025 /usr/bin/cksum
+-rwxr-xr-x 1 root root      14656 Apr  8  2024 /usr/bin/clear
+-rwxr-xr-x 1 root root      14568 Mar 31  2024 /usr/bin/clear_console
+-rwxr-xr-x 1 root root      43408 Apr  8  2024 /usr/bin/cmp
+-rwxr-xr-x 1 root root      39440 Jun 22  2025 /usr/bin/comm
+-rwxr-xr-x 1 root root     141848 Jun 22  2025 /usr/bin/cp
+lrwxrwxrwx 1 root root          6 Jan 31  2024 /usr/bin/cpp -> cpp-13
+lrwxrwxrwx 1 root root         23 Sep  4  2024 /usr/bin/cpp-13 -> x86_64-linux-gnu-cpp-13
+-rwxr-xr-x 1 root root      51720 Jun 22  2025 /usr/bin/csplit
+-rwxr-xr-x 1 root root     297288 Dec 11  2024 /usr/bin/curl
+-rwxr-xr-x 1 root root      39432 Jun 22  2025 /usr/bin/cut
+-rwxr-xr-x 1 root root     129784 Mar 31  2024 /usr/bin/dash
+-rwxr-xr-x 1 root root     109064 Jun 22  2025 /usr/bin/date
+-rwxr-xr-x 1 root root      14632 Aug  9  2024 /usr/bin/dbus-cleanup-sockets
+-rwxr-xr-x 1 root root     236176 Aug  9  2024 /usr/bin/dbus-daemon
+-rwxr-xr-x 1 root root      26928 Aug  9  2024 /usr/bin/dbus-monitor
+-rwxr-xr-x 1 root root      14640 Aug  9  2024 /usr/bin/dbus-run-session
+-rwxr-xr-x 1 root root      31016 Aug  9  2024 /usr/bin/dbus-send
+-rwxr-xr-x 1 root root      14632 Aug  9  2024 /usr/bin/dbus-update-activation-environment
+-rwxr-xr-x 1 root root      14632 Aug  9  2024 /usr/bin/dbus-uuidgen
+-rwxr-xr-x 1 root root      72232 Jun 22  2025 /usr/bin/dd
+-rwxr-xr-x 1 root root      24358 Dec  6  2023 /usr/bin/deb-systemd-helper
+-rwxr-xr-x 1 root root       7135 Dec  6  2023 /usr/bin/deb-systemd-invoke
+-rwxr-xr-x 1 root root       2870 Apr 12  2024 /usr/bin/debconf
+-rwxr-xr-x 1 root root      11846 Apr 12  2024 /usr/bin/debconf-apt-progress
+-rwxr-xr-x 1 root root        623 Apr 12  2024 /usr/bin/debconf-communicate
+-rwxr-xr-x 1 root root       1718 Apr 12  2024 /usr/bin/debconf-copydb
+-rwxr-xr-x 1 root root        668 Apr 12  2024 /usr/bin/debconf-escape
+-rwxr-xr-x 1 root root       3216 Apr 12  2024 /usr/bin/debconf-set-selections
+-rwxr-xr-x 1 root root       1825 Apr 12  2024 /usr/bin/debconf-show
+-rwxr-xr-x 1 root root      14720 Jun  5  2025 /usr/bin/delpart
+-rwxr-xr-x 1 root root      89168 Jun 22  2025 /usr/bin/df
+-rwxr-xr-x 1 root root     137776 Apr  8  2024 /usr/bin/diff
+-rwxr-xr-x 1 root root      59920 Apr  8  2024 /usr/bin/diff3
+-rwxr-xr-x 1 root root     142312 Jun 22  2025 /usr/bin/dir
+-rwxr-xr-x 1 root root      47632 Jun 22  2025 /usr/bin/dircolors
+-rwxr-xr-x 1 root root      35208 Jun 22  2025 /usr/bin/dirname
+-rwxr-xr-x 1 root root      70288 Jun  5  2025 /usr/bin/dmesg
+lrwxrwxrwx 1 root root          8 Apr  8  2024 /usr/bin/dnsdomainname -> hostname
+lrwxrwxrwx 1 root root          8 Apr  8  2024 /usr/bin/domainname -> hostname
+-rwxr-xr-x 1 root root     318176 Sep 18  2025 /usr/bin/dpkg
+-rwxr-xr-x 1 root root     146000 Sep 18  2025 /usr/bin/dpkg-deb
+-rwxr-xr-x 1 root root     121416 Sep 18  2025 /usr/bin/dpkg-divert
+-rwxr-xr-x 1 root root      21205 Sep 18  2025 /usr/bin/dpkg-maintscript-helper
+-rwxr-xr-x 1 root root     137792 Sep 18  2025 /usr/bin/dpkg-query
+-rwxr-xr-x 1 root root       4185 Sep 18  2025 /usr/bin/dpkg-realpath
+-rwxr-xr-x 1 root root     100896 Sep 18  2025 /usr/bin/dpkg-split
+-rwxr-xr-x 1 root root      51592 Sep 18  2025 /usr/bin/dpkg-statoverride
+-rwxr-xr-x 1 root root      43552 Sep 18  2025 /usr/bin/dpkg-trigger
+-rwxr-xr-x 1 root root     100872 Jun 22  2025 /usr/bin/du
+lrwxrwxrwx 1 root root         20 Mar 10  2025 /usr/bin/dwp -> x86_64-linux-gnu-dwp
+-rwxr-xr-x 1 root root      35208 Jun 22  2025 /usr/bin/echo
+-rwxr-xr-x 1 root root         41 Apr  8  2024 /usr/bin/egrep
+lrwxrwxrwx 1 root root         24 Mar 10  2025 /usr/bin/elfedit -> x86_64-linux-gnu-elfedit
+-rwxr-xr-x 1 root root      48072 Jun 22  2025 /usr/bin/env
+-rwxr-xr-x 1 root root      35360 Jun 22  2025 /usr/bin/expand
+-rwxr-sr-x 1 root shadow    27152 May 30  2024 /usr/bin/expiry

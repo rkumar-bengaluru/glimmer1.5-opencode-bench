@@ -1,0 +1,16 @@
+r . b q . r . .
+. p . . . p p .
+p . n . p . . .
+. . . n P k b P
+. . . . . . . .
+P . N . . . . .
+. P . . Q P P .
+R . B . . K . R
+is_check False
+mates in 1: ['e2e4', 'g2g4']
+check: e2g4 Qg4+ mate? False
+check: e2e4 Qe4# mate? True
+check: e2f3 Qf3+ mate? False
+check: e2d3 Qd3+ mate? False
+check: e2c2 Qc2+ mate? False
+check: g2g4 g4# mate? True

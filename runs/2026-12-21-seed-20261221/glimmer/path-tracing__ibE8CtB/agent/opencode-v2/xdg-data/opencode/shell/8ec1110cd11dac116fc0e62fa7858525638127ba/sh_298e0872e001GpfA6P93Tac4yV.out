@@ -1,0 +1,13 @@
+
+real	0m0.730s
+user	0m0.591s
+sys	0m0.063s
+      6      25    1111
+-rw-r--r-- 1 root root 48262737 Oct 28  2025 image.ppm
+-rw-r--r-- 1 root root 48262743 Dec 21 13:53 reconstructed.ppm
+image.ppm 2400 1800 255 12960000 12960000
+reconstructed.ppm 2400 1800 255 12960000 12960000
+mismatched components 3894084 of 12960000
+rmse 5.644914432532816
+normalized L2 (1 - ||a-b||/||a||) 0.9666298604388067
+L2 ratio 0.033370139561193286

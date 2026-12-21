@@ -1,0 +1,24 @@
+ad5719c7ffad915c12d8b204eb278725e80bbcea 2026-03-18 15:05:14 +0100 Merge pull request #13533 from edwintorok/doc-random
+commit ad5719c7ffad915c12d8b204eb278725e80bbcea
+Author: Gabriel Scherer <gabriel.scherer@gmail.com>
+Date:   Wed Mar 18 15:05:14 2026 +0100
+
+    Merge pull request #13533 from edwintorok/doc-random
+    
+    doc(Random.get_state): warn about duplicate random numbers
+
+ .depend                                            | 10941 +++
+ .depend.menhir                                     |    28 +
+ .editorconfig                                      |    13 +
+ .gitattributes                                     |   254 +
+ .github/ISSUE_TEMPLATE/bug_report.md               |    28 +
+ .github/ISSUE_TEMPLATE/config.yml                  |    10 +
+ .github/ISSUE_TEMPLATE/feature_request.md          |    24 +
+ .github/workflows/build-cross.yml                  |   288 +
+ .github/workflows/build-msvc.yml                   |   234 +
+ .github/workflows/build.yml                        |   331 +
+ .github/workflows/hygiene.yml                      |   115 +
+ .github/workflows/multicoretests.yml               |    73 +
+fatal: ambiguous argument 'ad5719c^1..ad5719c^2': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'

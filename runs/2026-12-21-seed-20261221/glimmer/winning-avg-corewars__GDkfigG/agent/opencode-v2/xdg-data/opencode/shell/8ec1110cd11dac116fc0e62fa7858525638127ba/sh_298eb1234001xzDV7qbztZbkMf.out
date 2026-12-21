@@ -1,0 +1,60 @@
+== dec 1000 ==
+ stone Results: 64 0 36
+ paper Results: 82 0 18
+ vampire Results: 77 8 15
+ snake Results: 35 60 5
+ g2-clear Results: 38 57 5
+== dec 1500 ==
+ stone Results: 73 0 27
+ paper Results: 77 0 23
+ vampire Results: 83 4 13
+ snake Results: 32 59 9
+ g2-clear Results: 41 53 6
+== dec 2000 ==
+ stone Results: 67 0 33
+ paper Results: 83 0 17
+ vampire Results: 85 6 9
+ snake Results: 46 41 13
+ g2-clear Results: 45 53 2
+== dec 2500 ==
+ stone Results: 69 0 31
+ paper Results: 81 0 19
+ vampire Results: 80 8 12
+ snake Results: 55 38 7
+ g2-clear Results: 49 51 0
+== dec 2700 ==
+ stone Results: 77 0 23
+ paper Results: 74 0 26
+ vampire Results: 84 7 9
+ snake Results: 50 44 6
+ g2-clear Results: 47 53 0
+== dec 3000 ==
+ stone Results: 76 0 24
+ paper Results: 81 0 19
+ vampire Results: 82 7 11
+ snake Results: 53 38 9
+ g2-clear Results: 48 52 0
+== dec 3500 ==
+ stone Results: 70 0 30
+ paper Results: 89 0 11
+ vampire Results: 86 5 9
+ snake Results: 51 42 7
+ g2-clear Results: 57 42 1
+== dec 4000 ==
+ stone Results: 73 0 27
+ paper Results: 87 0 13
+ vampire Results: 80 8 12
+ snake Results: 43 44 13
+ g2-clear Results: 47 46 7
+== dec 5000 ==
+ stone Results: 73 0 27
+ paper Results: 86 0 14
+ vampire Results: 78 8 14
+ snake Results: 36 51 13
+ g2-clear Results: 40 48 12
+== dec 6000 ==
+ stone Results: 69 0 31
+ paper Results: 89 0 11
+ vampire Results: 80 10 10
+ snake Results: 51 40 9
+ g2-clear Results: 48 42 10

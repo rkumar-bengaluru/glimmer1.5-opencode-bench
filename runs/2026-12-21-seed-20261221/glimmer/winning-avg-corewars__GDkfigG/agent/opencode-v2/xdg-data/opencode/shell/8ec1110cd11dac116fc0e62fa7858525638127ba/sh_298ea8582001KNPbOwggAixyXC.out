@@ -1,0 +1,4 @@
+/app/pmars-0.9.4/src/str_eng.c:221:char   *cantOpenFont = "Can't open font \"%s\", trying \"fixed\"\n";
+/app/pmars-0.9.4/src/str_eng.c:222:char   *noFixedFont = "Can't even open font \"fixed\", giving up\n";
+/app/pmars-0.9.4/src/xwindisp.c:1580:   * try to load the indicated font, fall back to "fixed" as a last resort
+/app/pmars-0.9.4/src/xwindisp.c:1587:    if ((fontInfo = XLoadQueryFont(display, "fixed")) == NULL)

@@ -1,0 +1,32 @@
+<class 'list'> 31
+66ecd758c28761d4f97bda38b494a90e374abe5f 2025-10-31T20:45:53Z [minor] fix a TSan report in shared_heap.c
+c89bff11ab944e868413f446e1444577e7f6cdbb 2025-10-30T13:29:48Z This is a rebase of the following patch by @stedolan:
+c75d26f9bafbc32fa72a9a0f11df76ecd9b74611 2025-09-08T10:30:40Z Integral type hygiene in compaction (and shared_heap.c generally).
+186ee81484f3c59090ab8bfc6f37ebc5025b4594 2025-07-29T09:44:47Z Merge pull request #13580 from NickBarnes/nick-markdelay
+29be98829b078a50103cfb30ce1b71830bc7cb92 2025-07-23T11:47:29Z use POOL_FIRST_BLOCK
+fc83a8b6149bcd8a12eb0accc52ae0b386951029 2025-07-17T14:16:40Z Upstream "mark-delay" change from flambda-backend.
+9ee312af447a65295414381edc08c6c4dba56815 2025-06-26T20:24:16Z revert all_used annotation
+8954ebc5bc8931dc7d571eefbbb2c4990a15d2f6 2025-06-26T20:07:28Z always update the pointer in the last free block
+0de6b327f43e3eecd0c6d3580c1f7cca0c9bd4e0 2025-06-26T20:07:28Z wh -> Whsize_hd
+7ee99a65f3ae60b5edb430257fd707e4418ce23d 2025-06-26T20:07:28Z Update runtime/shared_heap.c
+a968da8280c5a684663069ebca3763f219b00b5b 2025-06-26T20:07:28Z make note about GC pacing logic
+0beada7047b1ba547a5cafdd2f8a82f5a2486fef 2025-06-26T20:07:28Z restore atomic header read
+4f6ad7ab4db475edc62a7456b0db4e84c335fdd3 2025-06-26T20:07:28Z Update runtime/shared_heap.c
+40ac8974421510aba2aeff9550b4e319f5ebf211 2025-06-26T20:07:28Z Update runtime/shared_heap.c
+6f4c921029c246b07f734e85d3025b115216fac4 2025-06-26T20:07:28Z simplify macro
+aa2a6e991cc6174cb3512fe45ffc17d78c51d1c4 2025-06-26T20:07:28Z fix bug in pool_finalise
+32fec020f8f47ce737a7def9f3dd07daa076488c 2025-06-26T20:07:28Z write Debug_free_major in to newly initialised pools
+868adceb0630e6e94a941d4cd85407a1bf378f99 2025-06-26T20:07:28Z fix bug in compaction
+395cc3311c1fe6f7f0775264054baa5a5aba3dc4 2025-06-26T20:07:28Z clarify comment in verify_pool
+066cf23736bd006590c6262bb7ef3467e69691a0 2025-06-26T20:07:28Z restore split asserts
+85436a95e692b0c58f7bd9d31ebdffcc1caaad65 2025-06-26T20:07:28Z actually prefetch a page ahead
+634f0fa19cd6398df6f8ff9b80613a61f0f1b05f 2025-06-26T20:06:28Z add prefetching
+c1a457ffe187cae4debca7a2b2f9db5e66be8461 2025-06-26T20:06:25Z change shared pools heap representation to indicate contiguous free ranges
+4b7b06d940e89c14ba12ba935134c8202bf8c0be 2025-06-26T20:03:38Z use No_scan_tag and NOT_MARKABLE to indicate free block
+be56900a97e120647e62bdac1dfb86e4b4e582f8 2025-06-24T12:21:56Z s/alloced/allocated/g
+295dd45852688c7c8b5df5e974c460588cdd9696 2025-06-24T12:21:56Z Define and use CAML_PRI.NAT and CAML_PRI.SZT
+afbd801a6342476d8cf10b8a4a575fc66e3fe891 2025-05-19T15:30:47Z review: clarify the invariants required to free the shared heap
+fdd28b4529609f9b092e0125e20009d99fd4bcdd 2025-05-19T15:30:47Z review: clarify the invariants in [domain_create], including for the last domain
+c6f552107c1b34c63f8049915c9417cb92b366d8 2025-05-19T15:30:47Z runtime: caml_finalise_heap should first adopt all orphan pools
+f93b4ba4d2be167b27fea802e8d3c6ecf837baec 2025-05-19T15:30:47Z domain_terminate: orphan the shared heap before STW exit
+a8a80630c621dd92cd0a5ca8c7f28e9ee341e7fc 2025-05-02T15:22:22Z Update precondition comment to reflect renaming from #12619

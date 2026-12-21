@@ -1,0 +1,227 @@
+--- /tmp/oct31.c	2026-12-21 13:04:40.220970003 +0000
++++ /app/ocaml/runtime/shared_heap.c	2025-10-28 22:07:07.000000000 +0000
+@@ -39,6 +39,8 @@
+ 
+ CAMLexport atomic_uintnat caml_compactions_count;
+ 
++typedef unsigned int sizeclass;
++
+ /* Initial MARKED, UNMARKED, and GARBAGE values; any permutation would work */
+ struct global_heap_state caml_global_heap_state = {
+   0 << HEADER_COLOR_SHIFT,
+@@ -105,6 +107,11 @@
+   struct heap_stats stats;
+ };
+ 
++struct compact_pool_stat {
++  int free_blocks;
++  int live_blocks;
++};
++
+ /* You need to hold the [pool_freelist] lock to call these functions. */
+ static void orphan_heap_stats_with_lock(struct caml_heap_state *);
+ static void adopt_pool_stats_with_lock(struct caml_heap_state *,
+@@ -117,7 +124,7 @@
+ 
+   heap = caml_stat_alloc_noexc(sizeof(struct caml_heap_state));
+   if(heap != NULL) {
+-    for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++    for (int i = 0; i<NUM_SIZECLASSES; i++) {
+       heap->avail_pools[i] = heap->full_pools[i] =
+         heap->unswept_avail_pools[i] = heap->unswept_full_pools[i] = 0;
+     }
+@@ -149,7 +156,7 @@
+   int released = 0, released_large = 0;
+ 
+   caml_plat_lock_blocking(&pool_freelist.lock);
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     released +=
+       move_all_pools(&heap->avail_pools[i],
+                      &pool_freelist.global_avail_pools[i], NULL);
+@@ -179,7 +186,7 @@
+ void caml_adopt_all_orphan_heaps(struct caml_heap_state* local) {
+   int received_p = 0, received_l = 0;
+   caml_plat_lock_blocking(&pool_freelist.lock);
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     received_p += move_all_pools(
+         (pool**)&pool_freelist.global_avail_pools[i],
+         (_Atomic(pool*)*)&local->unswept_avail_pools[i],
+@@ -208,7 +215,7 @@
+ }
+ 
+ void caml_assert_shared_heap_is_empty(struct caml_heap_state* heap) {
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     CAMLassert(!heap->avail_pools[i]);
+     CAMLassert(!heap->full_pools[i]);
+     CAMLassert(!heap->unswept_avail_pools[i]);
+@@ -330,8 +337,7 @@
+                          pool**,
+                          sizeclass sz,
+                          int release_to_global_pool);
+-static void pool_finalise(struct caml_heap_state* local, pool**,
+-                          sizeclass sz);
++static void pool_finalise(struct caml_heap_state* local, pool**, sizeclass sz);
+ 
+ /* Adopt pool from the pool_freelist avail and full pools
+    to satisfy an allocation */
+@@ -495,6 +501,7 @@
+ {
+   mlsize_t whsize = Whsize_wosize(wosize);
+   value* p;
++  uintnat colour;
+ 
+   CAMLassert (wosize > 0);
+   CAMLassert (tag != Infix_tag);
+@@ -515,9 +522,8 @@
+     p = large_allocate(local, Bsize_wsize(whsize));
+     if (!p) return 0;
+   }
+-  Hd_hp (p) = Make_header_with_reserved(wosize, tag,
+-                                        caml_allocation_status(),
+-                                        reserved);
++  colour = caml_global_heap_state.MARKED;
++  Hd_hp (p) = Make_header_with_reserved(wosize, tag, colour, reserved);
+   /* Annotating a release barrier on `p` because TSan does not see the
+    * happens-before relationship established by address dependencies
+    * between the initializing writes here and the read in major_gc.c
+@@ -641,7 +647,7 @@
+             freelist */
+         release_to_global_pool = 0;
+       }
+-      p += wh;
++      p += Whsize_hd(hd);
+     } while (p + wh <= end);
+     CAMLassert(p == end);
+ 
+@@ -1012,11 +1018,6 @@
+ 
+ /* Compaction starts here. See [caml_compact_heap] for entry. */
+ 
+-struct compact_pool_stat {
+-  size_t free_blocks;
+-  size_t live_blocks;
+-};
+-
+ /* Given a single value `v`, found at `p`, check if it points to an
+    evacuated block, and if so update it using the forwarding pointer
+    created by the compactor. */
+@@ -1029,7 +1030,7 @@
+ 
+     tag_t tag = Tag_val(v);
+ 
+-    size_t infix_offset = 0;
++    int infix_offset = 0;
+     if (tag == Infix_tag) {
+       infix_offset = Infix_offset_val(v);
+       /* v currently points to an Infix_tag inside of a Closure_tag.
+@@ -1142,7 +1143,7 @@
+     mlsize_t wosize = Wosize_val(ephe);
+     compact_update_value_at(&Field(ephe, CAML_EPHE_DATA_OFFSET));
+ 
+-    for (mlsize_t i = CAML_EPHE_FIRST_KEY ; i < wosize ; i++) {
++    for (int i = CAML_EPHE_FIRST_KEY ; i < wosize ; i++) {
+       compact_update_value_at(&Field(ephe, i));
+     }
+ 
+@@ -1197,7 +1198,7 @@
+ 
+   #ifdef DEBUG
+   /* Check preconditions for the heap: */
+-  for (sizeclass sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
++  for (int sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
+     /* No sweeping has happened yet */
+     CAMLassert(heap->avail_pools[sz_class] == NULL);
+     CAMLassert(heap->full_pools[sz_class] == NULL);
+@@ -1221,7 +1222,7 @@
+   /* All evacuated pools (of every size class) */
+   pool *evacuated_pools = NULL;
+ 
+-  for (sizeclass sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
++  for (int sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
+     /* We only care about moving things in pools that aren't full (we cannot
+     evacuate to or from a full pool) */
+     pool* cur_pool = heap->unswept_avail_pools[sz_class];
+@@ -1232,7 +1233,7 @@
+     }
+ 
+     /* count the number of pools */
+-    size_t num_pools = 0;
++    int num_pools = 0;
+ 
+     while (cur_pool) {
+       num_pools++;
+@@ -1264,10 +1265,10 @@
+        exact amount of space needed or even sweep all pools in this counting
+        pass.
+     */
+-    size_t k = 0;
+-    size_t total_live_blocks = 0;
++    int k = 0;
++    int total_live_blocks = 0;
+ #ifdef DEBUG
+-    size_t total_free_blocks = 0;
++    int total_free_blocks = 0;
+ #endif
+     while (cur_pool) {
+       header_t* p = POOL_FIRST_BLOCK(cur_pool, sz_class);
+@@ -1316,9 +1317,9 @@
+        want to walk through the pools and check whether we have enough free
+        blocks in the pools behind us to accommodate all the remaining live
+        blocks. */
+-    size_t free_blocks = 0;
+-    size_t j = 0;
+-    size_t remaining_live_blocks = total_live_blocks;
++    int free_blocks = 0;
++    int j = 0;
++    int remaining_live_blocks = total_live_blocks;
+ 
+     cur_pool = heap->unswept_avail_pools[sz_class];
+     /* [last_pool_p] will be a pointer to the next field of the last
+@@ -1423,7 +1424,7 @@
+                blocks. Note: this pool can't be allocated in to again and so
+                we overwrite the header and first fields too. */
+             #ifdef DEBUG
+-            for (mlsize_t w = 0 ; w < wh ; w++) {
++            for (int w = 0 ; w < wh ; w++) {
+               Field(p, w) = Debug_free_major;
+             }
+             #endif
+@@ -1470,7 +1471,7 @@
+   }
+ 
+   /* Shared heap pools. */
+-  for (sizeclass sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
++  for (int sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
+     compact_update_pools(heap->unswept_avail_pools[sz_class]);
+     compact_update_pools(heap->unswept_full_pools[sz_class]);
+   }
+@@ -1595,7 +1596,7 @@
+ 
+ static void verify_large(large_alloc* a, struct mem_stats* s) {
+   for (; a; a = a->next) {
+-    header_t hd = Hd_hp((char*)a + LARGE_ALLOC_HEADER_SZ);
++    header_t hd = *(header_t*)((char*)a + LARGE_ALLOC_HEADER_SZ);
+     CAMLassert (!Has_status_hd(hd, caml_global_heap_state.GARBAGE));
+     s->allocated += Wsize_bsize(LARGE_ALLOC_HEADER_SZ) + Whsize_hd(hd);
+     s->overhead += Wsize_bsize(LARGE_ALLOC_HEADER_SZ);
+@@ -1608,7 +1609,7 @@
+ 
+   /* sweeping should be done by this point */
+   CAMLassert(local->next_to_sweep == NUM_SIZECLASSES);
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     CAMLassert(local->unswept_avail_pools[i] == NULL);
+     CAMLassert(local->unswept_full_pools[i] == NULL);
+     for (pool *p = local->avail_pools[i]; p; p = p->next)
+@@ -1652,7 +1653,7 @@
+ 
+ void caml_cycle_heap(struct caml_heap_state* local) {
+   caml_gc_log("Cycling heap [%02d]", local->owner->id);
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+     CAMLassert(local->unswept_avail_pools[i] == NULL);
+     local->unswept_avail_pools[i] = local->avail_pools[i];
+     local->avail_pools[i] = NULL;

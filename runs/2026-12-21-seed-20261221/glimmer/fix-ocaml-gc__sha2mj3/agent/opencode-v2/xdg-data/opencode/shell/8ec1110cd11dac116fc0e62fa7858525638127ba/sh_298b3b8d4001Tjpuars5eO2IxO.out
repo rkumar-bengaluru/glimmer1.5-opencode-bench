@@ -1,0 +1,9 @@
+Cloning into '/tmp/ocaml-up'...
+4ee429d Refactor [is_functor_arg] table of env into [not_aliasable]
+125160a Merge pull request #13723 from dra27/flexlink-FLEXDIR
+c9ee4f4 Merge pull request #13638 from dra27/ocamlmklib-unknown
+5b8bcc0 Merge pull request #13980 from voodoos/refactor-type-approx
+60494e2 Bump magic numbers and version for 5.5.0
+4cf2337 Make the runtime compile again with clang 18 in C23 mode
+f10a8bc Align statically allocated blocks on sizeof(value) (#15429)
+98eff34 Merge pull request #14571 from NickBarnes/faster-oldify-upstream

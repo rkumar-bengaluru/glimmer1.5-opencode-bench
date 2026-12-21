@@ -1,0 +1,355 @@
+
+orig:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000019e5 <plane_intersect>:
+    19e5:	f3 0f 1e fa          	endbr64
+    19e9:	55                   	push   rbp
+    19ea:	48 89 e5             	mov    rbp,rsp
+    19ed:	48 83 ec 40          	sub    rsp,0x40
+    19f1:	48 89 7d c8          	mov    QWORD PTR [rbp-0x38],rdi
+    19f5:	f3 0f 11 45 c4       	movss  DWORD PTR [rbp-0x3c],xmm0
+    19fa:	66 0f ef c0          	pxor   xmm0,xmm0
+    19fe:	0f 29 45 e0          	movaps XMMWORD PTR [rbp-0x20],xmm0
+    1a02:	0f 29 45 f0          	movaps XMMWORD PTR [rbp-0x10],xmm0
+    1a06:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+    1a0d:	f3 0f 10 45 20       	movss  xmm0,DWORD PTR [rbp+0x20]
+    1a12:	f3 0f 10 0d 46 17 00 	movss  xmm1,DWORD PTR [rip+0x1746]        # 3160 <_IO_stdin_used+0x160>
+    1a19:	00 
+    1a1a:	0f 54 c8             	andps  xmm1,xmm0
+    1a1d:	f3 0f 10 05 4b 17 00 	movss  xmm0,DWORD PTR [rip+0x174b]        # 3170 <_IO_stdin_used+0x170>
+    1a24:	00 
+    1a25:	0f 2f c1             	comiss xmm0,xmm1
+    1a28:	76 28                	jbe    1a52 <plane_intersect+0x6d>
+    1a2a:	48 8b 4d c8          	mov    rcx,QWORD PTR [rbp-0x38]
+    1a2e:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+    1a32:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+    1a36:	48 89 01             	mov    QWORD PTR [rcx],rax
+    1a39:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    1a3d:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    1a41:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+    1a45:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    1a49:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+    1a4d:	e9 f5 00 00 00       	jmp    1b47 <plane_intersect+0x162>
+    1a52:	f3 0f 10 4d 14       	movss  xmm1,DWORD PTR [rbp+0x14]
+    1a57:	f3 0f 10 45 c4       	movss  xmm0,DWORD PTR [rbp-0x3c]
+    1a5c:	f3 0f 5c c1          	subss  xmm0,xmm1
+    1a60:	f3 0f 10 4d 20       	movss  xmm1,DWORD PTR [rbp+0x20]
+    1a65:	f3 0f 5e c1          	divss  xmm0,xmm1
+    1a69:	f3 0f 11 45 dc       	movss  DWORD PTR [rbp-0x24],xmm0
+    1a6e:	f3 0f 10 05 da 16 00 	movss  xmm0,DWORD PTR [rip+0x16da]        # 3150 <_IO_stdin_used+0x150>
+    1a75:	00 
+    1a76:	0f 2f 45 dc          	comiss xmm0,DWORD PTR [rbp-0x24]
+    1a7a:	76 28                	jbe    1aa4 <plane_intersect+0xbf>
+    1a7c:	48 8b 4d c8          	mov    rcx,QWORD PTR [rbp-0x38]
+    1a80:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+    1a84:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+    1a88:	48 89 01             	mov    QWORD PTR [rcx],rax
+    1a8b:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    1a8f:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    1a93:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+    1a97:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    1a9b:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+    1a9f:	e9 a3 00 00 00       	jmp    1b47 <plane_intersect+0x162>
+    1aa4:	c7 45 fc 01 00 00 00 	mov    DWORD PTR [rbp-0x4],0x1
+    1aab:	f3 0f 10 45 dc       	movss  xmm0,DWORD PTR [rbp-0x24]
+    1ab0:	f3 0f 11 45 e0       	movss  DWORD PTR [rbp-0x20],xmm0
+    1ab5:	8b 75 dc             	mov    esi,DWORD PTR [rbp-0x24]
+    1ab8:	48 83 ec 08          	sub    rsp,0x8
+    1abc:	48 83 ec 18          	sub    rsp,0x18
+    1ac0:	48 89 e1             	mov    rcx,rsp
+    1ac3:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+    1ac7:	48 8b 55 18          	mov    rdx,QWORD PTR [rbp+0x18]
+    1acb:	48 89 01             	mov    QWORD PTR [rcx],rax
+    1ace:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    1ad2:	48 8b 45 20          	mov    rax,QWORD PTR [rbp+0x20]
+    1ad6:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    1ada:	66 0f 6e c6          	movd   xmm0,esi
+    1ade:	e8 60 fb ff ff       	call   1643 <ray_at>
+    1ae3:	48 83 c4 20          	add    rsp,0x20
+    1ae7:	66 48 0f 7e c0       	movq   rax,xmm0
+    1aec:	0f 28 c1             	movaps xmm0,xmm1
+    1aef:	48 89 45 e4          	mov    QWORD PTR [rbp-0x1c],rax
+    1af3:	f3 0f 11 45 ec       	movss  DWORD PTR [rbp-0x14],xmm0
+    1af8:	66 0f ef d2          	pxor   xmm2,xmm2
+    1afc:	f3 0f 10 0d 70 16 00 	movss  xmm1,DWORD PTR [rip+0x1670]        # 3174 <_IO_stdin_used+0x174>
+    1b03:	00 
+    1b04:	8b 05 26 16 00 00    	mov    eax,DWORD PTR [rip+0x1626]        # 3130 <_IO_stdin_used+0x130>
+    1b0a:	66 0f 6e c0          	movd   xmm0,eax
+    1b0e:	e8 76 f7 ff ff       	call   1289 <vector_create>
+    1b13:	66 48 0f 7e c0       	movq   rax,xmm0
+    1b18:	0f 28 c1             	movaps xmm0,xmm1
+    1b1b:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+    1b1f:	f3 0f 11 45 f8       	movss  DWORD PTR [rbp-0x8],xmm0
+    1b24:	48 8b 4d c8          	mov    rcx,QWORD PTR [rbp-0x38]
+    1b28:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+    1b2c:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+    1b30:	48 89 01             	mov    QWORD PTR [rcx],rax
+    1b33:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    1b37:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    1b3b:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+    1b3f:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    1b43:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+    1b47:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+    1b4b:	c9                   	leave
+    1b4c:	c3                   	ret
+===
+
+orig:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001c8d <is_in_shadow>:
+    1c8d:	f3 0f 1e fa          	endbr64
+    1c91:	55                   	push   rbp
+    1c92:	48 89 e5             	mov    rbp,rsp
+    1c95:	48 83 c4 80          	add    rsp,0xffffffffffffff80
+    1c99:	66 48 0f 7e c0       	movq   rax,xmm0
+    1c9e:	0f 28 f9             	movaps xmm7,xmm1
+    1ca1:	66 0f 6f f2          	movdqa xmm6,xmm2
+    1ca5:	0f 28 d3             	movaps xmm2,xmm3
+    1ca8:	66 0f 6f cc          	movdqa xmm1,xmm4
+    1cac:	66 0f 6f c5          	movdqa xmm0,xmm5
+    1cb0:	48 89 45 a0          	mov    QWORD PTR [rbp-0x60],rax
+    1cb4:	f3 0f 11 7d a8       	movss  DWORD PTR [rbp-0x58],xmm7
+    1cb9:	66 0f d6 75 90       	movq   QWORD PTR [rbp-0x70],xmm6
+    1cbe:	f3 0f 11 55 98       	movss  DWORD PTR [rbp-0x68],xmm2
+    1cc3:	66 0f d6 4d 80       	movq   QWORD PTR [rbp-0x80],xmm1
+    1cc8:	66 0f d6 45 88       	movq   QWORD PTR [rbp-0x78],xmm0
+    1ccd:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+    1cd4:	00 00 
+    1cd6:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+    1cda:	31 c0                	xor    eax,eax
+    1cdc:	48 8d 45 b0          	lea    rax,[rbp-0x50]
+    1ce0:	f3 0f 7e 55 90       	movq   xmm2,QWORD PTR [rbp-0x70]
+    1ce5:	f3 0f 10 45 98       	movss  xmm0,DWORD PTR [rbp-0x68]
+    1cea:	48 8b 55 a0          	mov    rdx,QWORD PTR [rbp-0x60]
+    1cee:	f3 0f 10 4d a8       	movss  xmm1,DWORD PTR [rbp-0x58]
+    1cf3:	0f 28 d8             	movaps xmm3,xmm0
+    1cf6:	66 48 0f 6e c2       	movq   xmm0,rdx
+    1cfb:	48 89 c7             	mov    rdi,rax
+    1cfe:	e8 bb f8 ff ff       	call   15be <ray_create>
+    1d03:	48 8d 75 d0          	lea    rsi,[rbp-0x30]
+    1d07:	48 8b 7d 80          	mov    rdi,QWORD PTR [rbp-0x80]
+    1d0b:	f3 0f 7e 4d 88       	movq   xmm1,QWORD PTR [rbp-0x78]
+    1d10:	48 83 ec 08          	sub    rsp,0x8
+    1d14:	48 83 ec 18          	sub    rsp,0x18
+    1d18:	48 89 e1             	mov    rcx,rsp
+    1d1b:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+    1d1f:	48 8b 55 b8          	mov    rdx,QWORD PTR [rbp-0x48]
+    1d23:	48 89 01             	mov    QWORD PTR [rcx],rax
+    1d26:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    1d2a:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+    1d2e:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    1d32:	66 48 0f 6e c7       	movq   xmm0,rdi
+    1d37:	48 89 f7             	mov    rdi,rsi
+    1d3a:	e8 85 f9 ff ff       	call   16c4 <sphere_intersect>
+    1d3f:	48 83 c4 20          	add    rsp,0x20
+    1d43:	8b 45 ec             	mov    eax,DWORD PTR [rbp-0x14]
+    1d46:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+    1d4a:	64 48 2b 14 25 28 00 	sub    rdx,QWORD PTR fs:0x28
+    1d51:	00 00 
+    1d53:	74 05                	je     1d5a <is_in_shadow+0xcd>
+    1d55:	e8 c6 f3 ff ff       	call   1120 <__stack_chk_fail@plt>
+    1d5a:	c9                   	leave
+    1d5b:	c3                   	ret
+===
+
+orig:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000016c4 <sphere_intersect>:
+    16c4:	f3 0f 1e fa          	endbr64
+    16c8:	55                   	push   rbp
+    16c9:	48 89 e5             	mov    rbp,rsp
+    16cc:	48 83 ec 70          	sub    rsp,0x70
+    16d0:	48 89 7d a8          	mov    QWORD PTR [rbp-0x58],rdi
+    16d4:	66 48 0f 7e c0       	movq   rax,xmm0
+    16d9:	66 0f 6f c1          	movdqa xmm0,xmm1
+    16dd:	48 89 45 98          	mov    QWORD PTR [rbp-0x68],rax
+    16e1:	66 0f d6 45 a0       	movq   QWORD PTR [rbp-0x60],xmm0
+    16e6:	66 0f ef c0          	pxor   xmm0,xmm0
+    16ea:	0f 29 45 e0          	movaps XMMWORD PTR [rbp-0x20],xmm0
+    16ee:	0f 29 45 f0          	movaps XMMWORD PTR [rbp-0x10],xmm0
+    16f2:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+    16f9:	f3 0f 7e 55 98       	movq   xmm2,QWORD PTR [rbp-0x68]
+    16fe:	f3 0f 10 45 a0       	movss  xmm0,DWORD PTR [rbp-0x60]
+    1703:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+    1707:	f3 0f 10 4d 18       	movss  xmm1,DWORD PTR [rbp+0x18]
+    170c:	0f 28 d8             	movaps xmm3,xmm0
+    170f:	66 48 0f 6e c0       	movq   xmm0,rax
+    1714:	e8 58 fc ff ff       	call   1371 <vector_subtract>
+    1719:	66 48 0f 7e c0       	movq   rax,xmm0
+    171e:	0f 28 c1             	movaps xmm0,xmm1
+    1721:	48 89 45 c8          	mov    QWORD PTR [rbp-0x38],rax
+    1725:	f3 0f 11 45 d0       	movss  DWORD PTR [rbp-0x30],xmm0
+    172a:	f3 0f 7e 55 1c       	movq   xmm2,QWORD PTR [rbp+0x1c]
+    172f:	f3 0f 10 45 24       	movss  xmm0,DWORD PTR [rbp+0x24]
+    1734:	48 8b 45 1c          	mov    rax,QWORD PTR [rbp+0x1c]
+    1738:	f3 0f 10 4d 24       	movss  xmm1,DWORD PTR [rbp+0x24]
+    173d:	0f 28 d8             	movaps xmm3,xmm0
+    1740:	66 48 0f 6e c0       	movq   xmm0,rax
+    1745:	e8 30 fd ff ff       	call   147a <vector_dot>
+    174a:	66 0f 7e c0          	movd   eax,xmm0
+    174e:	89 45 b8             	mov    DWORD PTR [rbp-0x48],eax
+    1751:	f3 0f 7e 55 1c       	movq   xmm2,QWORD PTR [rbp+0x1c]
+    1756:	f3 0f 10 45 24       	movss  xmm0,DWORD PTR [rbp+0x24]
+    175b:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+    175f:	f3 0f 10 4d d0       	movss  xmm1,DWORD PTR [rbp-0x30]
+    1764:	0f 28 d8             	movaps xmm3,xmm0
+    1767:	66 48 0f 6e c0       	movq   xmm0,rax
+    176c:	e8 09 fd ff ff       	call   147a <vector_dot>
+    1771:	f3 0f 58 c0          	addss  xmm0,xmm0
+    1775:	f3 0f 11 45 bc       	movss  DWORD PTR [rbp-0x44],xmm0
+    177a:	f3 0f 7e 55 c8       	movq   xmm2,QWORD PTR [rbp-0x38]
+    177f:	f3 0f 10 45 d0       	movss  xmm0,DWORD PTR [rbp-0x30]
+    1784:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+    1788:	f3 0f 10 4d d0       	movss  xmm1,DWORD PTR [rbp-0x30]
+    178d:	0f 28 d8             	movaps xmm3,xmm0
+    1790:	66 48 0f 6e c0       	movq   xmm0,rax
+    1795:	e8 e0 fc ff ff       	call   147a <vector_dot>
+    179a:	66 0f 7e c0          	movd   eax,xmm0
+    179e:	f3 0f 10 4d a4       	movss  xmm1,DWORD PTR [rbp-0x5c]
+    17a3:	f3 0f 10 45 a4       	movss  xmm0,DWORD PTR [rbp-0x5c]
+    17a8:	f3 0f 59 c8          	mulss  xmm1,xmm0
+    17ac:	66 0f 6e c0          	movd   xmm0,eax
+    17b0:	f3 0f 5c c1          	subss  xmm0,xmm1
+    17b4:	f3 0f 11 45 c0       	movss  DWORD PTR [rbp-0x40],xmm0
+    17b9:	f3 0f 10 45 bc       	movss  xmm0,DWORD PTR [rbp-0x44]
+    17be:	f3 0f 59 c0          	mulss  xmm0,xmm0
+    17c2:	f3 0f 10 55 b8       	movss  xmm2,DWORD PTR [rbp-0x48]
+    17c7:	f3 0f 10 0d 5d 19 00 	movss  xmm1,DWORD PTR [rip+0x195d]        # 312c <_IO_stdin_used+0x12c>
+    17ce:	00 
+    17cf:	f3 0f 59 ca          	mulss  xmm1,xmm2
+    17d3:	f3 0f 59 4d c0       	mulss  xmm1,DWORD PTR [rbp-0x40]
+    17d8:	f3 0f 5c c1          	subss  xmm0,xmm1
+    17dc:	f3 0f 11 45 c4       	movss  DWORD PTR [rbp-0x3c],xmm0
+    17e1:	66 0f ef c0          	pxor   xmm0,xmm0
+    17e5:	0f 2f 45 c4          	comiss xmm0,DWORD PTR [rbp-0x3c]
+    17e9:	76 28                	jbe    1813 <sphere_intersect+0x14f>
+    17eb:	48 8b 4d a8          	mov    rcx,QWORD PTR [rbp-0x58]
+    17ef:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+    17f3:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+    17f7:	48 89 01             	mov    QWORD PTR [rcx],rax
+    17fa:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    17fe:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    1802:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+    1806:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    180a:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+    180e:	e9 cc 01 00 00       	jmp    19df <sphere_intersect+0x31b>
+    1813:	f3 0f 10 45 bc       	movss  xmm0,DWORD PTR [rbp-0x44]
+    1818:	f3 0f 10 0d 20 19 00 	movss  xmm1,DWORD PTR [rip+0x1920]        # 3140 <_IO_stdin_used+0x140>
+    181f:	00 
+    1820:	0f 57 c1             	xorps  xmm0,xmm1
+    1823:	66 0f ef e4          	pxor   xmm4,xmm4
+    1827:	f3 0f 5a e0          	cvtss2sd xmm4,xmm0
+    182b:	f2 0f 11 65 90       	movsd  QWORD PTR [rbp-0x70],xmm4
+    1830:	66 0f ef f6          	pxor   xmm6,xmm6
+    1834:	f3 0f 5a 75 c4       	cvtss2sd xmm6,DWORD PTR [rbp-0x3c]
+    1839:	66 48 0f 7e f0       	movq   rax,xmm6
+    183e:	66 48 0f 6e c0       	movq   xmm0,rax
+    1843:	e8 48 f9 ff ff       	call   1190 <sqrt@plt>
+    1848:	f2 0f 10 4d 90       	movsd  xmm1,QWORD PTR [rbp-0x70]
+    184d:	f2 0f 5c c8          	subsd  xmm1,xmm0
+    1851:	f3 0f 10 45 b8       	movss  xmm0,DWORD PTR [rbp-0x48]
+    1856:	f3 0f 58 c0          	addss  xmm0,xmm0
+    185a:	f3 0f 5a c0          	cvtss2sd xmm0,xmm0
+    185e:	f2 0f 5e c8          	divsd  xmm1,xmm0
+    1862:	66 0f ef c0          	pxor   xmm0,xmm0
+    1866:	f2 0f 5a c1          	cvtsd2ss xmm0,xmm1
+    186a:	f3 0f 11 45 b4       	movss  DWORD PTR [rbp-0x4c],xmm0
+    186f:	f3 0f 10 05 d9 18 00 	movss  xmm0,DWORD PTR [rip+0x18d9]        # 3150 <_IO_stdin_used+0x150>
+    1876:	00 
+    1877:	0f 2f 45 b4          	comiss xmm0,DWORD PTR [rbp-0x4c]
+    187b:	0f 86 92 00 00 00    	jbe    1913 <sphere_intersect+0x24f>
+    1881:	f3 0f 10 45 bc       	movss  xmm0,DWORD PTR [rbp-0x44]
+    1886:	f3 0f 10 0d b2 18 00 	movss  xmm1,DWORD PTR [rip+0x18b2]        # 3140 <_IO_stdin_used+0x140>
+    188d:	00 
+    188e:	0f 57 c1             	xorps  xmm0,xmm1
+    1891:	66 0f ef ed          	pxor   xmm5,xmm5
+    1895:	f3 0f 5a e8          	cvtss2sd xmm5,xmm0
+    1899:	f2 0f 11 6d 90       	movsd  QWORD PTR [rbp-0x70],xmm5
+    189e:	66 0f ef ff          	pxor   xmm7,xmm7
+    18a2:	f3 0f 5a 7d c4       	cvtss2sd xmm7,DWORD PTR [rbp-0x3c]
+    18a7:	66 48 0f 7e f8       	movq   rax,xmm7
+    18ac:	66 48 0f 6e c0       	movq   xmm0,rax
+    18b1:	e8 da f8 ff ff       	call   1190 <sqrt@plt>
+    18b6:	f2 0f 10 4d 90       	movsd  xmm1,QWORD PTR [rbp-0x70]
+    18bb:	f2 0f 58 c8          	addsd  xmm1,xmm0
+    18bf:	f3 0f 10 45 b8       	movss  xmm0,DWORD PTR [rbp-0x48]
+    18c4:	f3 0f 58 c0          	addss  xmm0,xmm0
+    18c8:	f3 0f 5a c0          	cvtss2sd xmm0,xmm0
+    18cc:	f2 0f 5e c8          	divsd  xmm1,xmm0
+    18d0:	66 0f ef c0          	pxor   xmm0,xmm0
+    18d4:	f2 0f 5a c1          	cvtsd2ss xmm0,xmm1
+    18d8:	f3 0f 11 45 b4       	movss  DWORD PTR [rbp-0x4c],xmm0
+    18dd:	f3 0f 10 05 6b 18 00 	movss  xmm0,DWORD PTR [rip+0x186b]        # 3150 <_IO_stdin_used+0x150>
+    18e4:	00 
+    18e5:	0f 2f 45 b4          	comiss xmm0,DWORD PTR [rbp-0x4c]
+    18e9:	76 28                	jbe    1913 <sphere_intersect+0x24f>
+    18eb:	48 8b 4d a8          	mov    rcx,QWORD PTR [rbp-0x58]
+    18ef:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+    18f3:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+    18f7:	48 89 01             	mov    QWORD PTR [rcx],rax
+    18fa:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    18fe:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    1902:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+    1906:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    190a:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+    190e:	e9 cc 00 00 00       	jmp    19df <sphere_intersect+0x31b>
+    1913:	c7 45 fc 01 00 00 00 	mov    DWORD PTR [rbp-0x4],0x1
+    191a:	f3 0f 10 45 b4       	movss  xmm0,DWORD PTR [rbp-0x4c]
+    191f:	f3 0f 11 45 e0       	movss  DWORD PTR [rbp-0x20],xmm0
+    1924:	8b 75 b4             	mov    esi,DWORD PTR [rbp-0x4c]
+    1927:	48 83 ec 08          	sub    rsp,0x8
+    192b:	48 83 ec 18          	sub    rsp,0x18
+    192f:	48 89 e1             	mov    rcx,rsp
+    1932:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+    1936:	48 8b 55 18          	mov    rdx,QWORD PTR [rbp+0x18]
+    193a:	48 89 01             	mov    QWORD PTR [rcx],rax
+    193d:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    1941:	48 8b 45 20          	mov    rax,QWORD PTR [rbp+0x20]
+    1945:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    1949:	66 0f 6e c6          	movd   xmm0,esi
+    194d:	e8 f1 fc ff ff       	call   1643 <ray_at>
+    1952:	48 83 c4 20          	add    rsp,0x20
+    1956:	66 48 0f 7e c0       	movq   rax,xmm0
+    195b:	0f 28 c1             	movaps xmm0,xmm1
+    195e:	48 89 45 e4          	mov    QWORD PTR [rbp-0x1c],rax
+    1962:	f3 0f 11 45 ec       	movss  DWORD PTR [rbp-0x14],xmm0
+    1967:	f3 0f 7e 55 98       	movq   xmm2,QWORD PTR [rbp-0x68]
+    196c:	f3 0f 10 45 a0       	movss  xmm0,DWORD PTR [rbp-0x60]
+    1971:	48 8b 45 e4          	mov    rax,QWORD PTR [rbp-0x1c]
+    1975:	f3 0f 10 4d ec       	movss  xmm1,DWORD PTR [rbp-0x14]
+    197a:	0f 28 d8             	movaps xmm3,xmm0
+    197d:	66 48 0f 6e c0       	movq   xmm0,rax
+    1982:	e8 ea f9 ff ff       	call   1371 <vector_subtract>
+    1987:	66 48 0f 7e c0       	movq   rax,xmm0
+    198c:	0f 28 c1             	movaps xmm0,xmm1
+    198f:	48 89 45 d4          	mov    QWORD PTR [rbp-0x2c],rax
+    1993:	f3 0f 11 45 dc       	movss  DWORD PTR [rbp-0x24],xmm0
+    1998:	48 8b 45 d4          	mov    rax,QWORD PTR [rbp-0x2c]
+    199c:	f3 0f 10 4d dc       	movss  xmm1,DWORD PTR [rbp-0x24]
+    19a1:	66 48 0f 6e c0       	movq   xmm0,rax
+    19a6:	e8 87 fb ff ff       	call   1532 <vector_normalize>
+    19ab:	66 48 0f 7e c0       	movq   rax,xmm0
+    19b0:	0f 28 c1             	movaps xmm0,xmm1
+    19b3:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+    19b7:	f3 0f 11 45 f8       	movss  DWORD PTR [rbp-0x8],xmm0
+    19bc:	48 8b 4d a8          	mov    rcx,QWORD PTR [rbp-0x58]
+    19c0:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+    19c4:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+    19c8:	48 89 01             	mov    QWORD PTR [rcx],rax
+    19cb:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    19cf:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    19d3:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+    19d7:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    19db:	48 89 51 18          	mov    QWORD PTR [rcx+0x18],rdx
+    19df:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+    19e3:	c9                   	leave
+    19e4:	c3                   	ret

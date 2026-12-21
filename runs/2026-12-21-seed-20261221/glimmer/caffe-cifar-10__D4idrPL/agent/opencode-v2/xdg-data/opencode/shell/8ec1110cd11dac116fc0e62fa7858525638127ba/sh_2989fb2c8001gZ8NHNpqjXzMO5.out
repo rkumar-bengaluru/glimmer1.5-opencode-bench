@@ -1,0 +1,42 @@
+libghc-hdf5-dev - Haskell interface to the HDF5 scientific data storage library.
+libhdf5-dev - HDF5 - development files - serial version
+libhdf5-mpi-dev - HDF5 - development files - default MPI version
+libhdf5-mpich-dev - HDF5 - development files - MPICH2 version
+libhdf5-openmpi-dev - HDF5 - development files - OpenMPI version
+libpbihdf-dev - tools for handling PacBio hdf5 files (development files)
+slurm-wlm-hdf5-plugin-dev - Slurm HDF5 plugin development files
+libatlas-base-dev - Automatically Tuned Linear Algebra Software, generic static
+libatlas-doc - Automatically Tuned Linear Algebra Software, documentation
+libatlas-ecmwf-0 - Numerical weather prediction and climate modelling library
+libatlas-ecmwf-dev - Numerical weather prediction and climate modelling library - dev files
+libatlas-ecmwf-utils - Numerical weather prediction and climate modelling library - utilities
+libatlas-test - Automatically Tuned Linear Algebra Software, test programs
+libatlas3-base - Automatically Tuned Linear Algebra Software, generic shared
+libhdf5-dev:
+  Installed: (none)
+  Candidate: 1.10.10+repack-3.1ubuntu4
+  Version table:
+     1.10.10+repack-3.1ubuntu4 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+hdf5-tools:
+  Installed: (none)
+  Candidate: 1.10.10+repack-3.1ubuntu4
+  Version table:
+     1.10.10+repack-3.1ubuntu4 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+libblas-dev:
+  Installed: (none)
+  Candidate: 3.12.0-3build1.1
+  Version table:
+     3.12.0-3build1.1 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+     3.12.0-3build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+liblapack-dev:
+  Installed: (none)
+  Candidate: 3.12.0-3build1.1
+  Version table:
+     3.12.0-3build1.1 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+     3.12.0-3build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages

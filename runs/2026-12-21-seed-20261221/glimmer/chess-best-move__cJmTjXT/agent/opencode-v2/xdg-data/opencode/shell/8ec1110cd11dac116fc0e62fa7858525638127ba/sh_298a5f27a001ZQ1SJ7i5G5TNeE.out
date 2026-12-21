@@ -1,0 +1,8 @@
+/usr/bin/python3
+/usr/bin/pip3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'chess'
+total 8
+drwxr-xr-x 2 root root 4096 Apr 22  2024 .
+drwxr-xr-x 1 root root 4096 Oct  1  2025 ..

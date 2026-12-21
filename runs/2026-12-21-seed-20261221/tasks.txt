@@ -1,0 +1,21 @@
+# 10 of 89 Terminal-Bench 2.0 tasks, drawn by scripts/pick.py with seed 20261221
+# caffe-cifar-10: medium, machine-learning, memory 2G
+# chess-best-move: medium, games, memory 2G
+# circuit-fibsqrt: hard, software-engineering, memory 2G
+# crack-7z-hash: medium, security, memory 2G
+# fix-git: easy, software-engineering, memory 2G
+# fix-ocaml-gc: hard, software-engineering, memory 2G
+# path-tracing: hard, software-engineering, memory 2G
+# regex-chess: hard, software-engineering, memory 2G
+# vulnerable-secret: medium, security, memory 2G
+# winning-avg-corewars: medium, software-engineering, memory 2G
+caffe-cifar-10
+chess-best-move
+circuit-fibsqrt
+crack-7z-hash
+fix-git
+fix-ocaml-gc
+path-tracing
+regex-chess
+vulnerable-secret
+winning-avg-corewars

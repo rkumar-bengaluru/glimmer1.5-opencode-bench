@@ -1,0 +1,3 @@
+/app/pmars-0.9.4/src/clparse.c:71:       *optKotH, *optLength, *opt88, *optDistance, *optFixedSeries, *optFixedPosition,
+/app/pmars-0.9.4/src/clparse.c:505:         0, optFixedSeries);
+/app/pmars-0.9.4/src/str_eng.c:403:char   *optFixedSeries = "Fixed position series";

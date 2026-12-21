@@ -1,0 +1,12 @@
+total 56
+drwxr-xr-x 8 root root 4096 Dec 21 13:04 .
+drwxr-xr-x 4 root root 4096 Dec 21 13:04 ..
+-rw-r--r-- 1 root root   22 Dec 21 13:04 HEAD
+drwxr-xr-x 2 root root 4096 Dec 21 13:04 branches
+-rw-r--r-- 1 root root  314 Dec 21 13:04 config
+-rw-r--r-- 1 root root   73 Dec 21 13:04 description
+drwxr-xr-x 2 root root 4096 Dec 21 13:04 hooks
+-rw-r--r-- 1 root root  304 Dec 21 13:04 index
+drwxr-xr-x 2 root root 4096 Dec 21 13:04 info
+22f28e6c69a1178bda8c8325b69ded6f7bb53c7d 2026-12-19 10:35:32 +0530 Merge pull request #15519 from kayceesrk/fix-array-fill-publish
+true

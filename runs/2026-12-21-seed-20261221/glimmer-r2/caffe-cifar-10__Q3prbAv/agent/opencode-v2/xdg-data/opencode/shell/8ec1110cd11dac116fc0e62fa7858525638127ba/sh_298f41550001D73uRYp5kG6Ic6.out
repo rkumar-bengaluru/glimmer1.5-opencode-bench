@@ -1,0 +1,52 @@
+[  1%] Built target proto
+[  1%] Building CXX object src/caffe/CMakeFiles/caffe.dir/util/io.cpp.o
+[  1%] Linking CXX shared library ../../lib/libcaffe.so
+[ 75%] Built target caffe
+[ 75%] Building CXX object tools/CMakeFiles/compute_image_mean.dir/compute_image_mean.cpp.o
+[ 76%] Building CXX object tools/CMakeFiles/caffe.bin.dir/caffe.cpp.o
+[ 76%] Building CXX object tools/CMakeFiles/device_query.dir/device_query.cpp.o
+[ 76%] Building CXX object tools/CMakeFiles/convert_imageset.dir/convert_imageset.cpp.o
+[ 78%] Linking CXX executable device_query
+[ 78%] Built target device_query
+[ 78%] Building CXX object tools/CMakeFiles/extract_features.dir/extract_features.cpp.o
+[ 80%] Linking CXX executable compute_image_mean
+[ 81%] Linking CXX executable convert_imageset
+[ 81%] Built target compute_image_mean
+[ 81%] Building CXX object tools/CMakeFiles/finetune_net.dir/finetune_net.cpp.o
+[ 81%] Built target convert_imageset
+[ 81%] Building CXX object tools/CMakeFiles/net_speed_benchmark.dir/net_speed_benchmark.cpp.o
+[ 81%] Linking CXX executable caffe
+[ 83%] Linking CXX executable extract_features
+[ 83%] Built target caffe.bin
+[ 83%] Building CXX object tools/CMakeFiles/test_net.dir/test_net.cpp.o
+[ 83%] Built target extract_features
+[ 83%] Building CXX object tools/CMakeFiles/train_net.dir/train_net.cpp.o
+[ 84%] Linking CXX executable finetune_net
+[ 86%] Linking CXX executable net_speed_benchmark
+[ 86%] Built target finetune_net
+[ 86%] Building CXX object tools/CMakeFiles/upgrade_net_proto_binary.dir/upgrade_net_proto_binary.cpp.o
+[ 86%] Built target net_speed_benchmark
+[ 86%] Building CXX object tools/CMakeFiles/upgrade_net_proto_text.dir/upgrade_net_proto_text.cpp.o
+[ 87%] Linking CXX executable test_net
+[ 87%] Built target test_net
+[ 87%] Building CXX object tools/CMakeFiles/upgrade_solver_proto_text.dir/upgrade_solver_proto_text.cpp.o
+[ 89%] Linking CXX executable train_net
+[ 89%] Built target train_net
+[ 89%] Building CXX object examples/CMakeFiles/convert_cifar_data.dir/cifar10/convert_cifar_data.cpp.o
+[ 90%] Linking CXX executable upgrade_net_proto_binary
+[ 92%] Linking CXX executable upgrade_net_proto_text
+[ 92%] Built target upgrade_net_proto_binary
+[ 93%] Building CXX object examples/CMakeFiles/classification.dir/cpp_classification/classification.cpp.o
+[ 93%] Built target upgrade_net_proto_text
+[ 93%] Building CXX object examples/CMakeFiles/convert_mnist_data.dir/mnist/convert_mnist_data.cpp.o
+[ 95%] Linking CXX executable cifar10/convert_cifar_data
+[ 96%] Linking CXX executable upgrade_solver_proto_text
+[ 96%] Built target convert_cifar_data
+[ 96%] Building CXX object examples/CMakeFiles/convert_mnist_siamese_data.dir/siamese/convert_mnist_siamese_data.cpp.o
+[ 96%] Built target upgrade_solver_proto_text
+[ 98%] Linking CXX executable mnist/convert_mnist_data
+[ 98%] Built target convert_mnist_data
+[100%] Linking CXX executable siamese/convert_mnist_siamese_data
+[100%] Linking CXX executable cpp_classification/classification
+[100%] Built target convert_mnist_siamese_data
+[100%] Built target classification

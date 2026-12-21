@@ -1,0 +1,6 @@
+On branch master
+nothing to commit, working tree clean
+_includes/about.md:1:I am a Postdoctoral Researcher at Stanford CS.
+_layouts/default.html:43:                        Postdoc @ Stanford
+* master                   3e77ef9 Merge branch 'rescue/standford-650dba4'
+  rescue/standford-650dba4 650dba4 Move to Stanford

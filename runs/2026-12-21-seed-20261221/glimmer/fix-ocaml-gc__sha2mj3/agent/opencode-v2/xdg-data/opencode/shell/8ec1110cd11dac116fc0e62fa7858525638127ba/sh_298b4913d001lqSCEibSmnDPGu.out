@@ -1,0 +1,2 @@
+[{'sha': '53bb5a854ee6548033b290a463c3ff3684a5ab36', 'url': 'https://api.github.com/repos/ocaml/ocaml/commits/53bb5a854ee6548033b290a463c3ff3684a5ab36', 'html_url': 'https://github.com/ocaml/ocaml/commit/53bb5a854ee6548033b290a463c3ff3684a5ab36'}]
+Integral type hygiene in compaction (and shared_heap.c generally).

@@ -1,0 +1,94 @@
+== c75d26f9bafbc32fa72a9a0f11df76ecd9b74611 1682
+61
++typedef unsigned int sizeclass;
++struct compact_pool_stat {
++  int free_blocks;
++  int live_blocks;
++};
+-    for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++    for (int i = 0; i<NUM_SIZECLASSES; i++) {
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+-  for (sizeclass i = 0; i < NUM_SIZECLASSES; i++) {
++  for (int i = 0; i < NUM_SIZECLASSES; i++) {
+-static void pool_finalise(struct caml_heap_state* local, pool**,
+-                          sizeclass sz);
++static void pool_finalise(struct caml_heap_state* local, pool**, sizeclass sz);
++  uintnat colour;
+-  Hd_hp (p) = Make_header_with_reserved(wosize, tag,
+-                                        caml_allocation_status(),
+-                                        reserved);
++  colour = caml_global_heap_state.MARKED;
++  Hd_hp (p) = Make_header_with_reserved(wosize, tag, colour, reserved);
+-      p += wh;
++      p += Whsize_hd(hd);
+-struct compact_pool_stat {
+-  size_t free_blocks;
+-  size_t live_blocks;
+-};
+-    size_t infix_offset = 0;
++    int infix_offset = 0;
+-    for (mlsize_t i = CAML_EPHE_FIRST_KEY ; i < wosize ; i++) {
++    for (int i = CAML_EPHE_FIRST_KEY ; i < wosize ; i++) {
+-  for (sizeclass sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
++  for (int sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
+-  for (sizeclass sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
++  for (int sz_class = 1; sz_class < NUM_SIZECLASSES; sz_class++) {
+-    size_t num_pools = 0;
++    int num_pools = 0;
+-    size_t k = 0;
+-    size_t total_live_blocks = 0;
+== 186ee81484f3c59090ab8bfc6f37ebc5025b4594 1683
+8
++  uintnat colour;
+-  Hd_hp (p) = Make_header_with_reserved(wosize, tag,
+-                                        caml_allocation_status(),
+-                                        reserved);
++  colour = caml_global_heap_state.MARKED;
++  Hd_hp (p) = Make_header_with_reserved(wosize, tag, colour, reserved);
+-      p += wh;
++      p += Whsize_hd(hd);
+== fc83a8b6149bcd8a12eb0accc52ae0b386951029 1563
+262
+-#define POOL_BLOCKS(p) ((POOL_WSIZE - POOL_HEADER_WSIZE) / \
+-                        wsize_sizeclass[(p)->sz])
++#define POOL_BLOCK_FREE_HD(hd) \
++  (Tag_hd(hd) == No_scan_tag && (Color_hd(hd) == NOT_MARKABLE))
++#define POOL_BLOCK_FREE_HP(p) (POOL_BLOCK_FREE_HD(Hd_hp(p)))
++#define POOL_FREE_HEADER(wosize) Make_header(wosize, No_scan_tag, NOT_MARKABLE)
+-    if (hd) {
++    if (!POOL_BLOCK_FREE_HD(hd)) {
++    } else {
++      p += wh * Wosize_hd(hd); /* skip contiguous free blocks */
+-  mlsize_t wh = wsize_sizeclass[sz];
++  uintnat pool_blocks = (end - p) / wsize_sizeclass[sz];
+-  r->next_obj = 0;
++  r->next_obj = (value*)p;
+-  p[0] = 0;
++  p[0] = POOL_FREE_HEADER(pool_blocks-1);
+-  p += wh;
+-  while (p + wh <= end) {
+-    p[0] = 0; /* zero header indicates free object */
+-    p[1] = (value)(p - wh);
+-    #ifdef DEBUG
+-    for (int w = 2 ; w < wh; w++) {
+-      p[w] = Debug_free_major;
+-    }
+-    #endif
+-    p += wh;
+-  }
+-  CAMLassert(p == end);
++#ifdef DEBUG
++  for (p += 2; p < end; p++) *p = Debug_free_major;
++#endif
+-  r->next_obj = (value*)(p - wh);
+-          CAMLassert(next_obj[0] == 0);
++          CAMLassert(POOL_BLOCK_FREE_HP(next_obj));
+-  next = (value*)p[1];
++  /* assert that p is inside the pool */
++  CAMLassert(p >= (value*)POOL_FIRST_BLOCK(r, sz));
++  CAMLassert(p < (value*)r + POOL_WSIZE);
++  CAMLassert(POOL_BLOCK_FREE_HP(p));
++  /* in this case there are more free blocks immediately after */

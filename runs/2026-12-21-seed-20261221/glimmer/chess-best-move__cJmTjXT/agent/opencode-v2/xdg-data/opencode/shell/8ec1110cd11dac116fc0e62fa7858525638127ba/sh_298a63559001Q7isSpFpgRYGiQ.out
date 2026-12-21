@@ -1,0 +1,21 @@
+total 39472
+-rwxr-xr-x 1 root root 40418008 Apr 22  2024 stockfish
+/.
+/usr
+/usr/games
+/usr/games/stockfish
+/usr/share
+/usr/share/doc
+/usr/share/doc/stockfish
+/usr/share/doc/stockfish/README.md.gz
+/usr/share/doc/stockfish/changelog.Debian.gz
+/usr/share/doc/stockfish/copyright
+/usr/share/doc/stockfish/engine-interface.txt.gz
+/usr/share/man
+/usr/share/man/man6
+/usr/share/man/man6/stockfish.6.gz
+Reading package lists...
+Building dependency tree...
+Reading state information...
+stockfish is already the newest version (16-1build1).
+0 upgraded, 0 newly installed, 0 to remove and 149 not upgraded.

@@ -1,0 +1,11 @@
+21:def build_move(specials, new_ep='-', done_token='DONE', castling_re=r'([KQkq-]{1,4})', ep_re=r'([a-h]6|-)'):
+172:            pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|DONE\|'
+173:            # But castling C lines also need fixup! Use \|(DONE|C|D)\| ? That would be group; replacement preserve? Use separate: pattern with (DONE|C) group not needed in repl if we don't capture? Use \|(?:DONE|C)\|
+174:            pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|(?:DONE|C)\|'
+175:            repl=rf'\n\1\2 {nt if nt else "-"} \3 \|DONE\|'  # converting C to DONE ok after fixup (attack deletion for C must happen before? order: do fixup before castling attack? See below)
+176:            # NOTE: converting C->DONE before castling transit attack check would lose marker. So do fixup AFTER castling attack checks, but we placed fixup before attacks in code order? We'll reorder later: keep rules list, fixup rules added here but attacks added next - need fixup after attacks. So instead handle below by moving? Simpler: keep token as (DONE|C) capture group.
+178:            pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|(DONE|C|D)\|'
+185:            pat=rf'\n(.{{{home_pos}}})([^'+home_char+r'])' + rf'(.{{{70-home_pos}}})' + f' {t} ([a-h]6|-) \|(DONE|C|D)\|'
+200:            pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' b {t} ([a-h]6|-) \|(DONE|C|D)\|'
+203:            pat=rf'\n(.{{{home_pos}}})([^'+home_char+r'])' + rf'(.{{{70-home_pos}}})' + f' b {t} ([a-h]6|-) \|(DONE|C|D)\|'
+282:add(r' \|(DONE|C|D)\|', '')

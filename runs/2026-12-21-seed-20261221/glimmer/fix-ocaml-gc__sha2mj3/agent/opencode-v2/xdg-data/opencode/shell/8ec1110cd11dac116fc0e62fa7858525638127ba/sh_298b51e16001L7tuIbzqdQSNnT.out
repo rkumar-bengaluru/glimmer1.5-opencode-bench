@@ -1,0 +1,21 @@
+ * branch              9ee312af447a65295414381edc08c6c4dba56815 -> FETCH_HEAD
+9ee312af revert all_used annotation
+commit 0de6b327f43e3eecd0c6d3580c1f7cca0c9bd4e0
+Author: Sadiq Jaffer <sadiq@toao.com>
+Date:   Thu Jun 26 16:29:22 2025 +0100
+
+    wh -> Whsize_hd
+
+diff --git a/runtime/shared_heap.c b/runtime/shared_heap.c
+index 88db3eae..07e0109d 100644
+--- a/runtime/shared_heap.c
++++ b/runtime/shared_heap.c
+@@ -600,7 +600,7 @@ static intnat pool_sweep(struct caml_heap_state* local, pool** plist,
+         /* update stats */
+         s->pool_live_blocks--;
+         s->pool_live_words -= Whsize_hd(hd);
+-        local->owner->swept_words += wh;
++        local->owner->swept_words += Whsize_hd(hd);
+         s->pool_frag_words -= (wh - Whsize_hd(hd));
+ 
+         /* reload hd */

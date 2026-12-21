@@ -1,0 +1,60 @@
+ * branch              fc83a8b6149bcd8a12eb0accc52ae0b386951029 -> FETCH_HEAD
+ * branch              9ee312af447a65295414381edc08c6c4dba56815 -> FETCH_HEAD
+== 29be98829b078a50103cfb30ce1b71830bc7cb92 2025-07-23 use POOL_FIRST_BLOCK
+650c650
+<       p += wh;
+---
+>       p += Whsize_hd(hd);
+diff lines: 4
+== fc83a8b6149bcd8a12eb0accc52ae0b386951029 2024-10-29 Upstream "mark-delay" change from flambda-backend.
+61,62c61,66
+< #define POOL_BLOCKS(p) ((POOL_WSIZE - POOL_HEADER_WSIZE) / \
+<                         wsize_sizeclass[(p)->sz])
+---
+> 
+> 
+> #define POOL_BLOCK_FREE_HD(hd) \
+>   (Tag_hd(hd) == No_scan_tag && (Color_hd(hd) == NOT_MARKABLE))
+> #define POOL_BLOCK_FREE_HP(p) (POOL_BLOCK_FREE_HD(Hd_hp(p)))
+> #define POOL_FREE_HEADER(wosize) Make_header(wosize, No_scan_tag, NOT_MARKABLE)
+292c296
+<     if (hd) {
+---
+>     if (!POOL_BLOCK_FREE_HD(hd)) {
+295a300,301
+>     } else {
+>       p += wh * Wosize_hd(hd); /* skip contiguous free blocks */
+309d314
+<   mlsize_t wh = wsize_sizeclass[sz];
+311a317
+>   uintnat pool_blocks = (end - p) / wsize_sizeclass[sz];
+315c321
+<   r->next_obj = 0;
+---
+>   r->next_obj = (value*)p;
+318c324
+<   p[0] = 0;
+---
+>   p[0] = POOL_FREE_HEADER(pool_blocks-1);
+320d325
+<   p += wh;
+322,332c327,330
+<   while (p + wh <= end) {
+<     p[0] = 0; /* zero header indicates free object */
+<     p[1] = (value)(p - wh);
+<     #ifdef DEBUG
+<     for (int w = 2 ; w < wh; w++) {
+<       p[w] = Debug_free_major;
+<     }
+<     #endif
+diff lines: 330
+== 9ee312af447a65295414381edc08c6c4dba56815 2025-06-26 revert all_used annotation
+454c454
+<   CAMLassert(p >= (value*)r + POOL_HEADER_WSIZE);
+---
+>   CAMLassert(p >= (value*)POOL_FIRST_BLOCK(r, sz));
+650c650
+<       p += wh;
+---
+>       p += Whsize_hd(hd);
+diff lines: 8

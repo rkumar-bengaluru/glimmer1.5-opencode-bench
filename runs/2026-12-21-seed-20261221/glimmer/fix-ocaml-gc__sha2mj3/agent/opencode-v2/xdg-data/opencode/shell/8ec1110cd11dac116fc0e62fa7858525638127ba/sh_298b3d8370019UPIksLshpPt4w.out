@@ -1,0 +1,9 @@
+4ee429d49dc03663eb6a91a8dd3f7da7ffaf7149 2025-04-29 12:05:20 +0200 Refactor [is_functor_arg] table of env into [not_aliasable]
+4cf2337 Make the runtime compile again with clang 18 in C23 mode
+f10a8bc Align statically allocated blocks on sizeof(value) (#15429)
+98eff34 Merge pull request #14571 from NickBarnes/faster-oldify-upstream
+daea7e3 Speed up pool_sweep: hoist loop invariants, batch stats, track run ends.
+1532ddc Rewrite oldify_one and oldify_mopup for speed.
+fe77a8a runtime: caml_redarken_pool is dead code, remove (#15284)
+dcfadad Fix compact heap skipping pool stats free if no live blocks (#15127)
+ad5719c Merge pull request #13533 from edwintorok/doc-random

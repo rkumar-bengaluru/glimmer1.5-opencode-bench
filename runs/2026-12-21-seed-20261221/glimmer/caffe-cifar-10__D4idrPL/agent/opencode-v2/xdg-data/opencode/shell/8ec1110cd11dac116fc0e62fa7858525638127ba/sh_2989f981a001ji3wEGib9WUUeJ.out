@@ -1,0 +1,33 @@
+/app
+uid=0(root) gid=0(root) groups=0(root)
+Linux c5127b23183e 7.0.12-linuxkit #1 SMP PREEMPT Thu Aug 27 14:02:21 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+10
+               total        used        free      shared  buff/cache   available
+Mem:           4.3Gi       1.4Gi       1.8Gi       504Ki       1.2Gi       2.9Gi
+Swap:          1.0Gi          0B       1.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         911G  8.9G  856G   2% /
+overlay         911G  8.9G  856G   2% /
+/usr/bin/git
+/usr/bin/make
+/usr/bin/cmake
+/usr/bin/bash: line 1: g++: command not found
+cmake version 3.28.3
+/usr/bin/bash: line 1: python3: command not found
+/usr/bin/bash: line 1: pip3: command not found
+total 8
+drwxr-xr-x 2 root root 4096 Oct 22  2025 .
+drwxr-xr-x 1 root root 4096 Dec 21 12:41 ..

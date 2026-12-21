@@ -1,0 +1,21 @@
+302-    }
+303-
+304:    p += wh;
+305-  }
+306-  CAMLassert(end == p);
+--
+648-        release_to_global_pool = 0;
+649-      }
+650:      p += wh;
+651-    } while (p + wh <= end);
+652-    CAMLassert(p == end);
+--
+787-        p += wh * Wosize_hd(hd);
+788-      }
+789:      p += wh;
+790-    }
+791-
+--
+834-      f(fdata, Val_hp(p), 0);
+835-    }
+shared_heap.c identical to upstream 29be988

@@ -1,0 +1,45 @@
+c89bff11ab944e868413f446e1444577e7f6cdbb 2025-02-26 12:19:34 +0000 This is a rebase of the following patch by @stedolan:
+commit c89bff11ab944e868413f446e1444577e7f6cdbb
+Author: Stephen Dolan <sdolan@janestreet.com>
+Date:   Wed Feb 26 12:19:34 2025 +0000
+
+    This is a rebase of the following patch by @stedolan:
+    
+    ------
+    
+    Major GC work accounting fixes (oxcaml#3618)
+    
+    The goal is to make the amount of "work" done by the major GC in a cycle match
+    what the pacing logic expects:
+    
+      - Marking: work is the size of the reachable data
+      - Sweeping: work is the size of the allocated data (reachable or not)
+    
+    There are two fixes in this patch to make this closer to true:
+    
+      - Extra marking work done by caml_darken should count towards the total
+      - Free blocks should not count for sweeping work
+    
+    The former makes a noticeable difference on some weird programs, and a new test
+    (darkening_work.ml) is added to demonstrate this. (It fails on all prior
+    versions of OCaml, as far as I've tested). The latter doesn't really make much
+    difference in practice, as the amount of free blocks in in-use pools tends to
+    be low, but it makes the code closer to the theory.
+
+ runtime/caml/domain_state.tbl                 |  4 ++-
+ runtime/domain.c                              |  3 +-
+ runtime/major_gc.c                            | 34 +++++++++++++++++---
+ runtime/shared_heap.c                         | 31 ++++++++----------
+ testsuite/tests/misc/darkening_work.ml        | 45 +++++++++++++++++++++++++++
+ testsuite/tests/misc/darkening_work.reference |  1 +
+ 6 files changed, 94 insertions(+), 24 deletions(-)
+318caf3 deprecate Weak.get_copy
+7c6c082 testsuite: add a test that fragments the sizeclass pools (#14818)
+621485d Merge pull request #14832 from stedolan/unprofile
+5d675a3 Merge pull request #14691 from stedolan/ba-reshape-overflow
+5f9cb86 Merge pull request #14368 from stedolan/simplif-under-lambda-fix
+c89bff1 This is a rebase of the following patch by @stedolan:
+9e320fe Merge pull request #14287 from stedolan/memprof-gc-fix
+e0380ae Merge pull request #14259 from stedolan/share-strings-in-match
+820bc29 Merge pull request #13675 from stedolan/memprof-map-file
+5c709fb Merge pull request #13643 from stedolan/minor-ephe-keys

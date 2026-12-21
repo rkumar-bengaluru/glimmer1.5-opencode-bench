@@ -1,0 +1,49 @@
+    1dde:	66 48 0f 6e c7       	movq   xmm0,rdi
+    1de3:	48 89 f7             	mov    rdi,rsi
+    1de6:	e8 d9 f8 ff ff       	call   16c4 <sphere_intersect>
+    1deb:	48 83 c4 20          	add    rsp,0x20
+    1def:	48 8d 75 b0          	lea    rsi,[rbp-0x50]
+    1df3:	48 83 ec 08          	sub    rsp,0x8
+    1df7:	48 83 ec 18          	sub    rsp,0x18
+    1dfb:	48 89 e1             	mov    rcx,rsp
+    1dfe:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+    1e02:	48 8b 55 18          	mov    rdx,QWORD PTR [rbp+0x18]
+    1e06:	48 89 01             	mov    QWORD PTR [rcx],rax
+    1e09:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    1e0d:	48 8b 45 20          	mov    rax,QWORD PTR [rbp+0x20]
+    1e11:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    1e15:	8b 05 65 13 00 00    	mov    eax,DWORD PTR [rip+0x1365]        # 3180 <_IO_stdin_used+0x180>
+    1e1b:	66 0f 6e c0          	movd   xmm0,eax
+    1e1f:	48 89 f7             	mov    rdi,rsi
+    1e22:	e8 be fb ff ff       	call   19e5 <plane_intersect>
+    1e27:	48 83 c4 20          	add    rsp,0x20
+    1e2b:	66 0f ef c0          	pxor   xmm0,xmm0
+    1e2f:	0f 29 45 d0          	movaps XMMWORD PTR [rbp-0x30],xmm0
+    1e33:	0f 29 45 e0          	movaps XMMWORD PTR [rbp-0x20],xmm0
+    1e37:	c7 85 4c ff ff ff 00 	mov    DWORD PTR [rbp-0xb4],0x0
+    1e3e:	00 00 00 
+    1e41:	8b 45 ac             	mov    eax,DWORD PTR [rbp-0x54]
+    1e44:	85 c0                	test   eax,eax
+    1e46:	74 42                	je     1e8a <trace+0x12e>
+    1e48:	8b 45 cc             	mov    eax,DWORD PTR [rbp-0x34]
+    1e4b:	85 c0                	test   eax,eax
+    1e4d:	74 0f                	je     1e5e <trace+0x102>
+    1e4f:	f3 0f 10 4d 90       	movss  xmm1,DWORD PTR [rbp-0x70]
+    1e54:	f3 0f 10 45 b0       	movss  xmm0,DWORD PTR [rbp-0x50]
+    1e59:	0f 2f c1             	comiss xmm0,xmm1
+    1e5c:	76 2c                	jbe    1e8a <trace+0x12e>
+    1e5e:	48 8b 45 90          	mov    rax,QWORD PTR [rbp-0x70]
+    1e62:	48 8b 55 98          	mov    rdx,QWORD PTR [rbp-0x68]
+    1e66:	48 89 45 d0          	mov    QWORD PTR [rbp-0x30],rax
+    1e6a:	48 89 55 d8          	mov    QWORD PTR [rbp-0x28],rdx
+    1e6e:	48 8b 45 a0          	mov    rax,QWORD PTR [rbp-0x60]
+    1e72:	48 8b 55 a8          	mov    rdx,QWORD PTR [rbp-0x58]
+    1e76:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+    1e7a:	48 89 55 e8          	mov    QWORD PTR [rbp-0x18],rdx
+    1e7e:	c7                   	.byte 0xc7
+    1e7f:	85                   	.byte 0x85
+0x3160 nan
+0x3170 9.999999747378752e-05
+0x3150 0.0010000000474974513
+0x312c 4.0
+0x3180 -1.5

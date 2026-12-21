@@ -1,0 +1,14 @@
+/tmp/opencode/gen.py:171: SyntaxWarning: invalid escape sequence '\|'
+  pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|DONE\|'
+/tmp/opencode/gen.py:173: SyntaxWarning: invalid escape sequence '\|'
+  pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|(?:DONE|C)\|'
+/tmp/opencode/gen.py:177: SyntaxWarning: invalid escape sequence '\|'
+  pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|(DONE|C)\|'
+/tmp/opencode/gen.py:184: SyntaxWarning: invalid escape sequence '\|'
+  pat=rf'\n(.{{{home_pos}}})([^'+home_char+r'])' + rf'(.{{{70-home_pos}}})' + f' {t} ([a-h]6|-) \|(DONE|C)\|'
+/tmp/opencode/gen.py:199: SyntaxWarning: invalid escape sequence '\|'
+  pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|(DONE|C)\|'
+/tmp/opencode/gen.py:202: SyntaxWarning: invalid escape sequence '\|'
+  pat=rf'\n(.{{{home_pos}}})([^'+home_char+r'])' + rf'(.{{{70-home_pos}}})' + f' {t} ([a-h]6|-) \|(DONE|C)\|'
+rules 11588 stages 7492
+-rw-r--r-- 1 root root 1.4M Dec 21 13:56 /app/re.json

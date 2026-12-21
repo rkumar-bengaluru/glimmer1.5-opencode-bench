@@ -1,0 +1,6 @@
+/app/pmars-0.9.4/src/sim.c:168://  mem_struct IRA;                /* A/B_field hold A-field of A/B-pointer
+/app/pmars-0.9.4/src/sim.c:648:       * AB_Value holds the A-field of the B-operand (NEW_MODES).
+/app/pmars-0.9.4/src/sim.c:649:       * IR.B_value holds the B-field of the B-operand.
+/app/pmars-0.9.4/src/str_eng.c:433:char   *fFExclusive = "\nOnly one of -f and -F can be given\n";
+/app/pmars-0.9.4/src/config.h:41:   A core display slows down simulation several-fold; it is therefore
+/app/pmars-0.9.4/src/config.h:88:   NOP, SEQ, SNE and the A-field indirect addressing modes *, {, }

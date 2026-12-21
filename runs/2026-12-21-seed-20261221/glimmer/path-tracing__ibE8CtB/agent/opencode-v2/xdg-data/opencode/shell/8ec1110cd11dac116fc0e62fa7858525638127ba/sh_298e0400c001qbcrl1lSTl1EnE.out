@@ -1,0 +1,26 @@
+    1de6:	e8 d9 f8 ff ff       	call   16c4 <sphere_intersect>
+    1e22:	e8 be fb ff ff       	call   19e5 <plane_intersect>
+    1e59:	0f 2f c1             	comiss xmm0,xmm1
+    1edf:	e8 69 fc ff ff       	call   1b4d <sky_color>
+    1f25:	e8 50 f5 ff ff       	call   147a <vector_dot>
+    1f4e:	e8 ad f1 ff ff       	call   1100 <fmax@plt>
+    1f68:	f3 0f 10 15 e0 11 00 	movss  xmm2,DWORD PTR [rip+0x11e0]        # 3150 <_IO_stdin_used+0x150>
+    1f75:	e8 89 f4 ff ff       	call   1403 <vector_multiply>
+    1fac:	e8 2e f3 ff ff       	call   12df <vector_add>
+    1ff7:	e8 91 fc ff ff       	call   1c8d <is_in_shadow>
+    200c:	f3 0f 10 05 70 11 00 	movss  xmm0,DWORD PTR [rip+0x1170]        # 3184 <_IO_stdin_used+0x184>
+    201c:	f3 0f 10 05 50 11 00 	movss  xmm0,DWORD PTR [rip+0x1150]        # 3174 <_IO_stdin_used+0x174>
+    2051:	f3 0f 10 15 2b 11 00 	movss  xmm2,DWORD PTR [rip+0x112b]        # 3184 <_IO_stdin_used+0x184>
+    2059:	f3 0f 10 0d 23 11 00 	movss  xmm1,DWORD PTR [rip+0x1123]        # 3184 <_IO_stdin_used+0x184>
+    206b:	e8 19 f2 ff ff       	call   1289 <vector_create>
+    20a6:	e8 58 f3 ff ff       	call   1403 <vector_multiply>
+    20de:	e8 8d f0 ff ff       	call   1170 <floor@plt>
+    2102:	e8 69 f0 ff ff       	call   1170 <floor@plt>
+    212d:	f3 0f 10 15 53 10 00 	movss  xmm2,DWORD PTR [rip+0x1053]        # 3188 <_IO_stdin_used+0x188>
+    2135:	f3 0f 10 0d 4b 10 00 	movss  xmm1,DWORD PTR [rip+0x104b]        # 3188 <_IO_stdin_used+0x188>
+    2147:	e8 3d f1 ff ff       	call   1289 <vector_create>
+    2165:	f3 0f 10 15 1f 10 00 	movss  xmm2,DWORD PTR [rip+0x101f]        # 318c <_IO_stdin_used+0x18c>
+    216d:	f3 0f 10 0d 17 10 00 	movss  xmm1,DWORD PTR [rip+0x1017]        # 318c <_IO_stdin_used+0x18c>
+    217f:	e8 05 f1 ff ff       	call   1289 <vector_create>
+    21ba:	e8 44 f2 ff ff       	call   1403 <vector_multiply>
+    21f7:	e8 24 ef ff ff       	call   1120 <__stack_chk_fail@plt>

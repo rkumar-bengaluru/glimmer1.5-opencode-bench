@@ -1,0 +1,4 @@
+<re.Match object; span=(2, 11), match=' kq - |0|'>
+<re.Match object; span=(2, 8), match=' kq - '>
+<re.Match object; span=(1, 2), match='-'>
+<re.Match object; span=(0, 6), match=' - |0|'>

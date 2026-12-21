@@ -1,0 +1,26 @@
+/tmp/opencode/gen.py:173: SyntaxWarning: invalid escape sequence '\|'
+  pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|DONE\|'
+/tmp/opencode/gen.py:175: SyntaxWarning: invalid escape sequence '\|'
+  pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|(?:DONE|C)\|'
+/tmp/opencode/gen.py:179: SyntaxWarning: invalid escape sequence '\|'
+  pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' {t} ([a-h]6|-) \|(DONE|C|D)\|'
+/tmp/opencode/gen.py:186: SyntaxWarning: invalid escape sequence '\|'
+  pat=rf'\n(.{{{home_pos}}})([^'+home_char+r'])' + rf'(.{{{70-home_pos}}})' + f' {t} ([a-h]6|-) \|(DONE|C|D)\|'
+/tmp/opencode/gen.py:201: SyntaxWarning: invalid escape sequence '\|'
+  pat=r'\n([^'+home_char+r'])' + r'(.{70})' + f' b {t} ([a-h]6|-) \|(DONE|C|D)\|'
+/tmp/opencode/gen.py:204: SyntaxWarning: invalid escape sequence '\|'
+  pat=rf'\n(.{{{home_pos}}})([^'+home_char+r'])' + rf'(.{{{70-home_pos}}})' + f' b {t} ([a-h]6|-) \|(DONE|C|D)\|'
+/tmp/opencode/gen.py:242: SyntaxWarning: invalid escape sequence '\|'
+  pat+=r' b ([KQkq-]{1,4}) ([a-h]6|-) \|'+suffix+'\|'
+rules 19136 stages 7492
+rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2 ours 29 exp 29 missing [] extra [] 1.3s
+8/P7/8/8/8/8/k6K/8 w - - 0 1 ours 6 exp 6 missing [] extra [] 1.1s
+rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2 ours 31 exp 31 missing [] extra [] 1.4s
+r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1 ours 26 exp 26 missing [] extra [] 1.2s
+r3k2r/8/8/8/8/8/5r2/R3K2R w KQkq - 0 1 ours 22 exp 22 missing [] extra [] 1.3s
+4k3/8/8/8/8/8/4r3/4K2R w K - 0 1 ours 3 exp 3 missing [] extra [] 1.5s
+8/8/8/8/8/8/1k6/3QK2r w - - 0 1 ours 3 exp 3 missing [] extra [] 1.5s
+2r1k3/5PPP/8/8/8/8/8/4K3 w - - 0 1 ours 9 exp 9 missing [] extra [] 1.4s
+rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2 ours 30 exp 30 missing [] extra [] 1.4s
+rnb1k1nr/p2p1ppp/3B4/1p1NPN1P/6P1/3P1Q2/P1P5/q4Kb1 w kq - 0 1 ours 3 exp 3 missing [] extra [] 1.6s
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 ours 20 exp 20 missing [] extra [] 1.6s

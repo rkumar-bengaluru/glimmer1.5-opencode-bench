@@ -1,0 +1,88 @@
+Files /tmp/base3/runtime/amd64.S and /app/ocaml/runtime/amd64.S differ
+Files /tmp/base3/runtime/arm64.S and /app/ocaml/runtime/arm64.S differ
+Files /tmp/base3/runtime/caml/camlatomic.h and /app/ocaml/runtime/caml/camlatomic.h differ
+Files /tmp/base3/runtime/caml/domain.h and /app/ocaml/runtime/caml/domain.h differ
+Only in /app/ocaml/runtime/caml: exec.h
+Files /tmp/base3/runtime/caml/exec.h.in and /app/ocaml/runtime/caml/exec.h.in differ
+Only in /app/ocaml/runtime/caml: m.h
+Files /tmp/base3/runtime/caml/misc.h and /app/ocaml/runtime/caml/misc.h differ
+Only in /app/ocaml/runtime/caml: s.h
+Files /tmp/base3/runtime/caml/s.h.in and /app/ocaml/runtime/caml/s.h.in differ
+Files /tmp/base3/runtime/caml/tsan.h and /app/ocaml/runtime/caml/tsan.h differ
+Only in /app/ocaml/runtime/caml: version.h
+Files /tmp/base3/runtime/domain.c and /app/ocaml/runtime/domain.c differ
+Files /tmp/base3/runtime/dynlink_nat.c and /app/ocaml/runtime/dynlink_nat.c differ
+Files /tmp/base3/runtime/io.c and /app/ocaml/runtime/io.c differ
+Files /tmp/base3/runtime/memory.c and /app/ocaml/runtime/memory.c differ
+Files /tmp/base3/runtime/minor_gc.c and /app/ocaml/runtime/minor_gc.c differ
+Files /tmp/base3/runtime/power.S and /app/ocaml/runtime/power.S differ
+Files /tmp/base3/runtime/riscv.S and /app/ocaml/runtime/riscv.S differ
+Files /tmp/base3/runtime/s390x.S and /app/ocaml/runtime/s390x.S differ
+Files /tmp/base3/runtime/shared_heap.c and /app/ocaml/runtime/shared_heap.c differ
+Files /tmp/base3/runtime/tsan.c and /app/ocaml/runtime/tsan.c differ
+---shared_heap diff vs 29be988---
+--- /tmp/base3/runtime/shared_heap.c	2026-12-21 13:05:49.707490007 +0000
++++ /app/ocaml/runtime/shared_heap.c	2025-10-28 22:07:07.000000000 +0000
+@@ -647,7 +647,7 @@
+             freelist */
+         release_to_global_pool = 0;
+       }
+-      p += wh;
++      p += Whsize_hd(hd);
+     } while (p + wh <= end);
+     CAMLassert(p == end);
+ 
+---vs 53bb---
+--- /tmp/parent.c	2026-12-21 13:05:02.349970013 +0000
++++ /app/ocaml/runtime/shared_heap.c	2025-10-28 22:07:07.000000000 +0000
+@@ -501,6 +501,7 @@
+ {
+   mlsize_t whsize = Whsize_wosize(wosize);
+   value* p;
++  uintnat colour;
+ 
+   CAMLassert (wosize > 0);
+   CAMLassert (tag != Infix_tag);
+@@ -521,9 +522,8 @@
+     p = large_allocate(local, Bsize_wsize(whsize));
+     if (!p) return 0;
+   }
+-  Hd_hp (p) = Make_header_with_reserved(wosize, tag,
+-                                        caml_allocation_status(),
+-                                        reserved);
++  colour = caml_global_heap_state.MARKED;
++  Hd_hp (p) = Make_header_with_reserved(wosize, tag, colour, reserved);
+   /* Annotating a release barrier on `p` because TSan does not see the
+    * happens-before relationship established by address dependencies
+    * between the initializing writes here and the read in major_gc.c
+@@ -647,7 +647,7 @@
+             freelist */
+         release_to_global_pool = 0;
+       }
+-      p += wh;
++      p += Whsize_hd(hd);
+     } while (p + wh <= end);
+     CAMLassert(p == end);
+ 
+-rw-r--r-- 1 root root 54981 Oct 28  2025 /app/ocaml/runtime/shared_heap.c
+-rw-r--r-- 1 root root 54970 Dec 21 13:05 /tmp/base3/runtime/shared_heap.c
+190:    received_p += move_all_pools(
+194:    received_p += move_all_pools(
+301:      p += wh * Wosize_hd(hd); /* skip contiguous free blocks */
+304:    p += wh;
+328:  for (p += 2; p < end; p++) *p = Debug_free_major;
+504:  uintnat colour;
+525:  colour = caml_global_heap_state.MARKED;
+526:  Hd_hp (p) = Make_header_with_reserved(wosize, tag, colour, reserved);
+644:        p += wh * Wosize_hd(hd);
+650:      p += Whsize_hd(hd);
+787:        p += wh * Wosize_hd(hd);
+789:      p += wh;
+836:    p += wh;
+1124:        p += wh * Wosize_hp(p);
+1126:      p += wh;
+1293:          p += wh * wosize;
+1298:        p += wh;
+1365:          /* Reminder: since colours have rotated, UNMARKED indicates a MARKED
+1435:          p += wosize * wh;
+1438:        p += wh;

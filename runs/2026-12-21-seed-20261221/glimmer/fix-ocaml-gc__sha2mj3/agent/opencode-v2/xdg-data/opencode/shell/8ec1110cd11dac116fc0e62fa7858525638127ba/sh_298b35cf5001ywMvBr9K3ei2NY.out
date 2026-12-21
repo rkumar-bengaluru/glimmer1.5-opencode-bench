@@ -1,0 +1,37 @@
+190:    received_p += move_all_pools(
+194:    received_p += move_all_pools(
+297:      s->pool_live_words += Whsize_hd(hd);
+298:      s->pool_frag_words += wh - Whsize_hd(hd);
+301:      p += wh * Wosize_hd(hd); /* skip contiguous free blocks */
+304:    p += wh;
+328:  for (p += 2; p < end; p++) *p = Debug_free_major;
+581:        CAMLassert(Whsize_hd(hd) <= wh);
+602:        s->pool_live_words -= Whsize_hd(hd);
+603:        local->owner->swept_words += Whsize_hd(hd);
+604:        s->pool_frag_words -= (wh - Whsize_hd(hd));
+644:        p += wh * Wosize_hd(hd);
+650:      p += Whsize_hd(hd);
+697:      Whsize_hd(hd) + Wsize_bsize(LARGE_ALLOC_HEADER_SZ);
+699:      Whsize_hd(hd) + Wsize_bsize(LARGE_ALLOC_HEADER_SZ);
+707:  return Whsize_hd(hd);
+748:      local->next_to_sweep++;
+779:        CAMLassert(Whsize_hd(hd) <= wh);
+787:        p += wh * Wosize_hd(hd);
+789:      p += wh;
+836:    p += wh;
+960:  st->stack[st->sp++] = v;
+1124:        p += wh * Wosize_hp(p);
+1126:      p += wh;
+1293:          p += wh * wosize;
+1298:        p += wh;
+1401:            memcpy(new_p, p, Whsize_hd(hd) * sizeof(value));
+1420:            heap->stats.pool_live_words -= Whsize_hd(hd);
+1421:            heap->stats.pool_frag_words -= (wh - Whsize_hd(hd));
+1435:          p += wosize * wh;
+1438:        p += wh;
+1508:         p < POOL_END(cur_pool); p++) {
+1581:        s->live += Whsize_hd(hd);
+1582:        s->overhead += wh - Whsize_hd(hd);
+1588:        p += Wosize_hd(hd) * wh;
+1590:      p += wh;
+1601:    s->allocated += Wsize_bsize(LARGE_ALLOC_HEADER_SZ) + Whsize_hd(hd);

@@ -1,0 +1,193 @@
+=== runtime/caml/shared_heap.h
+--- /tmp/base-tree/runtime/caml/shared_heap.h	2026-12-21 13:05:18.449344007 +0000
++++ /app/ocaml/runtime/caml/shared_heap.h	2025-10-28 22:07:07.000000000 +0000
+@@ -24,7 +24,6 @@
+ #include "domain.h"
+ #include "misc.h"
+ #include "gc_stats.h"
+-#include "major_gc.h"
+ 
+ CAMLextern atomic_uintnat caml_compactions_count;
+ 
+@@ -102,13 +101,6 @@
+   return Has_status_val(v, NOT_MARKABLE);
+ }
+ 
+-Caml_inline status caml_allocation_status(void) {
+-  return
+-    caml_marking_started()
+-    ? caml_global_heap_state.MARKED
+-    : caml_global_heap_state.UNMARKED;
+-}
+-
+ void caml_redarken_pool(struct pool*, scanning_action, void*);
+ 
+ intnat caml_sweep(struct caml_heap_state*, intnat);
+=== runtime/caml/major_gc.h
+--- /tmp/base-tree/runtime/caml/major_gc.h	2026-12-21 13:05:18.449344007 +0000
++++ /app/ocaml/runtime/caml/major_gc.h	2025-10-28 22:07:07.000000000 +0000
+@@ -19,7 +19,6 @@
+ #ifdef CAML_INTERNALS
+ 
+ typedef enum {
+-  Phase_sweep_main,
+   Phase_sweep_and_mark_main,
+   Phase_mark_final,
+   Phase_sweep_ephe
+@@ -27,12 +26,6 @@
+ 
+ extern gc_phase_t caml_gc_phase;
+ 
+-Caml_inline int caml_marking_started(void)
+-{
+-  return caml_gc_phase != Phase_sweep_main;
+-}
+-
+-extern atomic_uintnat caml_gc_mark_phase_requested;
+ intnat caml_opportunistic_major_work_available (caml_domain_state*);
+ void caml_opportunistic_major_collection_slice (intnat);
+ /* auto-triggered slice from within the GC */
+@@ -47,7 +40,7 @@
+ void caml_darken(void*, value, volatile value* ignored);
+ void caml_darken_cont(value);
+ void caml_mark_root(value, value*);
+-void caml_mark_roots_stw(int, caml_domain_state **);
++void caml_empty_mark_stack(void);
+ void caml_finish_major_cycle(int force_compaction);
+ /* Reset any internal accounting the GC uses to set collection pacing.
+  * For use at times when we have disturbed the usual pacing, for
+=== runtime/array.c
+--- /tmp/base-tree/runtime/array.c	2026-12-21 13:05:18.448353090 +0000
++++ /app/ocaml/runtime/array.c	2025-10-28 22:07:07.000000000 +0000
+@@ -761,8 +761,7 @@
+       *fp = val;
+       if (Is_block(old)) {
+         if (Is_young(old)) continue;
+-        if (caml_marking_started())
+-          caml_darken(Caml_state, old, NULL);
++        caml_darken(Caml_state, old, NULL);
+       }
+       if (is_val_young_block)
+         Ref_table_add(&Caml_state->minor_tables->major_ref, fp);
+=== runtime/major_gc.c
+--- /tmp/base-tree/runtime/major_gc.c	2026-12-21 13:05:18.451344007 +0000
++++ /app/ocaml/runtime/major_gc.c	2025-10-28 22:07:07.000000000 +0000
+@@ -83,11 +83,9 @@
+    a domain finishes processing its first or last finalisers, it decrements the
+    appropriate counter.
+ 
+-   Newly created domains increment both counters. A terminating domain
+-   orphans its finalisers and then decrements the counters. The counters
+-   also increase when some orphaned finalisers are adopted by a terminating
+-   domain that had orphaned its finalisers. See [caml_final_domain_terminate]
+-   and [adopt_orphaned_work]. */
++   Newly created domains increment both the counters. Terminating domain
++   orphans its finalisers and then decrements the counters. See
++   [caml_final_domain_terminate]. */
+ static atomic_uintnat num_domains_to_final_update_first;
+ static atomic_uintnat num_domains_to_final_update_last;
+ 
+@@ -96,9 +94,8 @@
+    will decrement the counters when the corresponding finalisers are processed
+    for that domain. We would like to preserve this invariant when adopting
+    orphaned finalisers. To this end, we orphan and adopt finalisers only in
+-   [Phase_sweep_main] or [Phase_sweep_and_mark_main] when
+-   [num_domains_to_final_update_*] counters have not been decremented
+-   for the domain yet.
++   [Phase_sweep_and_mark_main] when [num_domains_to_final_update_*] counters
++   have not been decremented for the domain yet.
+ 
+    [num_domains_orphaning_finalisers] keeps a count of the number of domains
+    currently orphaning finalisers. This counter is only used in the
+@@ -109,6 +106,12 @@
+    (finalise first) finalisers are processed. */
+ static atomic_uintnat num_domains_orphaning_finalisers = 0;
+ 
++enum global_roots_status{
++  WORK_UNSTARTED,
++  WORK_STARTED
++};
++static atomic_uintnat domain_global_roots_started;
++
+ gc_phase_t caml_gc_phase;
+ 
+ /* The caml_gc_phase global is only ever updated at the end of the STW
+@@ -133,8 +136,6 @@
+   if (!may_access_gc_phase)
+     return 'U';
+   switch (caml_gc_phase) {
+-    case Phase_sweep_main:
+-      return 'S';
+     case Phase_sweep_and_mark_main:
+       return 'M';
+     case Phase_mark_final:
+@@ -267,9 +268,6 @@
+ 
+ static void ephe_todo_list_emptied (void)
+ {
+-  /* If we haven't started marking, the todo list can grow (during ephemeron
+-     allocation), so we should not yet announce that it has emptied */
+-  CAMLassert (caml_marking_started());
+   caml_plat_lock_blocking(&ephe_lock);
+ 
+=== runtime/domain.c
+--- /tmp/base-tree/runtime/domain.c	2026-12-21 13:05:18.450344007 +0000
++++ /app/ocaml/runtime/domain.c	2025-10-28 22:07:07.000000000 +0000
+@@ -1701,39 +1701,18 @@
+    The same logic would apply for any other situations in which a domain
+    wants to join or leave the set of STW participants.
+ 
+-  Bearing all that in mind, the spec of this function, which drives
+-  all STW sections, is as follows:
+-
+-  `caml_try_run_on_all_domains_with_spin_work
+-    (sync, handler, data, leader_setup, enter_spin_callback, enter_spin_data)`
+-
+-  Try to run an STW section in which all domains will run
+-  `handler(domain, data, N, p)` (where `N` and `p` define the
+-  participants in the STW section).
+-
+-  To create the STW section, we must first become the STW leader as
+-  detailed above. If this fails, return 0.
+-
+-  Once we are STW leader - so outside any other STW section - but
+-  before the other domains have been notified of this new STW section,
+-  we call `leader_setup(domain, data)`.
+-
+-  If `sync` is non-zero, all these calls are synchronous - none are
+-  called until after all domains have arrived at the "entry barrier".
+-  If `enter_spin_callback` is non-NULL, then while any domain is
+-  waiting for other domains to reach the entry barrier, it may run
+-  `enter_spin_callback(domain, enter_spin_data)` repeatedly (stopping
+-  if it ever returns zero).
+-
+-  If `sync` is zero, there is no entry barrier, so no synchronization
+-  happens. We still become the STW leader, so no other STW can
++  The explanation above applies if [sync] = 1. When [sync] = 0, no
++  synchronization happens, and we simply run the handler asynchronously on
++  all domains. We still hold the stw_leader field until we know that
++  every domain has run the handler, so another STW section cannot
+   interfere with this one.
++
+ */
+ int caml_try_run_on_all_domains_with_spin_work(
+   int sync,
+   void (*handler)(caml_domain_state*, void*, int, caml_domain_state**),
+   void* data,
+-  void (*leader_setup)(caml_domain_state*, void*),
++  void (*leader_setup)(caml_domain_state*),
+   int (*enter_spin_callback)(caml_domain_state*, void*),
+   void* enter_spin_data)
+ {
+@@ -1801,7 +1780,7 @@
+   }
+ 
+   if( leader_setup ) {
+-    leader_setup(domain_state, data);
++    leader_setup(domain_state);
+   }
+ 
+ #ifdef DEBUG
+@@ -1868,7 +1847,7 @@
+ int caml_try_run_on_all_domains(
+   void (*handler)(caml_domain_state*, void*, int, caml_domain_state**),

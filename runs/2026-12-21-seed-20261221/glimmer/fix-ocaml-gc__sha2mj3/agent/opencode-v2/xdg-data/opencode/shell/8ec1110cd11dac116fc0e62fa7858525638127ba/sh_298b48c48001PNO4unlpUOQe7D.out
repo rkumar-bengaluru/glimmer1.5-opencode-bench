@@ -1,0 +1,7 @@
++};
+-static void pool_finalise(struct caml_heap_state* local, pool**,
+-                                        caml_allocation_status(),
+-                                        reserved);
+-      p += wh;
++      p += Whsize_hd(hd);
+-};

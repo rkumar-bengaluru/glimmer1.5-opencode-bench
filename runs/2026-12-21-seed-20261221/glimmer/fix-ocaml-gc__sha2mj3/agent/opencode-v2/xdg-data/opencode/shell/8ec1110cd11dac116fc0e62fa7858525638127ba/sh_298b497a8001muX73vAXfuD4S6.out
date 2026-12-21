@@ -1,0 +1,31 @@
+--- /tmp/parent.c	2026-12-21 13:05:02.349970013 +0000
++++ /app/ocaml/runtime/shared_heap.c	2025-10-28 22:07:07.000000000 +0000
+@@ -501,6 +501,7 @@
+ {
+   mlsize_t whsize = Whsize_wosize(wosize);
+   value* p;
++  uintnat colour;
+ 
+   CAMLassert (wosize > 0);
+   CAMLassert (tag != Infix_tag);
+@@ -521,9 +522,8 @@
+     p = large_allocate(local, Bsize_wsize(whsize));
+     if (!p) return 0;
+   }
+-  Hd_hp (p) = Make_header_with_reserved(wosize, tag,
+-                                        caml_allocation_status(),
+-                                        reserved);
++  colour = caml_global_heap_state.MARKED;
++  Hd_hp (p) = Make_header_with_reserved(wosize, tag, colour, reserved);
+   /* Annotating a release barrier on `p` because TSan does not see the
+    * happens-before relationship established by address dependencies
+    * between the initializing writes here and the read in major_gc.c
+@@ -647,7 +647,7 @@
+             freelist */
+         release_to_global_pool = 0;
+       }
+-      p += wh;
++      p += Whsize_hd(hd);
+     } while (p + wh <= end);
+     CAMLassert(p == end);
+ 

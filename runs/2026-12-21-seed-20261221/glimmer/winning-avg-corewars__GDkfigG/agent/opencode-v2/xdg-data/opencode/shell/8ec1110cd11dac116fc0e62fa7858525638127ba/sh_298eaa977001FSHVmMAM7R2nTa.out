@@ -1,0 +1,4 @@
+/app/pmars-0.9.4/src/clparse.c:504:  record('f', clp_bool, &SWITCH_f, 0, 1,
+/app/pmars-0.9.4/src/clparse.c:573:      if (SWITCH_f && SWITCH_F) {
+/app/pmars-0.9.4/src/global.c:54:int     SWITCH_f;
+/app/pmars-0.9.4/src/sim.c:324:    rng(SWITCH_f ? checksum_warriors() : time(0));

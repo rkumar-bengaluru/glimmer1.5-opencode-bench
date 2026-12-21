@@ -1,0 +1,136 @@
+
+orig:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000015be <ray_create>:
+    15be:	f3 0f 1e fa          	endbr64
+    15c2:	55                   	push   rbp
+    15c3:	48 89 e5             	mov    rbp,rsp
+    15c6:	48 83 ec 50          	sub    rsp,0x50
+    15ca:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+    15ce:	66 48 0f 7e c0       	movq   rax,xmm0
+    15d3:	0f 28 e1             	movaps xmm4,xmm1
+    15d6:	66 0f 6f ca          	movdqa xmm1,xmm2
+    15da:	0f 28 c3             	movaps xmm0,xmm3
+    15dd:	48 89 45 c8          	mov    QWORD PTR [rbp-0x38],rax
+    15e1:	f3 0f 11 65 d0       	movss  DWORD PTR [rbp-0x30],xmm4
+    15e6:	66 0f d6 4d b8       	movq   QWORD PTR [rbp-0x48],xmm1
+    15eb:	f3 0f 11 45 c0       	movss  DWORD PTR [rbp-0x40],xmm0
+    15f0:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+    15f4:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+    15f8:	8b 45 d0             	mov    eax,DWORD PTR [rbp-0x30]
+    15fb:	89 45 e8             	mov    DWORD PTR [rbp-0x18],eax
+    15fe:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+    1602:	f3 0f 10 4d c0       	movss  xmm1,DWORD PTR [rbp-0x40]
+    1607:	66 48 0f 6e c0       	movq   xmm0,rax
+    160c:	e8 21 ff ff ff       	call   1532 <vector_normalize>
+    1611:	66 48 0f 7e c0       	movq   rax,xmm0
+    1616:	0f 28 c1             	movaps xmm0,xmm1
+    1619:	48 89 45 ec          	mov    QWORD PTR [rbp-0x14],rax
+    161d:	f3 0f 11 45 f4       	movss  DWORD PTR [rbp-0xc],xmm0
+    1622:	48 8b 4d d8          	mov    rcx,QWORD PTR [rbp-0x28]
+    1626:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+    162a:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+    162e:	48 89 01             	mov    QWORD PTR [rcx],rax
+    1631:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    1635:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+    1639:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    163d:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+    1641:	c9                   	leave
+    1642:	c3                   	ret
+
+0000000000001643 <ray_at>:
+    1643:	f3 0f 1e fa          	endbr64
+    1647:	55                   	push   rbp
+    1648:	48 89 e5             	mov    rbp,rsp
+    164b:	48 83 ec 40          	sub    rsp,0x40
+    164f:	f3 0f 11 45 dc       	movss  DWORD PTR [rbp-0x24],xmm0
+    1654:	f3 0f 10 45 dc       	movss  xmm0,DWORD PTR [rbp-0x24]
+    1659:	48 8b 45 1c          	mov    rax,QWORD PTR [rbp+0x1c]
+    165d:	f3 0f 10 4d 24       	movss  xmm1,DWORD PTR [rbp+0x24]
+    1662:	0f 28 d0             	movaps xmm2,xmm0
+    1665:	66 48 0f 6e c0       	movq   xmm0,rax
+    166a:	e8 94 fd ff ff       	call   1403 <vector_multiply>
+    166f:	66 48 0f 7e c0       	movq   rax,xmm0
+    1674:	0f 28 c1             	movaps xmm0,xmm1
+    1677:	48 89 45 f4          	mov    QWORD PTR [rbp-0xc],rax
+    167b:	f3 0f 11 45 fc       	movss  DWORD PTR [rbp-0x4],xmm0
+    1680:	f3 0f 7e 55 f4       	movq   xmm2,QWORD PTR [rbp-0xc]
+    1685:	f3 0f 10 45 fc       	movss  xmm0,DWORD PTR [rbp-0x4]
+    168a:	48 8b 45 10          	mov    rax,QWORD PTR [rbp+0x10]
+    168e:	f3 0f 10 4d 18       	movss  xmm1,DWORD PTR [rbp+0x18]
+    1693:	0f 28 d8             	movaps xmm3,xmm0
+    1696:	66 48 0f 6e c0       	movq   xmm0,rax
+    169b:	e8 3f fc ff ff       	call   12df <vector_add>
+    16a0:	66 48 0f 7e c0       	movq   rax,xmm0
+    16a5:	0f 28 c1             	movaps xmm0,xmm1
+    16a8:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+    16ac:	f3 0f 11 45 f0       	movss  DWORD PTR [rbp-0x10],xmm0
+    16b1:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+    16b5:	f3 0f 10 45 f0       	movss  xmm0,DWORD PTR [rbp-0x10]
+    16ba:	0f 28 c8             	movaps xmm1,xmm0
+    16bd:	66 48 0f 6e c0       	movq   xmm0,rax
+    16c2:	c9                   	leave
+    16c3:	c3                   	ret
+
+orig:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001c8d <is_in_shadow>:
+    1c8d:	f3 0f 1e fa          	endbr64
+    1c91:	55                   	push   rbp
+    1c92:	48 89 e5             	mov    rbp,rsp
+    1c95:	48 83 c4 80          	add    rsp,0xffffffffffffff80
+    1c99:	66 48 0f 7e c0       	movq   rax,xmm0
+    1c9e:	0f 28 f9             	movaps xmm7,xmm1
+    1ca1:	66 0f 6f f2          	movdqa xmm6,xmm2
+    1ca5:	0f 28 d3             	movaps xmm2,xmm3
+    1ca8:	66 0f 6f cc          	movdqa xmm1,xmm4
+    1cac:	66 0f 6f c5          	movdqa xmm0,xmm5
+    1cb0:	48 89 45 a0          	mov    QWORD PTR [rbp-0x60],rax
+    1cb4:	f3 0f 11 7d a8       	movss  DWORD PTR [rbp-0x58],xmm7
+    1cb9:	66 0f d6 75 90       	movq   QWORD PTR [rbp-0x70],xmm6
+    1cbe:	f3 0f 11 55 98       	movss  DWORD PTR [rbp-0x68],xmm2
+    1cc3:	66 0f d6 4d 80       	movq   QWORD PTR [rbp-0x80],xmm1
+    1cc8:	66 0f d6 45 88       	movq   QWORD PTR [rbp-0x78],xmm0
+    1ccd:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+    1cd4:	00 00 
+    1cd6:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+    1cda:	31 c0                	xor    eax,eax
+    1cdc:	48 8d 45 b0          	lea    rax,[rbp-0x50]
+    1ce0:	f3 0f 7e 55 90       	movq   xmm2,QWORD PTR [rbp-0x70]
+    1ce5:	f3 0f 10 45 98       	movss  xmm0,DWORD PTR [rbp-0x68]
+    1cea:	48 8b 55 a0          	mov    rdx,QWORD PTR [rbp-0x60]
+    1cee:	f3 0f 10 4d a8       	movss  xmm1,DWORD PTR [rbp-0x58]
+    1cf3:	0f 28 d8             	movaps xmm3,xmm0
+    1cf6:	66 48 0f 6e c2       	movq   xmm0,rdx
+    1cfb:	48 89 c7             	mov    rdi,rax
+    1cfe:	e8 bb f8 ff ff       	call   15be <ray_create>
+    1d03:	48 8d 75 d0          	lea    rsi,[rbp-0x30]
+    1d07:	48 8b 7d 80          	mov    rdi,QWORD PTR [rbp-0x80]
+    1d0b:	f3 0f 7e 4d 88       	movq   xmm1,QWORD PTR [rbp-0x78]
+    1d10:	48 83 ec 08          	sub    rsp,0x8
+    1d14:	48 83 ec 18          	sub    rsp,0x18
+    1d18:	48 89 e1             	mov    rcx,rsp
+    1d1b:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+    1d1f:	48 8b 55 b8          	mov    rdx,QWORD PTR [rbp-0x48]
+    1d23:	48 89 01             	mov    QWORD PTR [rcx],rax
+    1d26:	48 89 51 08          	mov    QWORD PTR [rcx+0x8],rdx
+    1d2a:	48 8b 45 c0          	mov    rax,QWORD PTR [rbp-0x40]
+    1d2e:	48 89 41 10          	mov    QWORD PTR [rcx+0x10],rax
+    1d32:	66 48 0f 6e c7       	movq   xmm0,rdi
+    1d37:	48 89 f7             	mov    rdi,rsi
+    1d3a:	e8 85 f9 ff ff       	call   16c4 <sphere_intersect>
+    1d3f:	48 83 c4 20          	add    rsp,0x20
+    1d43:	8b 45 ec             	mov    eax,DWORD PTR [rbp-0x14]
+    1d46:	48 8b 55 f8          	mov    rdx,QWORD PTR [rbp-0x8]
+    1d4a:	64 48 2b 14 25 28 00 	sub    rdx,QWORD PTR fs:0x28
+    1d51:	00 00 
+    1d53:	74 05                	je     1d5a <is_in_shadow+0xcd>
+    1d55:	e8 c6 f3 ff ff       	call   1120 <__stack_chk_fail@plt>
+    1d5a:	c9                   	leave
+    1d5b:	c3                   	ret

@@ -1,0 +1,95 @@
+EXIT:0
+build-essential:
+  Installed: (none)
+  Candidate: 12.10ubuntu1
+  Version table:
+     12.10ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+libprotobuf-dev:
+  Installed: (none)
+  Candidate: 3.21.12-8.2ubuntu0.4
+  Version table:
+     3.21.12-8.2ubuntu0.4 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     3.21.12-8.2build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+protobuf-compiler:
+  Installed: (none)
+  Candidate: 3.21.12-8.2ubuntu0.4
+  Version table:
+     3.21.12-8.2ubuntu0.4 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages
+     3.21.12-8.2build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+libleveldb-dev:
+  Installed: (none)
+  Candidate: 1.23-5build1
+  Version table:
+     1.23-5build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+libsnappy-dev:
+  Installed: (none)
+  Candidate: 1.1.10-1build1
+  Version table:
+     1.1.10-1build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+libhdf5-serial-dev:
+  Installed: (none)
+  Candidate: (none)
+  Version table:
+libgflags-dev:
+  Installed: (none)
+  Candidate: 2.2.2-2build1
+  Version table:
+     2.2.2-2build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+libgoogle-glog-dev:
+  Installed: (none)
+  Candidate: 0.6.0-2.1build1
+  Version table:
+     0.6.0-2.1build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+liblmdb-dev:
+  Installed: (none)
+  Candidate: 0.9.31-1build1
+  Version table:
+     0.9.31-1build1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+libopencv-dev:
+  Installed: (none)
+  Candidate: 4.6.0+dfsg-13.1ubuntu1
+  Version table:
+     4.6.0+dfsg-13.1ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+python3:
+  Installed: (none)
+  Candidate: 3.12.3-0ubuntu2.1
+  Version table:
+     3.12.3-0ubuntu2.1 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     3.12.3-0ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+python3-dev:
+  Installed: (none)
+  Candidate: 3.12.3-0ubuntu2.1
+  Version table:
+     3.12.3-0ubuntu2.1 500
+        500 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+     3.12.3-0ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+python3-numpy:
+  Installed: (none)
+  Candidate: 1:1.26.4+ds-6ubuntu1
+  Version table:
+     1:1.26.4+ds-6ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages
+libatlas-base-dev:
+  Installed: (none)
+  Candidate: 3.10.3-13ubuntu1
+  Version table:
+     3.10.3-13ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages

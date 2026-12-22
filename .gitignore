@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# opencode's internal undo snapshots (git objects): their paths are too long for a default Windows checkout
+runs/**/xdg-data/opencode/snapshot/

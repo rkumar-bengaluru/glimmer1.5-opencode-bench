@@ -44,6 +44,26 @@ fail. *Agent time* is the agent's working time, not the container setup or the t
 **What this is and isn't.** One trial per task on one random draw: what Glimmer did on these 10 tasks, not a
 benchmark score. Draw your own tasks with a different seed and see (below).
 
+## Same tasks, another agent: FreeHand passed 9 of 10
+
+[`2026-12-22-freehand-seed-20261221`](runs/2026-12-22-freehand-seed-20261221/Result.md) ran the same 10 tasks,
+model, provider pin and settings through [FreeHand](https://pypi.org/project/freehand-ai/) 0.1.5 instead of
+opencode (`run-freehand.sh`, `agents/freehand_agent.py`, `config/freehand-glimmer.json`).
+
+| | opencode 2.4.5 | FreeHand 0.1.5 |
+|---|---|---|
+| Passed | 8/10 (3 of 4 hard) | **9/10 (4 of 4 hard)** |
+| `regex-chess` (hard) | ❌ 1/4 | ✅ 4/4 |
+| `caffe-cifar-10` (medium) | ❌ out of time | ❌ out of time |
+| Agent time | 70.2 min | 90.2 min |
+| Tool calls | 299 | 316 |
+| Output tokens | 47,668 | 238,399 |
+| Billed by OpenRouter | $0.74 | $1.72 |
+
+Both used their own reruns: opencode's `caffe-cifar-10` lost its connection to OpenRouter, and two of FreeHand's
+trials could not be graded because the tests could not download Python. One trial per task: a difference of one
+task is not a verdict on the agents.
+
 ## Watch the videos
 
 <table>
@@ -142,15 +162,20 @@ on Windows by default. Each trial's logs and trajectory are still here, and `scr
 | Run | Tasks | Passed | Cost |
 |---|---|---|---|
 | [`2026-12-21-seed-20261221`](runs/2026-12-21-seed-20261221/Result.md) | 10 drawn at random, seed 20261221: 1 easy, 5 medium, 4 hard | **8/10** (3 of 4 hard) | $0.74 |
+| [`2026-12-22-freehand-seed-20261221`](runs/2026-12-22-freehand-seed-20261221/Result.md) | the same 10, with FreeHand 0.1.5 instead of opencode | **9/10** (4 of 4 hard) | $1.72 |
 
 ## Files
 
 ```
 run.sh                       run tasks with opencode + Glimmer on OpenRouter
+run-freehand.sh              the same with FreeHand
+agents/freehand_agent.py     FreeHand as a Harbor agent
+config/freehand-glimmer.json FreeHand's model, provider and settings
 config/opencode-glimmer.json the model, the provider and every setting
 versions.env                 pinned versions
 setup/get-tasks.sh           download Terminal-Bench 2.0
 setup/build-opencode.sh      build opencode once for the task containers
+setup/build-freehand.sh      build FreeHand once for the task containers
 scripts/pick.py              draw N random tasks from a seed
 scripts/report.py            a run's results as Markdown
 scripts/scrub.py             remove the key from a run before committing it

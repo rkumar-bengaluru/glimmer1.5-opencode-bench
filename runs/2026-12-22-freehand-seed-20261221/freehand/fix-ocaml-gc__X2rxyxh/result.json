@@ -1,0 +1,142 @@
+{
+    "schema_version": 1,
+    "id": "ef250706-a8ae-4ff3-a30a-741dae2cd844",
+    "task_name": "fix-ocaml-gc",
+    "trial_name": "fix-ocaml-gc__X2rxyxh",
+    "trial_uri": "file://~/Documents/2026/rkumar-bengaluru/glimmer1.5-opencode-bench/runs/2026-12-22-freehand-seed-20261221/freehand/fix-ocaml-gc__X2rxyxh",
+    "task_id": {
+        "path": "~/.harbor-data/terminal-bench/fix-ocaml-gc"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "faa983dd79f63daa168b41c753bddb0621822820ba6f16661a9767b815e436e8",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "~/.harbor-data/terminal-bench/fix-ocaml-gc",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "fix-ocaml-gc__X2rxyxh",
+        "trials_dir": "runs/2026-12-22-freehand-seed-20261221/freehand",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "agents.freehand_agent:Freehand",
+            "import_path": null,
+            "model_name": "openrouter/meta/muse-glimmer-1.5",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "env": {
+                "OPENROUTER_KEY": "<redacted>"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": [
+                {
+                    "type": "bind",
+                    "source": "~/.cache/harbor-agents/freehand-0.1.5",
+                    "target": "/opt/freehand",
+                    "read_only": true
+                }
+            ],
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "7709440a-1069-4f25-8037-be62c89e55b2",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "freehand",
+        "version": "0.1.5",
+        "model_info": {
+            "name": "meta/muse-glimmer-1.5",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2337632,
+        "n_cache_tokens": 1834240,
+        "n_output_tokens": 23225,
+        "cost_usd": 0.252258,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": {
+            "status": "done",
+            "model_calls": 63,
+            "tool_calls": 59
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-22T15:15:17.506159Z",
+    "finished_at": "2026-12-22T16:05:08.319437Z",
+    "environment_setup": {
+        "started_at": "2026-12-22T15:15:17.507141Z",
+        "finished_at": "2026-12-22T15:15:18.463521Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-22T15:15:18.463549Z",
+        "finished_at": "2026-12-22T15:15:18.713706Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-22T15:15:18.713816Z",
+        "finished_at": "2026-12-22T15:47:36.510607Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-22T15:47:36.686632Z",
+        "finished_at": "2026-12-22T16:05:04.839037Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

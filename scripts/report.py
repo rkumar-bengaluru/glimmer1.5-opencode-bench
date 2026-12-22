@@ -2,8 +2,9 @@
 
     python3 scripts/report.py runs/<run>
 
-Reads Harbor's result.json and verifier output for each trial, and opencode's own log for tokens. Cost is
-Harbor's, from the token counts and OpenRouter's prices. A trial is flagged "infra" when the agent was not the
+Reads Harbor's result.json and verifier output for each trial, and the agent's own log for tokens and tool calls
+(opencode's, or Freehand's last event, its `result`). Cost is Harbor's: for opencode from the token counts and
+OpenRouter's prices, for Freehand its own. A trial is flagged "infra" when the agent was not the
 cause: the verifier could not download its test tools, or the connection to the model provider dropped. A task
 run again (a rerun job, e.g. JOB=glimmer-r2) is counted once, by its latest job; the earlier trial is listed below.
 """
@@ -35,6 +36,22 @@ def tokens(log: pathlib.Path) -> dict:
     return tok
 
 
+def freehand(trial: pathlib.Path) -> tuple[dict, int] | None:
+    """Freehand's tokens (input without the cached part, as opencode counts it) and tool calls, from its `result`."""
+    log = trial / "agent/freehand.jsonl"
+    lines = log.read_text(errors="replace").splitlines() if log.exists() else []
+    try:
+        e = json.loads(lines[-1]) if lines else {}
+    except json.JSONDecodeError:
+        e = {}
+    if e.get("type") != "result":  # killed at the time limit: no usage written, so count the tool calls it started
+        return (dict(input=0, cached=0, output=0), sum('"type": "tool_start"' in x for x in lines)) if lines else None
+    u = e.get("usage") or {}
+    cached = u.get("cached_tokens") or 0
+    return dict(input=(u.get("input_tokens") or 0) - cached, cached=cached, output=u.get("output_tokens") or 0), \
+        u.get("tool_calls") or 0
+
+
 def row(trial: pathlib.Path) -> dict:
     r = json.loads((trial / "result.json").read_text())
     log = trial / "agent/opencode-v2.txt"
@@ -46,11 +63,13 @@ def row(trial: pathlib.Path) -> dict:
     traj = trial / "agent/trajectory.json"
     task = trial.name.split("__")[0]
     meta = tomllib.loads((TASKS / task / "task.toml").read_text()).get("metadata", {}) if (TASKS / task).exists() else {}
+    fh = freehand(trial)
     return dict(job=trial.parent.name, task=task, difficulty=meta.get("difficulty", "-"),
                 reward=((r.get("verifier_result") or {}).get("rewards") or {}).get("reward"),
                 tests=f"{p}/{p + f}", agent_s=seconds(r.get("agent_execution")),
-                calls=sum(len(s.get("tool_calls") or []) for s in json.loads(traj.read_text()).get("steps", [])) if traj.exists() else 0,
-                tokens=tokens(trial / "agent/opencode-v2.txt"),
+                calls=fh[1] if fh else sum(len(s.get("tool_calls") or []) for s in json.loads(traj.read_text()).get("steps", []))
+                if traj.exists() else 0,
+                tokens=fh[0] if fh else tokens(trial / "agent/opencode-v2.txt"),
                 cost=(r.get("agent_result") or {}).get("cost_usd") or 0,
                 error=(r.get("exception_info") or {}).get("exception_type", ""),
                 infra="Failed to download" in out or '"message":"Transport: ECONNRESET' in log)

@@ -44,6 +44,21 @@ fail. *Agent time* is the agent's working time, not the container setup or the t
 **What this is and isn't.** One trial per task on one random draw: what Glimmer did on these 10 tasks, not a
 benchmark score. Draw your own tasks with a different seed and see (below).
 
+## Watch the videos
+
+<table>
+  <tr>
+    <td align="center"><a href="https://youtu.be/QRIbY7xcx7k"><img src="https://i.ytimg.com/vi/QRIbY7xcx7k/maxresdefault.jpg" height="270" alt="Episode: Muse Glimmer 1.5 as a Coding Agent on Terminal-Bench 2.0"></a></td>
+    <td align="center"><a href="https://youtube.com/shorts/dlwf8vdRY_E"><img src="https://i.ytimg.com/vi/dlwf8vdRY_E/oardefault.jpg" height="270" alt="Short: Glimmer 1.5 in opencode Passes 8 of 10 Terminal-Bench Tasks for $0.68"></a></td>
+  </tr>
+  <tr>
+    <td align="center">▶ <a href="https://youtu.be/QRIbY7xcx7k"><b>Full episode</b></a></td>
+    <td align="center">▶ <a href="https://youtube.com/shorts/dlwf8vdRY_E"><b>Short</b></a></td>
+  </tr>
+</table>
+
+The Short's $0.68 is Harbor's estimate; the $0.74 above is what OpenRouter billed, the rerun included.
+
 ## See every step in Harbor's viewer
 
 Every trial's full record is committed, so you can browse this run step by step without an API key or running

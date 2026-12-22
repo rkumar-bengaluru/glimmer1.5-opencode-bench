@@ -121,6 +121,9 @@ Each task keeps Terminal-Bench's own time limit; nothing is raised. Pinned versi
 Each run folder in `runs/` holds the tasks drawn, Harbor's full record of every trial (the agent's log and
 trajectory, the tests' output) and its `Result.md`.
 
+opencode's internal undo snapshots (`xdg-data/opencode/snapshot/`) are left out: their paths are too long to check out
+on Windows by default. Each trial's logs and trajectory are still here, and `scripts/report.py` doesn't use the snapshots.
+
 | Run | Tasks | Passed | Cost |
 |---|---|---|---|
 | [`2026-12-21-seed-20261221`](runs/2026-12-21-seed-20261221/Result.md) | 10 drawn at random, seed 20261221: 1 easy, 5 medium, 4 hard | **8/10** (3 of 4 hard) | $0.74 |
